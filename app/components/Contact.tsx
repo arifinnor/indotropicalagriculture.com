@@ -26,7 +26,14 @@ export default function Contact() {
         body: JSON.stringify(data),
       });
 
-      if (!response.ok) throw new Error("Submission failed");
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        setFormStatus("error");
+        setStatusMessage(
+          typeof data?.error === "string" ? data.error : t("form.error")
+        );
+        return;
+      }
 
       setFormStatus("success");
       setStatusMessage(t("form.success"));
@@ -60,7 +67,7 @@ export default function Contact() {
           {/* Contact Form */}
           <div className="md:col-span-3 reveal-on-scroll opacity-0">
             <div className="bg-white p-4 sm:p-5 md:p-6 lg:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-stone-200">
-              <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 md:space-y-5" noValidate>
+              <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 md:space-y-5">
                 {formStatus !== "idle" && (
                   <div
                     role="status"
