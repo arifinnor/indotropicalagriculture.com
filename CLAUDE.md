@@ -151,6 +151,8 @@ GOOGLE_SITE_VERIFICATION=YOUR_VERIFICATION_CODE  # Search Console verification
 RESEND_API_KEY=re_XXXXXXXXXX               # Resend API key for contact form emails
 RESEND_TO_EMAIL=exports@yourdomain.com     # Contact form recipient email
 RESEND_FROM_EMAIL=onboarding@resend.dev    # Sender email (must use verified Resend domain)
+RESEND_WEBHOOK_SECRET=whsec_XXXXXXXXXX     # Signing secret for the inbound-forward webhook (app/api/resend-inbound)
+FORWARD_TO_EMAIL=you@gmail.com             # Gmail notification copy of all inbound email on the domain
 ```
 
 ## Key Architecture Details
