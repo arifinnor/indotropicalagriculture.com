@@ -13,8 +13,8 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
   if (items.length === 0) return null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-4">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
+    <div className="px-4 sm:px-6 pt-28 pb-4">
+      <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto flex items-center gap-2 text-sm">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
 

@@ -181,8 +181,8 @@ function ProductContent({ slug }: { slug: string }) {
       <Navigation />
 
       {/* Breadcrumb */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-4">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
+      <div className="px-4 sm:px-6 pt-28 pb-4">
+        <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto flex items-center gap-2 text-sm">
           <Link href={homePath} className="text-stone-500 hover:text-emerald-600 transition-colors">
             {bt("home")}
           </Link>
@@ -204,9 +204,9 @@ function ProductContent({ slug }: { slug: string }) {
       {/* Product Hero */}
       <section
         aria-labelledby="product-title"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-12"
+        className="px-4 sm:px-6 py-8 md:py-12"
       >
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           {/* Left: Product Image */}
           <div className="relative">
             {/* Category badge */}
@@ -313,40 +313,38 @@ function ProductContent({ slug }: { slug: string }) {
       />
 
       {/* Learn More - Glossary Links */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
-        <div className="text-center mb-6">
-          <h3 className="text-lg font-bold text-stone-900 mb-2">
+      <section className="px-4 sm:px-6 pb-16">
+        <div className="max-w-6xl mx-auto border-t border-stone-200 pt-10 text-left">
+          <h3 className="text-lg font-bold text-stone-900 mb-1.5">
             {t("learnMoreHeading")}
           </h3>
-          <p className="text-stone-500 text-sm">
+          <p className="text-stone-500 text-sm mb-5">
             {t("learnMoreDescription")}
           </p>
-        </div>
-        <div className="flex flex-wrap justify-center gap-3">
-          {relevantTerms.map((term) => {
-            const termTitle = pickLocalized(term.title, locale);
-            return (
-              <Link
-                key={term.id}
-                href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-stone-700 text-sm font-medium rounded-full shadow-sm hover:text-emerald-600 border border-stone-200 hover:border-emerald-300 transition-colors"
-              >
-                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                {termTitle}
-              </Link>
-            );
-          })}
-          <Link
-            href={getLocalizedPath("/glossary", locale)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-50 text-emerald-700 text-sm font-semibold rounded-full border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-300 transition-colors"
-          >
-            {t("viewAllTerms")}
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </Link>
+          <ul className="divide-y divide-stone-200 border-y border-stone-200 max-w-2xl">
+            {relevantTerms.map((term) => {
+              const termTitle = pickLocalized(term.title, locale);
+              return (
+                <li key={term.id}>
+                  <Link
+                    href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
+                    className="flex items-center justify-between py-3 text-sm font-medium text-stone-700 hover:text-emerald-700 transition-colors"
+                  >
+                    <span>{termTitle}</span>
+                    <span aria-hidden="true" className="text-stone-400">→</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-4">
+            <Link
+              href={getLocalizedPath("/glossary", locale)}
+              className="text-sm font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 transition-colors"
+            >
+              {t("viewAllTerms")}
+            </Link>
+          </div>
         </div>
       </section>
 

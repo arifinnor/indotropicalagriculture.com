@@ -207,8 +207,9 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
           ]}
         />
 
-        <section className="pb-8 px-6">
-          <div className="max-w-4xl mx-auto">
+        <section className="pb-8 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="max-w-4xl">
             <div className="flex items-center gap-3 mb-3">
               <span className="text-sm font-medium text-stone-500">
                 {t("comparisonLabel")}
@@ -229,12 +230,13 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
               </p>
             </div>
           </div>
+          </div>
         </section>
       </div>
 
       {/* Product Cards */}
-      <section className="py-12 px-6 bg-white">
-        <div className="max-w-5xl mx-auto">
+      <section className="py-12 px-4 sm:px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Product A Card */}
             <div className="bg-emerald-50/40 rounded-xl p-6 border border-emerald-200">
@@ -288,8 +290,8 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
       </section>
 
       {/* Key Difference */}
-      <section className="py-12 px-6 bg-stone-100">
-        <div className="max-w-4xl mx-auto">
+      <section className="py-12 px-4 sm:px-6 bg-stone-100">
+        <div className="max-w-6xl mx-auto">
           <div className="bg-emerald-700 rounded-xl p-8 text-white">
             <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -305,8 +307,8 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
       </section>
 
       {/* Specifications Table */}
-      <section className="py-12 px-6 bg-white">
-        <div className="max-w-5xl mx-auto">
+      <section className="py-12 px-4 sm:px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold text-stone-900 mb-8">
             {t("specificationsLabel")}
           </h2>
@@ -346,8 +348,8 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
       </section>
 
       {/* Choosing Guidance */}
-      <section className="py-12 px-6 bg-stone-100">
-        <div className="max-w-5xl mx-auto">
+      <section className="py-12 px-4 sm:px-6 bg-stone-100">
+        <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Choose A */}
             <div className="bg-white rounded-xl p-6 border-t-4 border-emerald-500 shadow-sm">
@@ -397,12 +399,12 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
       </section>
 
       {/* Conclusion */}
-      <section className="py-12 px-6 bg-white">
-        <div className="max-w-4xl mx-auto">
+      <section className="py-12 px-4 sm:px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-bold text-stone-900 mb-6">
             {t("conclusionLabel")}
           </h2>
-          <div className="prose prose-stone max-w-none">
+          <div className="prose prose-stone max-w-3xl">
             <p className="text-stone-700 leading-relaxed text-lg">
               {conclusion}
             </p>
@@ -412,8 +414,8 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
 
       {/* Related Comparisons */}
       {relatedComparisons.length > 0 && (
-        <section className="py-12 px-6 bg-stone-100">
-          <div className="max-w-5xl mx-auto">
+        <section className="py-12 px-4 sm:px-6 bg-stone-100">
+          <div className="max-w-6xl mx-auto">
             <h2 className="text-2xl font-bold text-stone-900 mb-6">
               {t("relatedComparisonsLabel")}
             </h2>

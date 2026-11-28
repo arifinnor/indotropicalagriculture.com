@@ -211,8 +211,9 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
           ]}
         />
 
-        <section className="pb-8 px-6">
-          <div className="max-w-4xl mx-auto">
+        <section className="pb-8 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="max-w-4xl">
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <span className="text-sm font-medium text-stone-500">
                 {t("categoryLabel")}: {category}
@@ -233,12 +234,14 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
               </p>
             </div>
           </div>
+          </div>
         </section>
       </div>
 
       {/* Content Sections */}
-      <article className="py-12 px-6">
-        <div className="max-w-4xl mx-auto">
+      <article className="py-12 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-4xl">
           {/* Summary */}
           <section className="mb-10">
             <p className="text-lg text-stone-600 leading-relaxed">
@@ -301,6 +304,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
               </div>
             </section>
           )}
+          </div>
         </div>
       </article>
 

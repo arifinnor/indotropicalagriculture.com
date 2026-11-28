@@ -213,7 +213,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <Navigation />
 
       {/* Header */}
-      <section className="pt-28 pb-12 px-6 bg-gradient-to-b from-emerald-50/60 to-stone-100">
+      <section className="pt-28 pb-12 px-4 sm:px-6 bg-gradient-to-b from-emerald-50/60 to-stone-100">
         <div className="max-w-6xl mx-auto text-left">
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-4 text-balance hyphens-auto">
             {categoryName}
@@ -248,33 +248,34 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       />
 
       {/* Learn More - Glossary Links */}
-      <section className="py-12 px-6 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl font-bold text-stone-900 mb-3">
+      <section className="py-12 px-4 sm:px-6 bg-white">
+        <div className="max-w-6xl mx-auto text-left">
+          <h2 className="text-2xl font-bold text-stone-900 mb-2">
             {t("learnTitle")}
           </h2>
-          <p className="text-stone-600 mb-6">
+          <p className="text-stone-600 mb-5 max-w-2xl">
             {t("learnDescription")}
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <ul className="divide-y divide-stone-200 border-y border-stone-200 max-w-2xl">
             {allGlossaryTerms.slice(0, 4).map((term) => {
               const termTitle = pickLocalized(term.title, locale);
               return (
-                <Link
-                  key={term.id}
-                  href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
-                  className="inline-flex items-center px-4 py-2 bg-emerald-50 text-emerald-700 text-sm font-medium rounded-full border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-300 transition-colors"
-                >
-                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  {termTitle}
-                </Link>
+                <li key={term.id}>
+                  <Link
+                    href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
+                    className="flex items-center justify-between py-3 text-sm font-medium text-stone-700 hover:text-emerald-700 transition-colors"
+                  >
+                    <span>{termTitle}</span>
+                    <span aria-hidden="true" className="text-stone-400">→</span>
+                  </Link>
+                </li>
               );
             })}
+          </ul>
+          <div className="mt-4">
             <Link
               href={getLocalizedPath("/glossary", locale)}
-              className="inline-flex items-center px-4 py-2 bg-stone-100 text-stone-700 text-sm font-medium rounded-full border border-stone-200 hover:bg-stone-200 hover:border-stone-300 transition-colors"
+              className="text-sm font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 transition-colors"
             >
               {t("viewAllTerms")}
             </Link>

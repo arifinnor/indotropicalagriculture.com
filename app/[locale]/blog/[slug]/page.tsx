@@ -209,8 +209,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       {/* Breadcrumb + Header */}
       <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-        <div className="pt-28 px-6">
-          <div className="max-w-4xl mx-auto">
+        <div className="pt-28 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
             <nav className="flex items-center gap-2 text-sm text-stone-500" aria-label="Breadcrumb">
               <Link href={getLocalizedPath("/", locale)} className="hover:text-emerald-600">
                 {bt("home")}
@@ -225,8 +225,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
 
-        <article className="py-12 px-6">
-          <div className="max-w-4xl mx-auto">
+        <article className="py-12 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="max-w-4xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span className="text-sm font-medium text-stone-500">
                 {category}
@@ -268,13 +269,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               ))}
             </div>
           </div>
+          </div>
         </article>
       </div>
 
       {/* Content */}
-      <article className="py-12 px-6 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="prose prose-stone max-w-none prose-lg">
+      <article className="py-12 px-4 sm:px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="prose prose-stone max-w-3xl prose-lg">
             {content.sections.map((section, index) => (
               <section key={index} className="mb-10">
                 <h2 className="text-2xl font-bold text-stone-900 mb-4">
@@ -303,8 +305,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       {/* Related Articles */}
       {relatedPosts.length > 0 && (
-        <section className="py-12 px-6 bg-stone-100">
-          <div className="max-w-4xl mx-auto">
+        <section className="py-12 px-4 sm:px-6 bg-stone-100">
+          <div className="max-w-6xl mx-auto">
             <h2 className="text-2xl font-bold text-stone-900 mb-6">
               {t("relatedArticles")}
             </h2>

@@ -33,9 +33,9 @@ export default function PageHeader({
       {/* Navigation */}
       <nav
         aria-label="Main navigation"
-        className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200"
+        className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200 px-4 sm:px-6"
       >
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto py-4 flex items-center justify-between">
           <Link
             href={getLocalizedPath("/", locale)}
             className="text-xl font-bold text-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 rounded"
@@ -65,7 +65,8 @@ export default function PageHeader({
 
       {/* Breadcrumb */}
       {breadcrumbs && breadcrumbs.length > 0 && (
-        <div className="max-w-6xl mx-auto px-6 pt-28 pb-4">
+        <div className="px-4 sm:px-6 pt-28 pb-4">
+          <div className="max-w-6xl mx-auto">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
             {breadcrumbs.map((item, index) => (
               <div key={index} className="flex items-center gap-2">
@@ -94,6 +95,7 @@ export default function PageHeader({
           {title && (
             <h1 className="font-display text-3xl md:text-4xl font-bold text-stone-900 mt-4 hyphens-auto">{title}</h1>
           )}
+          </div>
         </div>
       )}
     </>

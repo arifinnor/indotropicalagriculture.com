@@ -14,8 +14,8 @@ export default function Hero() {
   ];
 
   return (
-    <section className="relative min-h-[85dvh] flex items-center bg-stone-100 pt-24 pb-16 lg:pt-28 lg:pb-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+    <section className="relative min-h-[85dvh] flex items-center bg-stone-100 px-4 sm:px-6 pt-24 pb-16 lg:pt-28 lg:pb-20">
+      <div className="max-w-6xl mx-auto w-full">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Text Content */}
           <div className="lg:col-span-7 text-left">

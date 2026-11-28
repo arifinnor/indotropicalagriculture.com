@@ -166,12 +166,12 @@ export default async function BlogPage({ params }: BlogPageProps) {
           ]}
         />
 
-        <section className="pb-12 px-6">
-          <div className="max-w-4xl mx-auto text-left">
+        <section className="pb-12 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto text-left">
             <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4 hyphens-auto">
               {t("title")}
             </h1>
-            <p className="text-xl text-stone-600">
+            <p className="text-xl text-stone-600 max-w-2xl">
               {t("subtitle")}
             </p>
           </div>
@@ -179,9 +179,9 @@ export default async function BlogPage({ params }: BlogPageProps) {
       </div>
 
       {/* Categories */}
-      <section className="py-8 px-6 bg-white border-b border-stone-200">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex flex-wrap items-center gap-4 justify-center">
+      <section className="py-8 px-4 sm:px-6 bg-white border-b border-stone-200">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-wrap items-center gap-4">
             <span className="text-sm font-medium text-stone-500">{t("allCategories")}:</span>
             {blogCategories.map((category) => (
               <Link
@@ -197,10 +197,10 @@ export default async function BlogPage({ params }: BlogPageProps) {
       </section>
 
       {/* Blog Posts */}
-      <section className="py-12 px-6">
-        <div className="max-w-4xl mx-auto">
+      <section className="py-12 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-bold text-stone-900 mb-8">{t("recentArticles")}</h2>
-          <div className="space-y-8">
+          <div className="space-y-8 max-w-4xl">
             {posts.map((post) => {
               const title = pickLocalized(post.title, locale);
               const excerpt = pickLocalized(post.excerpt, locale);

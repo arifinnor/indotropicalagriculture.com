@@ -39,10 +39,11 @@ export default function FAQClient() {
 
   return (
     <section className="py-8 sm:py-12 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
+        <div className="max-w-4xl">
         {/* Search Bar */}
         <div className="mb-8">
-          <div className="relative max-w-md mx-auto">
+          <div className="relative max-w-md">
             <svg
               className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-400"
               fill="none"
@@ -68,7 +69,7 @@ export default function FAQClient() {
         </div>
 
         {/* Question count */}
-        <p className="text-sm text-stone-500 mb-6 text-center">
+        <p className="text-sm text-stone-500 mb-6 text-left">
           {t("showingQuestions", {
             count: filtered.length,
             total: questions.length,
@@ -155,6 +156,7 @@ export default function FAQClient() {
             <p className="text-stone-500 text-lg">{t("noResults")}</p>
           </div>
         )}
+        </div>
       </div>
     </section>
   );

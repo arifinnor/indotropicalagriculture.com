@@ -25,7 +25,7 @@ export default function CategoryProductsClient({
   };
 
   return (
-    <section className="py-12 px-6">
+    <section className="py-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         {/* Back Link */}
         <Link

@@ -21,7 +21,7 @@ export default function Products() {
       ref={sectionRef}
       className="relative py-20 md:py-28 px-4 sm:px-6 bg-stone-50"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-left mb-12 md:mb-16 reveal-on-scroll opacity-0">
           <p className="text-sm font-medium text-stone-500 mb-3">
@@ -89,33 +89,31 @@ export default function Products() {
         {/* View All Products CTA */}
         <div className="mt-14 md:mt-16 reveal-on-scroll opacity-0">
           <div className="rounded-2xl bg-white border border-stone-200 p-8 md:p-10">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <p className="text-stone-700 text-lg font-medium">
-                {t("moreProducts")}
-              </p>
-              <div className="flex flex-wrap items-center gap-6">
-                <Link
-                  href={getLocalizedPath("/products", locale)}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-600 text-white font-semibold rounded-full hover:bg-emerald-700 active:translate-y-px focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200 text-base"
-                >
-                  {t("viewAll")}
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-                <Link
-                  href={getLocalizedPath("/categories", locale)}
-                  className="text-sm md:text-base font-medium text-stone-700 hover:text-emerald-700 underline underline-offset-4 transition-colors duration-200"
-                >
-                  {t("browseCategories")}
-                </Link>
-                <a
-                  href="#contact"
-                  className="text-sm md:text-base font-medium text-stone-700 hover:text-emerald-700 underline underline-offset-4 transition-colors duration-200"
-                >
-                  {t("contactMore")}
-                </a>
-              </div>
+            <p className="text-stone-700 text-lg font-medium mb-5">
+              {t("moreProducts")}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link
+                href={getLocalizedPath("/products", locale)}
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-600 text-white font-semibold rounded-full hover:bg-emerald-700 active:translate-y-px focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200 text-base"
+              >
+                {t("viewAll")}
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+              <Link
+                href={getLocalizedPath("/categories", locale)}
+                className="text-sm md:text-base font-medium text-stone-700 hover:text-emerald-700 underline underline-offset-4 transition-colors duration-200"
+              >
+                {t("browseCategories")}
+              </Link>
+              <a
+                href="#contact"
+                className="text-sm md:text-base font-medium text-stone-700 hover:text-emerald-700 underline underline-offset-4 transition-colors duration-200"
+              >
+                {t("contactMore")}
+              </a>
             </div>
           </div>
         </div>

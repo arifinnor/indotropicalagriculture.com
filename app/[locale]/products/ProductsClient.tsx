@@ -36,7 +36,7 @@ export default function ProductsClient({
 
   return (
     <section className="py-8 sm:py-12 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* Search Bar */}
         <div className="mb-8">
           <div className="relative max-w-md mx-auto">

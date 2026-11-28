@@ -144,8 +144,8 @@ export default async function FAQPage({ params }: FAQPageProps) {
           ]}
         />
 
-        <section className="pb-12 px-6">
-          <div className="max-w-4xl mx-auto text-left">
+        <section className="pb-12 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto text-left">
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-4 text-balance hyphens-auto">
               {t("title")}
             </h1>

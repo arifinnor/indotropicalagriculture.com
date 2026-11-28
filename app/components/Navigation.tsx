@@ -64,8 +64,8 @@ export default function Navigation() {
   };
 
   return (
-    <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto py-4 flex items-center justify-between">
         <Link href={getLocalizedPath("/", locale)} className="text-xl font-bold text-emerald-600">
           {t("brand")}
         </Link>
@@ -136,11 +136,11 @@ export default function Navigation() {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden bg-white border-b border-stone-200 shadow-lg"
+          className="md:hidden bg-white border-b border-stone-200 shadow-lg -mx-4 sm:-mx-6 px-4 sm:px-6"
           role="region"
           aria-label={t("mobileNav")}
         >
-          <div className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-4">
+          <div className="max-w-6xl mx-auto py-4 flex flex-col gap-4">
             {navLinks.map((link) =>
               link.isButton ? (
                 <Link

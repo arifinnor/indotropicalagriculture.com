@@ -204,8 +204,9 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
           ]}
         />
 
-        <section className="pb-8 px-6">
-          <div className="max-w-4xl mx-auto">
+        <section className="pb-8 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="max-w-4xl">
             <p className="text-sm font-medium text-stone-500 mb-3">
               {t("hsCodeLabel")} {hsCode.code}
             </p>
@@ -220,12 +221,14 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
               </p>
             </div>
           </div>
+          </div>
         </section>
       </div>
 
       {/* Content Sections */}
-      <article className="py-12 px-6">
-        <div className="max-w-4xl mx-auto">
+      <article className="py-12 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-4xl">
           {/* Products */}
           {hsCode.products.length > 0 && (
             <section className="mb-10">
@@ -364,6 +367,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
               </div>
             </section>
           )}
+          </div>
         </div>
       </article>
 

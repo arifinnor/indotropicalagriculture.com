@@ -140,12 +140,12 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
           ]}
         />
 
-        <section className="pb-12 px-6">
-          <div className="max-w-4xl mx-auto text-left">
+        <section className="pb-12 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto text-left">
             <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
               {t("title")}
             </h1>
-            <p className="text-lg text-stone-600 mb-4 text-pretty">
+            <p className="text-lg text-stone-600 mb-4 text-pretty max-w-2xl">
               {t("subtitle")}
             </p>
             <p className="text-sm text-stone-500 mb-6">
@@ -159,7 +159,7 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
       </div>
 
       {/* Glossary Terms by Category */}
-      <section className="py-12 px-6">
+      <section className="py-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-bold text-stone-900 mb-8">{t("browseAll")}</h2>
 
