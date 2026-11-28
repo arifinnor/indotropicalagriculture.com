@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T21:02:00+07:00",
+  "title": "Design System: Indo Tropical Agriculture",
+  "extensions": {
+    "colorMeta": {
+      "canopy-emerald": {
+        "role": "primary",
+        "displayName": "Canopy Emerald",
+        "canonical": "oklch(59.6% 0.145 163.225)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "deep-clove-leaf": {
+        "role": "primary",
+        "displayName": "Deep Clove Leaf",
+        "canonical": "oklch(50.8% 0.118 165.612)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "fern-focus": {
+        "role": "primary",
+        "displayName": "Fern Focus",
+        "canonical": "oklch(69.6% 0.17 162.48)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "young-shoot-tint": {
+        "role": "primary",
+        "displayName": "Young Shoot Tint",
+        "canonical": "oklch(97.9% 0.021 166.113)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "leaf-vein-border": {
+        "role": "primary",
+        "displayName": "Leaf Vein Border",
+        "canonical": "oklch(90.5% 0.093 164.15)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "forest-canopy-ink": {
+        "role": "primary",
+        "displayName": "Forest Canopy Ink",
+        "canonical": "oklch(43.2% 0.095 166.913)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "pure-chalk": {
+        "role": "neutral",
+        "displayName": "Pure Chalk",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "raw-rice-paper": {
+        "role": "neutral",
+        "displayName": "Raw Rice Paper",
+        "canonical": "oklch(98.5% 0.001 106.423)",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "sun-bleached-linen": {
+        "role": "neutral",
+        "displayName": "Sun-Bleached Linen",
+        "canonical": "oklch(97% 0.001 106.424)",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "stone-hairline": {
+        "role": "neutral",
+        "displayName": "Stone Hairline",
+        "canonical": "oklch(92.3% 0.003 48.717)",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "river-pebble": {
+        "role": "neutral",
+        "displayName": "River Pebble",
+        "canonical": "oklch(86.9% 0.005 56.366)",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "dried-husk": {
+        "role": "neutral",
+        "displayName": "Dried Husk",
+        "canonical": "oklch(70.9% 0.01 56.259)",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "warm-slate": {
+        "role": "neutral",
+        "displayName": "Warm Slate",
+        "canonical": "oklch(55.3% 0.013 58.071)",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "roasted-bark": {
+        "role": "neutral",
+        "displayName": "Roasted Bark",
+        "canonical": "oklch(44.4% 0.011 73.639)",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "smoked-teak": {
+        "role": "neutral",
+        "displayName": "Smoked Teak",
+        "canonical": "oklch(37.4% 0.01 67.558)",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "volcanic-ink": {
+        "role": "neutral",
+        "displayName": "Volcanic Ink",
+        "canonical": "oklch(21.6% 0.006 56.043)",
+        "tonalRamp": [
+          "oklch(14.7% 0.004 49.25)",
+          "oklch(21.6% 0.006 56.043)",
+          "oklch(26.8% 0.007 34.298)",
+          "oklch(37.4% 0.01 67.558)",
+          "oklch(55.3% 0.013 58.071)",
+          "oklch(86.9% 0.005 56.366)",
+          "oklch(92.3% 0.003 48.717)",
+          "oklch(98.5% 0.001 106.423)"
+        ]
+      },
+      "chili-alert": {
+        "role": "semantic",
+        "displayName": "Chili Alert",
+        "canonical": "oklch(50.5% 0.213 27.518)",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(88.5% 0.062 18.334)",
+          "oklch(97.1% 0.013 17.38)"
+        ]
+      },
+      "chili-wash": {
+        "role": "semantic",
+        "displayName": "Chili Wash",
+        "canonical": "oklch(97.1% 0.013 17.38)",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(88.5% 0.062 18.334)",
+          "oklch(97.1% 0.013 17.38)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline and primary product page h1 titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section headers (Products, About, Contact) and FAQ/CTA titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings, value propositions, and contact column titles in Geist."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, editorial copy, FAQ answers, and form control text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section kickers, category badges, breadcrumb paths, form labels, and table keys."
+      },
+      "mono-index": {
+        "displayName": "Mono Index",
+        "purpose": "Tabular numbered indices (01–04) in the About ledger and aligned figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "structural-sm",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Whisper-quiet lift on primary pill CTAs, card media frames, search bars, and category overlay badges."
+      },
+      {
+        "name": "overlay-lg",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Elevated drop shadow reserved exclusively for floating mobile navigation drawers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "reveal-fade-up",
+        "value": "fade-up 0.4s ease-out forwards",
+        "purpose": "Scroll-triggered entrance combining opacity 0->1 and translateY(20px)->0."
+      },
+      {
+        "name": "ui-transition",
+        "value": "colors 200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Crisp hover/focus color shifts on buttons, links, and table rows."
+      },
+      {
+        "name": "media-zoom",
+        "value": "transform 300ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Subtle 1.03x specimen image zoom on product card hover."
+      },
+      {
+        "name": "stagger-step",
+        "value": "50ms",
+        "purpose": "Sequential delay increment across featured hero and product grid cards (40ms capped at 400ms on full catalog)."
+      },
+      {
+        "name": "reduced-motion-guard",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "Disables animations, forces reveal-on-scroll elements to opacity 1, and resets scroll-behavior to auto."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary botanical emerald pill CTA used in Hero, Products CTA, and PageCTA.",
+      "html": "<a href=\"#contact\" class=\"ds-btn-primary\">Request a Quote<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17 8l4 4m0 0l-4 4m4-4H3\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; background: #059669; color: #ffffff; font-family: Geist, system-ui, sans-serif; font-size: 16px; font-weight: 600; line-height: 1.5; border: none; border-radius: 9999px; text-decoration: none; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1), transform 100ms ease; cursor: pointer; } .ds-btn-primary:hover { background: #047857; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Outline Pill Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Chalk-filled pill CTA with pebble hairline border for secondary hero actions.",
+      "html": "<a href=\"#products\" class=\"ds-btn-secondary\">View Products</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; background: #ffffff; color: #1c1917; font-family: Geist, system-ui, sans-serif; font-size: 16px; font-weight: 600; line-height: 1.5; border: 1px solid #d6d3d1; border-radius: 9999px; text-decoration: none; transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1), transform 100ms ease; cursor: pointer; } .ds-btn-secondary:hover { background: #fafaf9; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }"
+    },
+    {
+      "name": "Form Submit Button",
+      "kind": "button",
+      "refersTo": "button-form-submit",
+      "description": "Full-width rounded-rectangle action button inside the Contact inquiry card.",
+      "html": "<button type=\"submit\" class=\"ds-btn-submit\">Send Message</button>",
+      "css": ".ds-btn-submit { width: 100%; padding: 14px 24px; background: #059669; color: #ffffff; font-family: Geist, system-ui, sans-serif; font-size: 16px; font-weight: 600; line-height: 1.5; border: none; border-radius: 12px; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1), transform 100ms ease; cursor: pointer; } .ds-btn-submit:hover { background: #047857; } .ds-btn-submit:active { transform: translateY(1px); } .ds-btn-submit:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; } .ds-btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Text Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Standard inquiry form field with River Pebble stroke and soft Fern Focus glow.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-email\">Email *</label><input id=\"ds-email\" class=\"ds-input\" type=\"email\" placeholder=\"your@email.com\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: Geist, system-ui, sans-serif; } .ds-label { font-size: 14px; font-weight: 500; color: #1c1917; } .ds-input { width: 100%; padding: 10px 16px; background: #ffffff; color: #1c1917; font-size: 14px; line-height: 1.43; border: 1px solid #d6d3d1; border-radius: 12px; outline: none; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: #a8a29e; } .ds-input:focus { border-color: #10b981; box-shadow: 0 0 0 2px rgb(16 185 129 / 0.2); }"
+    },
+    {
+      "name": "Catalog Search Bar",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Leading-icon product catalog filter field centered above the 44-product grid.",
+      "html": "<div class=\"ds-search-wrap\"><svg class=\"ds-search-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\"/></svg><input type=\"text\" class=\"ds-search-input\" placeholder=\"Search products...\" /></div>",
+      "css": ".ds-search-wrap { position: relative; max-width: 448px; font-family: Geist, system-ui, sans-serif; } .ds-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #a8a29e; pointer-events: none; } .ds-search-input { width: 100%; padding: 12px 16px 12px 48px; background: #ffffff; color: #292524; font-size: 16px; line-height: 1.5; border: 1px solid #e7e5e4; border-radius: 12px; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); outline: none; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-search-input::placeholder { color: #a8a29e; } .ds-search-input:focus { border-color: #10b981; box-shadow: 0 0 0 2px #10b981; }"
+    },
+    {
+      "name": "Category Overlay Chip",
+      "kind": "chip",
+      "refersTo": "chip-category",
+      "description": "Compact pure-chalk badge inset on product specimen photography.",
+      "html": "<span class=\"ds-chip-category\">Spices</span>",
+      "css": ".ds-chip-category { display: inline-block; padding: 4px 10px; background: rgba(255, 255, 255, 0.9); color: #44403c; font-family: Geist, system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 1.33; border-radius: 6px; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }"
+    },
+    {
+      "name": "Specification Ledger Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Signature hairline-bordered specification ledger pairing Raw Rice Paper header with Deep Clove Leaf values.",
+      "html": "<div class=\"ds-spec-card\"><div class=\"ds-spec-head\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#10b981\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"/></svg><span>Specifications</span></div><dl class=\"ds-spec-list\"><div class=\"ds-spec-row\"><dt>HS Code</dt><dd>0907</dd></div><div class=\"ds-spec-row\"><dt>Incoterms</dt><dd>FOB Surabaya, Indonesia</dd></div><div class=\"ds-spec-row\"><dt>Origin</dt><dd>Indonesia</dd></div></dl></div>",
+      "css": ".ds-spec-card { background: #ffffff; border: 1px solid #e7e5e4; border-radius: 16px; overflow: hidden; font-family: Geist, system-ui, sans-serif; } .ds-spec-head { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: #fafaf9; border-bottom: 1px solid #e7e5e4; font-size: 14px; font-weight: 600; color: #1c1917; } .ds-spec-list { margin: 0; } .ds-spec-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-top: 1px solid #f5f5f4; transition: background-color 150ms ease; } .ds-spec-row:first-child { border-top: none; } .ds-spec-row:hover { background: #fafaf9; } .ds-spec-row dt { font-size: 14px; font-weight: 500; color: #57534e; } .ds-spec-row dd { margin: 0; font-size: 14px; font-weight: 600; color: #047857; text-align: right; }"
+    },
+    {
+      "name": "Glass Navigation & Locale Switcher",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "Frosted fixed navigation bar with Canopy Emerald wordmark, Roasted Bark links, pill CTA, and EN/DE capsule switcher.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#\" class=\"ds-nav-brand\">Indo Tropical Agriculture</a><div class=\"ds-nav-links\"><a href=\"#products\" class=\"ds-nav-link\">Products</a><a href=\"#faq\" class=\"ds-nav-link\">FAQ</a><a href=\"#about\" class=\"ds-nav-link\">About</a><a href=\"#contact\" class=\"ds-nav-cta\">Contact Us</a><div class=\"ds-locale-pill\"><a href=\"#en\" class=\"ds-locale-btn ds-locale-active\">EN</a><a href=\"#de\" class=\"ds-locale-btn\">DE</a></div></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 24px; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid #e7e5e4; font-family: Geist, system-ui, sans-serif; } .ds-nav-brand { font-size: 20px; font-weight: 700; color: #059669; text-decoration: none; } .ds-nav-links { display: flex; align-items: center; gap: 28px; } .ds-nav-link { font-size: 16px; font-weight: 500; color: #57534e; text-decoration: none; border-radius: 6px; transition: color 200ms ease; } .ds-nav-link:hover { color: #059669; } .ds-nav-link:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; } .ds-nav-cta { padding: 10px 20px; background: #059669; color: #ffffff; font-size: 16px; font-weight: 500; border-radius: 9999px; text-decoration: none; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); transition: background-color 200ms ease; } .ds-nav-cta:hover { background: #047857; } .ds-nav-cta:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; } .ds-locale-pill { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid #e7e5e4; border-radius: 9999px; } .ds-locale-btn { padding: 4px 12px; font-size: 14px; font-weight: 500; color: #57534e; border-radius: 9999px; text-decoration: none; transition: background-color 200ms ease; } .ds-locale-btn:hover { background: #f5f5f4; } .ds-locale-active { background: #059669; color: #ffffff; } .ds-locale-active:hover { background: #059669; }"
+    },
+    {
+      "name": "FAQ Accordion Item",
+      "kind": "custom",
+      "refersTo": "accordion-faq",
+      "description": "Hairline-bordered disclosure row for commercial export terms (MOQ, samples, T/T & L/C, transit times).",
+      "html": "<div class=\"ds-faq\"><button type=\"button\" class=\"ds-faq-trigger\" aria-expanded=\"true\"><span>What is your minimum order quantity?</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#78716c\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 9l-7 7-7-7\"/></svg></button><div class=\"ds-faq-body\">Minimum of 1 metric ton for bulk orders and 20ft container (15–18 tons) for full container loads.</div></div>",
+      "css": ".ds-faq { background: #ffffff; border: 1px solid #e7e5e4; border-radius: 12px; overflow: hidden; font-family: Geist, system-ui, sans-serif; } .ds-faq-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; background: transparent; border: none; text-align: left; font-size: 16px; font-weight: 500; color: #1c1917; cursor: pointer; transition: background-color 150ms ease; } .ds-faq-trigger:hover { background: #fafaf9; } .ds-faq-trigger:focus-visible { outline: 2px solid #10b981; outline-offset: -2px; } .ds-faq-body { padding: 12px 24px 16px; border-top: 1px solid #f5f5f4; font-size: 16px; line-height: 1.625; color: #57534e; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Tropical Trade Ledger",
+    "overview": "Indo Tropical Agriculture presents Indonesian agricultural and seafood exports with the calm authority of a printed commodity ledger paired with modern specification clarity. Grounded, precise, and unhurried, the system pairs an expressive display serif with crisp sans-serif trade figures across warm stone paper bands and a single botanical emerald accent.\n\nRather than chasing noisy marketplace tropes, surfaces rely on generous negative space, crisp 1px borders, and specimen-first photography. The aesthetic explicitly rejects loud marketplace badges, heavy drop shadows, neon gradients, and generic SaaS clutter so commercial buyers can evaluate specs, HS codes, and direct inquiries without friction.",
+    "keyCharacteristics": [
+      "Warm stone paper bands alternating across light neutrals before anchoring in a dark charcoal footer",
+      "Single botanical emerald accent carrying all primary actions, statistical callouts, and verified specification values",
+      "Editorial Fraunces display headlines paired with restrained Geist UI typography and tabular Geist Mono indices",
+      "Tonal-layered, hairline-defined containers with whisper-quiet structural elevation and gentle reduced-motion-aware reveals"
+    ],
+    "rules": [
+      {
+        "name": "The Single-Botanical Voice Rule",
+        "body": "Canopy Emerald and Deep Clove Leaf carry all interactive intent, specification values, and key statistics; never introduce secondary brand hues or decorative category rainbows.",
+        "section": "colors"
+      },
+      {
+        "name": "The Alternating Paper Band Rule",
+        "body": "Adjacent full-width sections alternate across warm stone tones (sun-bleached-linen, raw-rice-paper, pure-chalk) before anchoring in volcanic-ink at the footer so hierarchy reads without heavy dividers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Editorial-Head, Utilitarian-Spec Rule",
+        "body": "Fraunces is reserved strictly for page titles and section headlines (h1/h2); all cards, navigation, forms, and trade specifications stay in Geist (with Geist Mono for numbered indices and tabular figures).",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Elevation Rule",
+        "body": "Depth comes from warm tonal steps and crisp 1px stone-hairline borders; shadow-sm stays whisper-quiet on cards and primary controls, and shadow-lg is reserved exclusively for floating overlays such as the mobile navigation drawer.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do follow The Single-Botanical Voice Rule: route primary CTAs, specification values, and key statistics strictly through canopy-emerald and deep-clove-leaf.",
+      "Do follow The Alternating Paper Band Rule: alternate full-width sections across sun-bleached-linen, raw-rice-paper, and pure-chalk with 1px stone-hairline borders rather than heavy card drop shadows.",
+      "Do follow The Editorial-Head, Utilitarian-Spec Rule: reserve Fraunces for h1/h2 titles (hyphens-auto, text-balance) and keep all forms, specs, cards, and navigation in Geist / Geist Mono (tabular-nums).",
+      "Do preserve keyboard accessibility and motion restraint on every interactive control (focus-visible 2px fern-focus ring with offset, and @media (prefers-reduced-motion: reduce) fallbacks).",
+      "Do maintain full English and German copy resilience by keeping hyphenation (hyphens-auto) and flexible container widths across longer German trade terms."
+    ],
+    "donts": [
+      "Don't introduce secondary brand hues, multi-color category palettes, neon gradients, or loud promotional marketplace badges.",
+      "Don't apply shadow-lg or heavy ambient drop shadows to static cards, spec tables, or buttons — keep cards hairline-defined (stone-hairline) and reserve Overlay Lift strictly for floating drawers/menus.",
+      "Don't use Fraunces for body paragraphs, spec table values, form labels, or navigation links.",
+      "Don't add unverified badges, fake ratings, or decorative stock overlays on product specimen photography; keep 4:5 / 4:3 imagery clean with at most one subtle chip-category tag.",
+      "Don't strip 1px borders from inputs or specification rows in favor of shadow-only separation."
+    ]
+  }
+}
