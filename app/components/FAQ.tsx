@@ -24,7 +24,7 @@ export default function FAQ() {
           <p className="text-sm font-medium text-stone-500 mb-3">
             {t("badge")}
           </p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4 hyphens-auto">
             {t("title")}
           </h2>
           <p className="text-lg md:text-xl text-stone-600 max-w-2xl mx-auto">

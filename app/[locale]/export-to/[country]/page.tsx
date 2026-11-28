@@ -8,6 +8,8 @@ import { products } from "@/app/lib/products-data";
 import { getLocalizedPath, getLocalizedUrl } from "@/app/lib/i18n-utils";
 import Navigation from "@/app/components/Navigation";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import PageCTA from "@/app/components/PageCTA";
+import Footer from "@/app/components/Footer";
 
 interface DestinationPageProps {
   params: Promise<{ locale: string; country: string }>;
@@ -126,6 +128,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
   const destination = getDestinationBySlug(country);
   const t = await getTranslations({ locale, namespace: "destination" });
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
+  const pt = await getTranslations({ locale, namespace: "productPage" });
 
   if (!destination) {
     return (
@@ -172,14 +175,11 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
       />
 
       <section className="pb-16 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="text-6xl mb-6" role="img" aria-label={countryName}>
-            {destination.flag}
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-stone-900 mb-4">
+        <div className="max-w-6xl mx-auto text-left">
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4 hyphens-auto">
             {t("heroTitle", { country: countryName })}
           </h1>
-          <p className="text-lg md:text-xl text-stone-600 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-stone-600 max-w-2xl">
             {t("heroSubtitle", { country: countryName })}
           </p>
         </div>
@@ -241,30 +241,20 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Shipping Route */}
-            <div className="bg-white rounded-2xl shadow-lg p-8 border border-stone-200">
-              <div className="flex items-center mb-4">
-                <span className="text-4xl mr-4" role="img" aria-hidden="true">
-                  🚢
-                </span>
-                <h3 className="text-2xl font-bold text-stone-900">
-                  {t("shippingRouteTitle")}
-                </h3>
-              </div>
+            <div className="bg-white rounded-2xl shadow-sm p-8 border border-stone-200">
+              <h3 className="text-2xl font-bold text-stone-900 mb-4">
+                {t("shippingRouteTitle")}
+              </h3>
               <p className="text-lg text-stone-700">
                 {destination.shippingRoute[locale as "en" | "de"]}
               </p>
             </div>
 
             {/* Transit Time */}
-            <div className="bg-white rounded-2xl shadow-lg p-8 border border-stone-200">
-              <div className="flex items-center mb-4">
-                <span className="text-4xl mr-4" role="img" aria-hidden="true">
-                  ⏱️
-                </span>
-                <h3 className="text-2xl font-bold text-stone-900">
-                  {t("transitTimeTitle")}
-                </h3>
-              </div>
+            <div className="bg-white rounded-2xl shadow-sm p-8 border border-stone-200">
+              <h3 className="text-2xl font-bold text-stone-900 mb-4">
+                {t("transitTimeTitle")}
+              </h3>
               <p className="text-lg text-stone-700">
                 {destination.transitTime[locale as "en" | "de"]}
               </p>
@@ -276,19 +266,14 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
       {/* Payment Methods */}
       <section className="py-16 px-4 sm:px-6 bg-emerald-50">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-stone-200">
-            <div className="flex items-center mb-6">
-              <span className="text-4xl mr-4" role="img" aria-hidden="true">
-                💳
-              </span>
-              <h2 className="text-3xl font-bold text-stone-900">
-                {t("paymentTitle")}
-              </h2>
-            </div>
+          <div className="bg-white rounded-2xl shadow-sm p-8 md:p-12 border border-stone-200">
+            <h2 className="text-3xl font-bold text-stone-900 mb-6">
+              {t("paymentTitle")}
+            </h2>
             <ul className="grid sm:grid-cols-2 gap-4">
               {destination.preferredPayment[locale as "en" | "de"].map((method) => (
                 <li key={method} className="flex items-start">
-                  <span className="text-emerald-600 mr-3 mt-1">✓</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mr-3 mt-2.5 shrink-0" aria-hidden="true" />
                   <span className="text-lg text-stone-700">{method}</span>
                 </li>
               ))}
@@ -298,35 +283,17 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 px-6 bg-emerald-600">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            {t("ctaTitle", { country: countryName })}
-          </h2>
-          <p className="text-emerald-100 mb-6 text-lg">
-            {t("ctaSubtitle", { country: countryName })}
-          </p>
-          <Link
-            href={getLocalizedPath("/#contact", locale)}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 active:translate-y-px transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
-          >
-            {t("ctaButton")}
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </Link>
-        </div>
-      </section>
+      <PageCTA
+        heading={t("ctaTitle", { country: countryName })}
+        description={t("ctaSubtitle", { country: countryName })}
+        primaryLabel={t("ctaButton")}
+        primaryHref={getLocalizedPath("/#contact", locale)}
+        secondaryLabel={pt("viewAllProducts")}
+        secondaryHref={getLocalizedPath("/products", locale)}
+      />
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-100 py-12 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-stone-400 text-sm">
-            &copy; {new Date().getFullYear()} Indo Tropical Agriculture. All rights
-            reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

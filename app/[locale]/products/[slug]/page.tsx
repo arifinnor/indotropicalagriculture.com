@@ -7,6 +7,8 @@ import { getProductBySlug, products } from "../../../lib/products-data";
 import { getLocalizedPath, getLocalizedUrl, pickLocalized } from "../../../lib/i18n-utils";
 import { getGlossaryTerms } from "@/data/glossary";
 import Navigation from "../../../components/Navigation";
+import PageCTA from "../../../components/PageCTA";
+import Footer from "../../../components/Footer";
 
 export async function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -204,7 +206,7 @@ function ProductContent({ slug }: { slug: string }) {
         aria-labelledby="product-title"
         className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-12"
       >
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           {/* Left: Product Image */}
           <div className="relative">
             {/* Category badge */}
@@ -218,7 +220,7 @@ function ProductContent({ slug }: { slug: string }) {
             </div>
 
             {/* Image container */}
-            <div className={`relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg ${product.bgColor}`}>
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-stone-200 border border-stone-200 shadow-sm">
               <Image
                 src={product.image}
                 alt={product.name}
@@ -246,10 +248,10 @@ function ProductContent({ slug }: { slug: string }) {
           </div>
 
           {/* Right: Product Info */}
-          <div className="flex flex-col h-full">
+          <div className="flex flex-col">
             {/* Title */}
             <header className="mb-4">
-              <h1 id="product-title" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 tracking-tight">
+              <h1 id="product-title" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 tracking-tight hyphens-auto">
                 {product.name}
               </h1>
             </header>
@@ -260,9 +262,9 @@ function ProductContent({ slug }: { slug: string }) {
             </p>
 
             {/* Specifications */}
-            <div className="flex-1 bg-white rounded-2xl border border-stone-200 overflow-hidden">
-              <div className="bg-stone-50 px-4 py-2.5 border-b border-stone-200">
-                <h2 className="text-xs font-bold text-stone-900 uppercase tracking-wide flex items-center gap-1.5">
+            <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+              <div className="bg-stone-50 px-4 py-3 border-b border-stone-200">
+                <h2 className="text-sm font-semibold text-stone-900 flex items-center gap-1.5">
                   <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                   </svg>
@@ -278,15 +280,15 @@ function ProductContent({ slug }: { slug: string }) {
                       className={`group hover:bg-stone-50 transition-colors ${isList ? "flex flex-col" : "flex"}`}
                     >
                       <dt
-                        className={`px-4 text-left text-xs font-semibold text-stone-500 uppercase tracking-wide ${
-                          isList ? "pt-2" : "py-2 w-1/2"
+                        className={`px-4 text-left text-sm font-medium text-stone-600 ${
+                          isList ? "pt-2.5" : "py-2.5 w-1/2"
                         }`}
                       >
                         {spec.label}
                       </dt>
                       <dd
-                        className={`px-4 py-2 text-xs font-semibold text-emerald-700 whitespace-pre-line ${
-                          isList ? "text-left" : "text-right"
+                        className={`px-4 py-2.5 text-sm font-semibold text-emerald-700 whitespace-pre-line ${
+                          isList ? "text-left" : "text-right ml-auto"
                         }`}
                       >
                         {spec.value}
@@ -301,35 +303,14 @@ function ProductContent({ slug }: { slug: string }) {
       </section>
 
       {/* CTA Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="rounded-3xl bg-emerald-600 p-8 md:p-12 shadow-sm">
-          <div className="text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
-              {t("interestedHeading")}
-            </h2>
-            <p className="text-emerald-100 mb-8 max-w-xl mx-auto">
-              {t("interestedDescription")}
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link
-                href={getLocalizedPath("/#contact", locale)}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-emerald-700 font-bold rounded-full shadow-sm hover:bg-emerald-50 active:translate-y-px transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                {t("requestQuote")}
-              </Link>
-              <Link
-                href={productsPath}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-700 text-white font-semibold rounded-full border border-white/30 hover:bg-emerald-800 active:translate-y-px transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
-              >
-                {t("viewAllProducts")}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageCTA
+        heading={t("interestedHeading")}
+        description={t("interestedDescription")}
+        primaryLabel={t("requestQuote")}
+        primaryHref={getLocalizedPath("/#contact", locale)}
+        secondaryLabel={t("viewAllProducts")}
+        secondaryHref={productsPath}
+      />
 
       {/* Learn More - Glossary Links */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
@@ -370,13 +351,7 @@ function ProductContent({ slug }: { slug: string }) {
       </section>
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-100 py-12 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-stone-400 text-sm">
-            &copy; {new Date().getFullYear()} Indo Tropical Agriculture. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

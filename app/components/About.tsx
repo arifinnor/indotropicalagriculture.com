@@ -40,7 +40,7 @@ export default function About() {
             <p className="text-sm font-medium text-stone-500 mb-3">
               02 — {t("badge")}
             </p>
-            <h2 className="font-display text-3xl md:text-5xl font-bold mb-5 text-stone-900 text-balance">
+            <h2 className="font-display text-3xl md:text-4xl font-bold mb-5 text-stone-900 text-balance hyphens-auto">
               {t("title")}
             </h2>
             <p className="text-lg text-stone-600 mb-4 leading-relaxed text-pretty">

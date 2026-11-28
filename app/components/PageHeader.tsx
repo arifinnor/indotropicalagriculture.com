@@ -92,7 +92,7 @@ export default function PageHeader({
 
           {/* Optional Title */}
           {title && (
-            <h1 className="text-3xl md:text-4xl font-bold text-stone-900 mt-4">{title}</h1>
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-stone-900 mt-4 hyphens-auto">{title}</h1>
           )}
         </div>
       )}

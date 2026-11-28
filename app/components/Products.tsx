@@ -27,7 +27,7 @@ export default function Products() {
           <p className="text-sm font-medium text-stone-500 mb-3">
             01 — {t("badge")}
           </p>
-          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4 text-stone-900 text-balance tracking-tight">
+          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4 text-stone-900 text-balance tracking-tight hyphens-auto">
             {t("title")}
           </h2>
           <p className="text-lg text-stone-600 max-w-2xl text-pretty leading-relaxed">

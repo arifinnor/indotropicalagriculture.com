@@ -6,6 +6,7 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 
 export default function Contact() {
   const t = useTranslations("contact");
+  const tNav = useTranslations("navigation");
   const sectionRef = useRef<HTMLDivElement>(null);
   const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
@@ -48,16 +49,16 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={sectionRef} className="py-20 md:py-28 px-4 sm:px-6 bg-stone-100">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12 md:mb-16 reveal-on-scroll opacity-0">
+        <div className="text-left mb-12 md:mb-16 reveal-on-scroll opacity-0">
           <p className="text-sm font-medium text-stone-500 mb-3">
             03 — {t("badge")}
           </p>
-          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4 text-stone-900 text-balance">
+          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4 text-stone-900 text-balance hyphens-auto">
             {t("title")}
           </h2>
-          <p className="text-lg text-stone-600 max-w-2xl mx-auto text-pretty">
+          <p className="text-lg text-stone-600 max-w-2xl text-pretty">
             {t("subtitle")}
           </p>
         </div>
@@ -182,8 +183,8 @@ export default function Contact() {
           <div className="md:col-span-2 space-y-4">
             {/* Department */}
             <div className="reveal-on-scroll opacity-0 bg-white p-5 rounded-2xl shadow-sm border border-stone-200">
-              <h3 className="text-xs font-bold mb-1 text-emerald-600 uppercase tracking-wide">
-                INDO TROPICAL AGRICULTURE
+              <h3 className="text-base font-bold mb-1 text-stone-900">
+                {tNav("brand")}
               </h3>
               <p className="text-stone-600 text-sm">
                 {t("info.department")}

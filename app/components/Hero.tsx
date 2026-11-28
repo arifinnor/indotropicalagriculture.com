@@ -23,7 +23,7 @@ export default function Hero() {
               {t("badge")}
             </p>
 
-            <h1 className="font-display text-4xl md:text-6xl font-bold mb-5 text-stone-900 animate-fade-up stagger-1 text-balance">
+            <h1 className="font-display text-4xl md:text-6xl font-bold mb-5 text-stone-900 animate-fade-up stagger-1 text-balance hyphens-auto">
               {t("title")}
               <br />
               <span className="text-emerald-600">{t("titleHighlight")}</span>

@@ -6,6 +6,8 @@ import { getTranslations } from "next-intl/server";
 import ProductsClient from "./ProductsClient";
 import Navigation from "../../components/Navigation";
 import Breadcrumb from "../../components/Breadcrumb";
+import PageCTA from "../../components/PageCTA";
+import Footer from "../../components/Footer";
 
 interface ProductsPageProps {
   params: Promise<{ locale: string }>;
@@ -153,11 +155,11 @@ export default async function ProductsPage({ params }: ProductsPageProps) {
         />
 
         <section className="pb-12 px-6">
-          <div className="max-w-6xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-4 text-balance">
+          <div className="max-w-6xl mx-auto text-left">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-4 text-balance hyphens-auto">
               {pt("heading")}
             </h1>
-            <p className="text-lg md:text-xl text-stone-600 max-w-2xl mx-auto text-pretty mb-6">
+            <p className="text-lg md:text-xl text-stone-600 max-w-2xl text-pretty mb-6">
               {pt("subtitle")}
             </p>
             <Link
@@ -179,46 +181,17 @@ export default async function ProductsPage({ params }: ProductsPageProps) {
       <ProductsClient products={products} locale={locale} />
 
       {/* CTA */}
-      <section className="py-16 px-6 bg-emerald-600">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            {pt("ctaHeading")}
-          </h2>
-          <p className="text-emerald-100 mb-6 text-lg">
-            {pt("ctaDescription")}
-          </p>
-          <Link
-            href={getLocalizedPath("/#contact", locale)}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 active:translate-y-px transition-colors duration-200"
-          >
-            {pt("ctaButton")}
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </Link>
-        </div>
-      </section>
+      <PageCTA
+        heading={pt("ctaHeading")}
+        description={pt("ctaDescription")}
+        primaryLabel={pt("ctaButton")}
+        primaryHref={getLocalizedPath("/#contact", locale)}
+        secondaryLabel={pt("browseByCategory")}
+        secondaryHref={getLocalizedPath("/categories", locale)}
+      />
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-100 py-12 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-stone-400 text-sm">
-            &copy; {new Date().getFullYear()} Indo Tropical Agriculture. All rights
-            reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

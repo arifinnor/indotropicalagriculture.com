@@ -7,6 +7,8 @@ import { locales } from "@/i18n/config";
 import { getLocalizedPath, getLocalizedUrl, pickLocalized } from "../../../lib/i18n-utils";
 import Navigation from "../../../components/Navigation";
 import Breadcrumb from "../../../components/Breadcrumb";
+import PageCTA from "../../../components/PageCTA";
+import Footer from "../../../components/Footer";
 
 interface GlossaryTermPageProps {
   params: Promise<{ locale: string; term: string }>;
@@ -166,6 +168,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
   const term = getGlossaryTermBySlug(termSlug);
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
   const t = await getTranslations({ locale, namespace: "glossaryTermPage" });
+  const pt = await getTranslations({ locale, namespace: "productPage" });
 
   if (!term) {
     notFound();
@@ -220,7 +223,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance">
+            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
               What is {title}?
             </h1>
 
@@ -302,46 +305,17 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
       </article>
 
       {/* CTA */}
-      <section className="py-16 px-6 bg-emerald-600">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            {t("ctaHeading")}
-          </h2>
-          <p className="text-emerald-100 mb-6 text-lg max-w-2xl mx-auto">
-            {t("ctaDescription")}
-          </p>
-          <Link
-            href={getLocalizedPath("/#contact", locale)}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 active:translate-y-px transition-colors duration-200"
-          >
-            {t("ctaButton")}
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </Link>
-        </div>
-      </section>
+      <PageCTA
+        heading={t("ctaHeading")}
+        description={t("ctaDescription")}
+        primaryLabel={t("ctaButton")}
+        primaryHref={getLocalizedPath("/#contact", locale)}
+        secondaryLabel={pt("viewAllProducts")}
+        secondaryHref={getLocalizedPath("/products", locale)}
+      />
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-100 py-12 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-stone-400 text-sm">
-            &copy; {new Date().getFullYear()} Indo Tropical Agriculture. All rights
-            reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

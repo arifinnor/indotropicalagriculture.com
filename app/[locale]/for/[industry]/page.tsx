@@ -8,6 +8,8 @@ import { products } from "@/app/lib/products-data";
 import { getLocalizedPath, getLocalizedUrl } from "@/app/lib/i18n-utils";
 import Navigation from "@/app/components/Navigation";
 import Breadcrumb from "@/app/components/Breadcrumb";
+import PageCTA from "@/app/components/PageCTA";
+import Footer from "@/app/components/Footer";
 
 interface IndustryPageProps {
   params: Promise<{ locale: string; industry: string }>;
@@ -126,6 +128,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
   const industryData = getIndustryBySlug(industry);
   const t = await getTranslations({ locale, namespace: "industry" });
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
+  const pt = await getTranslations({ locale, namespace: "productPage" });
 
   if (!industryData) {
     return (
@@ -178,14 +181,11 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       />
 
       <section className="pb-16 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="text-6xl mb-6" role="img" aria-label={industryName}>
-            {industryData.icon}
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-stone-900 mb-4">
+        <div className="max-w-6xl mx-auto text-left">
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4 hyphens-auto">
             {t("heroTitle", { industry: industryName })}
           </h1>
-          <p className="text-lg md:text-xl text-stone-600 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-stone-600 max-w-2xl">
             {industryData.description[locale as "en" | "de"]}
           </p>
         </div>
@@ -202,11 +202,11 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
             {industryData.benefits.map((benefit: Record<string, string>, index: number) => (
               <div
                 key={index}
-                className="bg-white rounded-xl shadow-md p-6 border border-stone-200"
+                className="bg-white rounded-xl shadow-sm p-6 border border-stone-200"
               >
-                <div className="flex items-start">
-                  <span className="text-2xl mr-4 mt-1" role="img" aria-hidden="true">
-                    ✓
+                <div className="flex items-start gap-4">
+                  <span className="text-sm font-mono font-semibold text-emerald-600 tabular-nums pt-1">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <p className="text-lg text-stone-700">
                     {benefit[locale as "en" | "de"]}
@@ -294,35 +294,17 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 px-6 bg-emerald-600">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            {t("ctaTitle", { industry: industryName })}
-          </h2>
-          <p className="text-emerald-100 mb-6 text-lg">
-            {t("ctaSubtitle", { industry: industryName })}
-          </p>
-          <Link
-            href={`mailto:exports@indotropicalagriculture.com?subject=${encodeURIComponent(industryData.ctaText[locale as "en" | "de"])}`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
-          >
-            {industryData.ctaText[locale as "en" | "de"]}
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </Link>
-        </div>
-      </section>
+      <PageCTA
+        heading={t("ctaTitle", { industry: industryName })}
+        description={t("ctaSubtitle", { industry: industryName })}
+        primaryLabel={industryData.ctaText[locale as "en" | "de"]}
+        primaryHref={`mailto:exports@indotropicalagriculture.com?subject=${encodeURIComponent(industryData.ctaText[locale as "en" | "de"])}`}
+        secondaryLabel={pt("viewAllProducts")}
+        secondaryHref={getLocalizedPath("/products", locale)}
+      />
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-100 py-12 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-stone-400 text-sm">
-            &copy; {new Date().getFullYear()} Indo Tropical Agriculture. All rights
-            reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }
