@@ -5,6 +5,7 @@ import { getTranslations, getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locales } from "@/i18n/config";
 import GoogleAnalytics from "../components/GoogleAnalytics";
+import { getLocalizedUrl } from "../lib/i18n-utils";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -83,7 +84,7 @@ export async function generateMetadata({
       images: ["https://indotropicalagriculture.com/og-image.svg"],
     },
     alternates: {
-      canonical: locale === "en" ? "https://indotropicalagriculture.com" : "https://indotropicalagriculture.com/de",
+      canonical: getLocalizedUrl("/", locale),
       languages: {
         en: "https://indotropicalagriculture.com",
         de: "https://indotropicalagriculture.com/de",

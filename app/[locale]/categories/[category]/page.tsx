@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getCategories, getProductsByCategory } from "../../../lib/products-data";
+import { getLocalizedPath, getLocalizedUrl, pickLocalized } from "../../../lib/i18n-utils";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -54,9 +55,7 @@ export async function generateMetadata({
 
   const categoryKey = categorySlug.toLowerCase();
 
-  const url = locale === "en"
-    ? `https://indotropicalagriculture.com/categories/${categorySlug}`
-    : `https://indotropicalagriculture.com/de/categories/${categorySlug}`;
+  const url = getLocalizedUrl(`/categories/${categorySlug}`, locale);
 
   const localeMap: Record<string, string> = {
     en: "en_US",
@@ -113,27 +112,21 @@ function getCategoryJsonLd(
   categorySlug: string,
   categoryName: string,
   products: ReturnType<typeof getProductsByCategory>,
-  bt: Awaited<ReturnType<typeof getTranslations>>
+  bt: Awaited<ReturnType<typeof getTranslations>>,
+  t: Awaited<ReturnType<typeof getTranslations>>
 ) {
-  const baseUrl = locale === "en"
-    ? "https://indotropicalagriculture.com"
-    : "https://indotropicalagriculture.com/de";
-
-  const categoryTitle = locale === "en"
-    ? `Indo Tropical Agriculture ${categoryName}`
-    : `Indo Tropical Agriculture ${categoryName}`;
-
-  const description = locale === "en"
-    ? `Premium ${categoryName.toLowerCase()} sourced directly from Indonesian farmers. Wholesale export to European and global markets.`
-    : `Premium-${categoryName.toLowerCase()} direkt von indonesischen Bauern bezogen. Großexport für europäische und globale Märkte.`;
+  const baseUrl = getLocalizedUrl("/", locale);
+  const categoryUrl = getLocalizedUrl(`/categories/${categorySlug}`, locale);
+  const categoryTitle = `Indo Tropical Agriculture ${categoryName}`;
+  const description = t("categoryCollectionDescription", { category: categoryName.toLowerCase() });
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": `${baseUrl}/categories/${categorySlug}#collection`,
-        url: `${baseUrl}/categories/${categorySlug}`,
+        "@id": `${categoryUrl}#collection`,
+        url: categoryUrl,
         name: categoryTitle,
         description,
         numberOfItems: products.length,
@@ -205,8 +198,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const allGlossaryTerms = getGlossaryTerms();
 
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
-  const jsonLd = getCategoryJsonLd(locale, categorySlug, categoryName, products, bt);
-  const getGlossaryPath = (slug: string) => locale === "en" ? `/what-is/${slug}` : `/${locale}/what-is/${slug}`;
+  const jsonLd = getCategoryJsonLd(locale, categorySlug, categoryName, products, bt, t);
 
   return (
     <main id="main-content" className="min-h-dvh bg-stone-100">
@@ -229,17 +221,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </p>
           <p className="text-sm text-stone-500 mt-4 mb-6">
             {products.length} {products.length === 1
-              ? (locale === "en" ? "product available" : "Produkt verfügbar")
-              : (locale === "en" ? "products available" : "Produkte verfügbar")}
+              ? t("productAvailable")
+              : t("productsAvailable")}
           </p>
           <Link
-            href={locale === "en" ? "/products" : `/${locale}/products`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-emerald-700 font-semibold rounded-full border border-emerald-200 hover:bg-emerald-50 hover:border-emerald-300 transition-all shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            href={getLocalizedPath("/products", locale)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-emerald-700 font-semibold rounded-full border border-emerald-200 hover:bg-emerald-50 hover:border-emerald-300 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
             </svg>
-            {locale === "en" ? "Browse All Products" : "Alle Produkte durchsuchen"}
+            {t("browseAllProducts")}
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -257,20 +249,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <section className="py-12 px-6 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl font-bold text-stone-900 mb-3">
-            {locale === "en" ? "Learn About Indonesian Exports" : "Erfahren Sie mehr über indonesische Exporte"}
+            {t("learnTitle")}
           </h2>
           <p className="text-stone-600 mb-6">
-            {locale === "en"
-              ? "Understanding the terminology and standards helps you make informed purchasing decisions."
-              : "Das Verständnis der Terminologie und Standards hilft Ihnen, fundierte Kaufentscheidungen zu treffen."}
+            {t("learnDescription")}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {allGlossaryTerms.slice(0, 4).map((term) => {
-              const termTitle = locale === "en" ? term.title.en : term.title.de;
+              const termTitle = pickLocalized(term.title, locale);
               return (
                 <Link
                   key={term.id}
-                  href={getGlossaryPath(term.slug)}
+                  href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
                   className="inline-flex items-center px-4 py-2 bg-emerald-50 text-emerald-700 text-sm font-medium rounded-full border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-300 transition-colors"
                 >
                   <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -281,10 +271,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               );
             })}
             <Link
-              href={locale === "en" ? "/glossary" : `/${locale}/glossary`}
+              href={getLocalizedPath("/glossary", locale)}
               className="inline-flex items-center px-4 py-2 bg-stone-100 text-stone-700 text-sm font-medium rounded-full border border-stone-200 hover:bg-stone-200 hover:border-stone-300 transition-colors"
             >
-              {locale === "en" ? "View All Terms →" : "Alle Begriffe anzeigen →"}
+              {t("viewAllTerms")}
             </Link>
           </div>
         </div>
@@ -294,25 +284,22 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <section className="py-16 px-6 bg-emerald-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-white mb-4">
-            {locale === "en"
-              ? "Can't Find What You're Looking For?"
-              : "Sie finden nicht, was Sie suchen?"}
+            {t("categoryCtaHeading")}
           </h2>
           <p className="text-emerald-100 mb-6 text-lg">
-            {locale === "en"
-              ? "We offer many more products beyond our catalog. Contact us to discuss your specific requirements."
-              : "Wir bieten viele weitere Produkte über unseren Katalog hinaus. Kontaktieren Sie uns, um Ihre speziellen Anforderungen zu besprechen."}
+            {t("categoryCtaDescription")}
           </p>
           <Link
-            href={locale === "en" ? "/#contact" : `/${locale}/#contact`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 transition-colors"
+            href={getLocalizedPath("/#contact", locale)}
+            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 active:translate-y-px transition-colors duration-200"
           >
-            {locale === "en" ? "Contact Us" : "Kontaktieren Sie uns"}
+            {t("categoryCtaButton")}
             <svg
               className="w-4 h-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"

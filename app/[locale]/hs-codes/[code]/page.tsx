@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getHSCodeBySlug, getHSCodes, getRelatedHSCodes } from "@/data/hs-codes";
 import { locales } from "@/i18n/config";
+import { getLocalizedPath, getLocalizedUrl, pickLocalized } from "../../../lib/i18n-utils";
 import Navigation from "../../../components/Navigation";
 import Breadcrumb from "../../../components/Breadcrumb";
 
@@ -31,18 +32,16 @@ export async function generateMetadata({ params }: HSCodePageProps): Promise<Met
     };
   }
 
-  const url = locale === "en"
-    ? `https://indotropicalagriculture.com/hs-code-${code}`
-    : `https://indotropicalagriculture.com/de/hs-code-${code}`;
+  const url = getLocalizedUrl(`/hs-code-${code}`, locale);
 
   const localeMap: Record<string, string> = {
     en: "en_US",
     de: "de_DE",
   };
 
-  const metaTitle = locale === "en" ? hsCode.metaTitle.en : hsCode.metaTitle.de;
-  const metaDescription = locale === "en" ? hsCode.metaDescription.en : hsCode.metaDescription.de;
-  const keywords = locale === "en" ? hsCode.keywords.en : hsCode.keywords.de;
+  const metaTitle = pickLocalized(hsCode.metaTitle, locale);
+  const metaDescription = pickLocalized(hsCode.metaDescription, locale);
+  const keywords = pickLocalized(hsCode.keywords, locale);
 
   return {
     title: metaTitle,
@@ -63,7 +62,7 @@ export async function generateMetadata({ params }: HSCodePageProps): Promise<Met
           url: "https://indotropicalagriculture.com/og-image.svg",
           width: 1200,
           height: 630,
-          alt: locale === "en" ? hsCode.name.en : hsCode.name.de,
+          alt: pickLocalized(hsCode.name, locale),
         },
       ],
     },
@@ -84,22 +83,24 @@ export async function generateMetadata({ params }: HSCodePageProps): Promise<Met
 }
 
 // JSON-LD Schema for HS Code pages
-function getHSCodeJsonLd(locale: string, hsCode: ReturnType<typeof getHSCodeBySlug>) {
+function getHSCodeJsonLd(
+  locale: string,
+  hsCode: ReturnType<typeof getHSCodeBySlug>,
+  bt: Awaited<ReturnType<typeof getTranslations>>
+) {
   if (!hsCode) return {};
 
-  const baseUrl = locale === "en"
-    ? "https://indotropicalagriculture.com"
-    : "https://indotropicalagriculture.com/de";
-
-  const name = locale === "en" ? hsCode.name.en : hsCode.name.de;
-  const description = locale === "en" ? hsCode.description.en : hsCode.description.de;
+  const baseUrl = getLocalizedUrl("/", locale);
+  const hsCodeUrl = getLocalizedUrl(`/hs-code-${hsCode.slug}`, locale);
+  const name = pickLocalized(hsCode.name, locale);
+  const description = pickLocalized(hsCode.description, locale);
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Article",
-        "@id": `${baseUrl}/hs-code-${hsCode.slug}#article`,
+        "@id": `${hsCodeUrl}#article`,
         headline: name,
         description,
         datePublished: "2026-03-15",
@@ -120,10 +121,10 @@ function getHSCodeJsonLd(locale: string, hsCode: ReturnType<typeof getHSCodeBySl
         },
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": `${baseUrl}/hs-code-${hsCode.slug}`,
+          "@id": hsCodeUrl,
         },
         articleSection: "Import Regulations",
-        keywords: (locale === "en" ? hsCode.keywords.en : hsCode.keywords.de).join(", "),
+        keywords: pickLocalized(hsCode.keywords, locale).join(", "),
       },
       {
         "@type": "BreadcrumbList",
@@ -131,20 +132,20 @@ function getHSCodeJsonLd(locale: string, hsCode: ReturnType<typeof getHSCodeBySl
           {
             "@type": "ListItem",
             position: 1,
-            name: locale === "en" ? "Home" : "Startseite",
+            name: bt("home"),
             item: baseUrl,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: locale === "en" ? "HS Code Reference" : "HS-Code-Referenz",
-            item: `${baseUrl}/hs-code-${hsCode.slug}`,
+            name: bt("hsCodeReference"),
+            item: hsCodeUrl,
           },
         ],
       },
       {
         "@type": "DefinedTerm",
-        "@id": `${baseUrl}/hs-code-${hsCode.slug}#hscode`,
+        "@id": `${hsCodeUrl}#hscode`,
         name,
         description,
         inDefinedTermSet: {
@@ -162,42 +163,23 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
   const { locale, code } = await params;
   const hsCode = getHSCodeBySlug(code);
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
+  const t = await getTranslations({ locale, namespace: "hsCodePage" });
 
   if (!hsCode) {
     notFound();
   }
 
-  const jsonLd = getHSCodeJsonLd(locale, hsCode);
+  const jsonLd = getHSCodeJsonLd(locale, hsCode, bt);
   const relatedCodes = getRelatedHSCodes(hsCode.id);
 
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
-  const getHSCodePath = (slug: string) => locale === "en" ? `/hs-code-${slug}` : `/${locale}/hs-code-${slug}`;
-
   // Get localized content
-  const name = locale === "en" ? hsCode.name.en : hsCode.name.de;
-  const description = locale === "en" ? hsCode.description.en : hsCode.description.de;
-  const structure = locale === "en" ? hsCode.structure.en : hsCode.structure.de;
-  const euDuty = locale === "en" ? hsCode.euDuty.en : hsCode.euDuty.de;
-  const usDuty = locale === "en" ? hsCode.usDuty.en : hsCode.usDuty.de;
-  const certifications = locale === "en" ? hsCode.certifications.en : hsCode.certifications.de;
-  const regulations = locale === "en" ? hsCode.regulations.en : hsCode.regulations.de;
-
-  // UI strings
-  const hsCodeLabel = locale === "en" ? "HS Code" : "HS-Code";
-  const productsLabel = locale === "en" ? "Products" : "Produkte";
-  const structureLabel = locale === "en" ? "HS Code Structure" : "HS-Code-Struktur";
-  const euDutyLabel = locale === "en" ? "EU Import Duty" : "EU-Importzoll";
-  const usDutyLabel = locale === "en" ? "US Import Duty" : "US-Importzoll";
-  const certificationsLabel = locale === "en" ? "Required Certifications" : "Erforderliche Zertifizierungen";
-  const regulationsLabel = locale === "en" ? "Import Regulations" : "Importvorschriften";
-  const relatedCodesLabel = locale === "en" ? "Related HS Codes" : "Verwandte HS-Codes";
-  const viewMore = locale === "en" ? "View Details" : "Mehr erfahren";
-  const contactCta = locale === "en" ? "Need Help with HS Code Compliance?" : "Hilfe bei HS-Code-Compliance?";
-  const contactDesc = locale === "en"
-    ? `Our team can help you understand the import requirements for ${name}. Contact us for detailed information on documentation, certifications, and importing from Indonesia.`
-    : `Unser Team kann Ihnen helfen, die Importanforderungen für ${name} zu verstehen. Kontaktieren Sie uns für detaillierte Informationen zu Dokumentationen, Zertifizierungen und dem Import aus Indonesien.`;
-  const contactButton = locale === "en" ? "Contact Our Team" : "Kontaktieren Sie unser Team";
-  const rateLabel = locale === "en" ? "Rate" : "Satz";
+  const name = pickLocalized(hsCode.name, locale);
+  const description = pickLocalized(hsCode.description, locale);
+  const structure = pickLocalized(hsCode.structure, locale);
+  const euDuty = pickLocalized(hsCode.euDuty, locale);
+  const usDuty = pickLocalized(hsCode.usDuty, locale);
+  const certifications = pickLocalized(hsCode.certifications, locale);
+  const regulations = pickLocalized(hsCode.regulations, locale);
 
   return (
     <main id="main-content" className="min-h-dvh bg-stone-100">
@@ -212,32 +194,30 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
 
       {/* Breadcrumb + Header */}
       <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-      <Breadcrumb
-        items={[
-          { label: bt("home"), href: getHomePath() },
-          { label: bt("hsCodeReference") },
-        ]}
-      />
+        <Breadcrumb
+          items={[
+            { label: bt("home"), href: getLocalizedPath("/", locale) },
+            { label: bt("hsCodeReference") },
+          ]}
+        />
 
-      <section className="pb-8 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-sm font-semibold rounded-full">
-              {hsCodeLabel} {hsCode.code}
-            </span>
-          </div>
-
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance">
-            {name}
-          </h1>
-
-          <div className="bg-white rounded-lg p-6 border-l-4 border-emerald-500 shadow-sm">
-            <p className="text-lg text-stone-700 leading-relaxed">
-              {description}
+        <section className="pb-8 px-6">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-sm font-medium text-stone-500 mb-3">
+              {t("hsCodeLabel")} {hsCode.code}
             </p>
+
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance">
+              {name}
+            </h1>
+
+            <div className="bg-white rounded-lg p-6 border-l-4 border-emerald-500 shadow-sm">
+              <p className="text-lg text-stone-700 leading-relaxed">
+                {description}
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
       </div>
 
       {/* Content Sections */}
@@ -247,7 +227,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
           {hsCode.products.length > 0 && (
             <section className="mb-10">
               <h2 className="text-2xl font-bold text-stone-900 mb-4">
-                {productsLabel}
+                {t("productsLabel")}
               </h2>
               <div className="flex flex-wrap gap-2">
                 {hsCode.products.map((product) => (
@@ -265,7 +245,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
           {/* HS Code Structure */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold text-stone-900 mb-4">
-              {structureLabel}
+              {t("structureLabel")}
             </h2>
             <div className="bg-white rounded-lg p-6 border border-stone-200">
               <code className="text-emerald-700 font-mono text-sm">
@@ -277,16 +257,16 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
           {/* Import Duties */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold text-stone-900 mb-4">
-              {locale === "en" ? "Import Duties" : "Importzölle"}
+              {t("importDutiesLabel")}
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-white rounded-lg p-6 border border-stone-200">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-2xl">🇪🇺</span>
-                  <h3 className="text-lg font-semibold text-stone-900">{euDutyLabel}</h3>
+                  <h3 className="text-lg font-semibold text-stone-900">{t("euDutyLabel")}</h3>
                 </div>
                 <div className="mb-2">
-                  <span className="text-sm text-stone-500">{rateLabel}:</span>
+                  <span className="text-sm text-stone-500">{t("rateLabel")}:</span>
                   <span className="ml-2 text-xl font-bold text-emerald-600">{hsCode.euDuty.rate}</span>
                 </div>
                 <p className="text-sm text-stone-600">{euDuty}</p>
@@ -294,10 +274,10 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
               <div className="bg-white rounded-lg p-6 border border-stone-200">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-2xl">🇺🇸</span>
-                  <h3 className="text-lg font-semibold text-stone-900">{usDutyLabel}</h3>
+                  <h3 className="text-lg font-semibold text-stone-900">{t("usDutyLabel")}</h3>
                 </div>
                 <div className="mb-2">
-                  <span className="text-sm text-stone-500">{rateLabel}:</span>
+                  <span className="text-sm text-stone-500">{t("rateLabel")}:</span>
                   <span className="ml-2 text-xl font-bold text-emerald-600">{hsCode.usDuty.rate}</span>
                 </div>
                 <p className="text-sm text-stone-600">{usDuty}</p>
@@ -308,7 +288,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
           {/* Certifications */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold text-stone-900 mb-4">
-              {certificationsLabel}
+              {t("certificationsLabel")}
             </h2>
             <div className="bg-white rounded-lg p-6 border border-stone-200">
               <ul className="space-y-2">
@@ -327,7 +307,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
           {/* Regulations */}
           <section className="mb-10">
             <h2 className="text-2xl font-bold text-stone-900 mb-4">
-              {regulationsLabel}
+              {t("regulationsLabel")}
             </h2>
             <div className="space-y-6">
               {regulations.map((regulation, index) => (
@@ -347,24 +327,22 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
           {relatedCodes.length > 0 && (
             <section className="mt-16 pt-8 border-t border-stone-300">
               <h2 className="text-2xl font-bold text-stone-900 mb-6">
-                {relatedCodesLabel}
+                {t("relatedCodesLabel")}
               </h2>
               <div className="grid gap-6 md:grid-cols-3">
                 {relatedCodes.map((relatedCode) => {
-                  const relatedName = locale === "en" ? relatedCode.name.en : relatedCode.name.de;
-                  const relatedDesc = locale === "en"
-                    ? relatedCode.description.en.substring(0, 100) + "..."
-                    : relatedCode.description.de.substring(0, 100) + "...";
+                  const relatedName = pickLocalized(relatedCode.name, locale);
+                  const relatedDesc = pickLocalized(relatedCode.description, locale).substring(0, 100) + "...";
 
                   return (
                     <Link
                       key={relatedCode.id}
-                      href={getHSCodePath(relatedCode.slug)}
+                      href={getLocalizedPath(`/hs-code-${relatedCode.slug}`, locale)}
                       className="group bg-white rounded-lg p-5 border border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all"
                     >
-                      <div className="inline-block px-2 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full mb-3">
-                        {hsCodeLabel} {relatedCode.code}
-                      </div>
+                      <p className="text-xs font-medium text-stone-500 mb-2">
+                        {t("hsCodeLabel")} {relatedCode.code}
+                      </p>
                       <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-600 transition-colors">
                         {relatedName}
                       </h3>
@@ -372,7 +350,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
                         {relatedDesc}
                       </p>
                       <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
-                        {viewMore}
+                        {t("viewMore")}
                         <svg
                           className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
                           fill="none"
@@ -396,16 +374,16 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
       <section className="py-16 px-6 bg-emerald-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-white mb-4">
-            {contactCta}
+            {t("ctaHeading")}
           </h2>
           <p className="text-emerald-100 mb-6 text-lg max-w-2xl mx-auto">
-            {contactDesc}
+            {t("ctaDescription", { name })}
           </p>
           <Link
-            href={locale === "en" ? "/#contact" : `/${locale}/#contact`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 transition-colors"
+            href={getLocalizedPath("/#contact", locale)}
+            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 active:translate-y-px transition-colors duration-200"
           >
-            {contactButton}
+            {t("ctaButton")}
             <svg
               className="w-4 h-4"
               fill="none"

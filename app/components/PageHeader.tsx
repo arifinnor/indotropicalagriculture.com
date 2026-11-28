@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale } from "next-intl";
-import { locales, defaultLocale } from "@/i18n/config";
-import { usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { getLocalizedPath } from "../lib/i18n-utils";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 interface BreadcrumbItem {
   label: string;
@@ -26,22 +26,7 @@ export default function PageHeader({
   showLanguageSwitcher = true,
 }: PageHeaderProps) {
   const locale = useLocale();
-  const pathname = usePathname();
-
-  // Build locale-aware href for language switcher
-  const getLocaleHref = (targetLocale: string) => {
-    const pathWithoutLocale = pathname.startsWith(`/${locale}/`)
-      ? pathname.slice(`/${locale}`.length)
-      : pathname === `/${locale}`
-        ? "/"
-        : pathname;
-
-    const prefix = targetLocale === defaultLocale ? "" : `/${targetLocale}`;
-    const path = pathWithoutLocale === "/" ? "" : pathWithoutLocale;
-    return `${prefix}${path}` || "/";
-  };
-
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
+  const t = useTranslations("navigation");
 
   return (
     <>
@@ -52,10 +37,10 @@ export default function PageHeader({
       >
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link
-            href={getHomePath()}
+            href={getLocalizedPath("/", locale)}
             className="text-xl font-bold text-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 rounded"
           >
-            Indo Tropical Agriculture
+            {t("brand")}
           </Link>
 
           <div className="flex items-center gap-4">
@@ -68,28 +53,12 @@ export default function PageHeader({
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
-                {backLabel || (locale === "en" ? "Back" : "Zurück")}
+                {backLabel || t("back")}
               </Link>
             )}
 
             {/* Language Switcher */}
-            {showLanguageSwitcher && (
-              <div className="flex items-center gap-1 border border-stone-200 rounded-full p-1">
-                {locales.map((loc) => (
-                  <Link
-                    key={loc}
-                    href={getLocaleHref(loc)}
-                    className={`px-3 py-1 text-sm font-medium rounded-full transition-colors ${
-                      locale === loc
-                        ? "bg-emerald-600 text-white"
-                        : "text-stone-600 hover:bg-stone-100"
-                    }`}
-                  >
-                    {loc.toUpperCase()}
-                  </Link>
-                ))}
-              </div>
-            )}
+            {showLanguageSwitcher && <LanguageSwitcher />}
           </div>
         </div>
       </nav>

@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { getLocalizedPath } from "../../lib/i18n-utils";
 
 const CATEGORY_COLORS: Record<string, string> = {
-  spices: "bg-amber-100 text-amber-800 border-amber-200 hover:border-amber-300 hover:bg-amber-200",
-  herbs: "bg-emerald-100 text-emerald-800 border-emerald-200 hover:border-emerald-300 hover:bg-emerald-200",
-  nuts: "bg-orange-100 text-orange-800 border-orange-200 hover:border-orange-300 hover:bg-orange-200",
-  coffee: "bg-stone-200 text-stone-800 border-stone-300 hover:border-stone-400 hover:bg-stone-300",
-  beans: "bg-green-100 text-green-800 border-green-200 hover:border-green-300 hover:bg-green-200",
-  seafood: "bg-blue-100 text-blue-800 border-blue-200 hover:border-blue-300 hover:bg-blue-200",
-  other: "bg-stone-100 text-stone-800 border-stone-200 hover:border-stone-300 hover:bg-stone-200",
+  spices: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  herbs: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  nuts: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  coffee: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  beans: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  seafood: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  other: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
 };
 
 interface Category {
@@ -36,8 +37,6 @@ const CATEGORY_ICONS: Record<string, string> = {
 };
 
 export default function CategoriesClient({ categories, locale }: CategoriesClientProps) {
-  const getCategoryPath = (slug: string) => locale === "en" ? `/categories/${slug}` : `/${locale}/categories/${slug}`;
-
   return (
     <section className="py-12 px-6">
       <div className="max-w-6xl mx-auto">
@@ -49,7 +48,7 @@ export default function CategoriesClient({ categories, locale }: CategoriesClien
             return (
               <Link
                 key={category.slug}
-                href={getCategoryPath(category.slug)}
+                href={getLocalizedPath(`/categories/${category.slug}`, locale)}
                 className="group"
               >
                 <div

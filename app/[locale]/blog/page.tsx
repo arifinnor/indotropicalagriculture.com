@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getBlogPosts, blogCategories } from "@/data/blog-posts";
+import { getLocalizedPath, getLocalizedUrl, pickLocalized } from "../../lib/i18n-utils";
 import Navigation from "../../components/Navigation";
 import Breadcrumb from "../../components/Breadcrumb";
 
@@ -11,22 +12,12 @@ interface BlogPageProps {
 
 export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "blogPage" });
 
-  const title = locale === "en"
-    ? "Blog | Indo Tropical Agriculture"
-    : "Blog | Indo Tropical Agriculture";
-
-  const description = locale === "en"
-    ? "Insights and resources for B2B spice importers: Indonesian agricultural export guides, sustainability practices, quality control, and shipping logistics."
-    : "Einblicke und Ressourcen für B2B-Gewürzimporteure: Indonesische Landwirtschaftsexportleitfäden, Nachhaltigkeitspraktiken, Qualitätskontrolle und Versandlogistik.";
-
-  const keywords = locale === "en"
-    ? ["indonesian spice blog", "b2b import guide", "spice export", "indonesian agriculture"]
-    : ["indonesischer gewürz-blog", "b2b-import-leitfaden", "gewürzexport", "indonesische landwirtschaft"];
-
-  const url = locale === "en"
-    ? "https://indotropicalagriculture.com/blog"
-    : "https://indotropicalagriculture.com/de/blog";
+  const title = t("metaTitle");
+  const description = t("metaDescription");
+  const keywords = t.raw("metaKeywords") as string[];
+  const url = getLocalizedUrl("/blog", locale);
 
   const localeMap: Record<string, string> = {
     en: "en_US",
@@ -70,11 +61,13 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
 }
 
 // JSON-LD Schema for blog index
-function getBlogIndexJsonLd(locale: string, bt: Awaited<ReturnType<typeof getTranslations>>) {
-  const baseUrl = locale === "en"
-    ? "https://indotropicalagriculture.com"
-    : "https://indotropicalagriculture.com/de";
-
+function getBlogIndexJsonLd(
+  locale: string,
+  bt: Awaited<ReturnType<typeof getTranslations>>,
+  t: Awaited<ReturnType<typeof getTranslations>>
+) {
+  const baseUrl = getLocalizedUrl("/", locale);
+  const blogUrl = getLocalizedUrl("/blog", locale);
   const posts = getBlogPosts();
 
   return {
@@ -82,15 +75,13 @@ function getBlogIndexJsonLd(locale: string, bt: Awaited<ReturnType<typeof getTra
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": `${baseUrl}/blog#collection`,
-        url: `${baseUrl}/blog`,
-        name: locale === "en" ? "Blog - Indo Tropical Agriculture" : "Blog - Indo Tropical Agriculture",
-        description: locale === "en"
-          ? "Collection of articles about Indonesian agricultural exports, spice trade, and B2B import guidance."
-          : "Sammlung von Artikeln über indonesische Landwirtschaftsexporte, Gewürzhandel und B2B-Importberatung.",
+        "@id": `${blogUrl}#collection`,
+        url: blogUrl,
+        name: t("collectionName"),
+        description: t("collectionDescription"),
         about: {
           "@type": "Thing",
-          name: locale === "en" ? "Indonesian Agricultural Exports" : "Indonesische Landwirtschaftsexporte",
+          name: t("aboutName"),
         },
       },
       {
@@ -106,15 +97,15 @@ function getBlogIndexJsonLd(locale: string, bt: Awaited<ReturnType<typeof getTra
             "@type": "ListItem",
             position: 2,
             name: bt("blog"),
-            item: `${baseUrl}/blog`,
+            item: blogUrl,
           },
         ],
       },
       ...posts.map((post) => ({
         "@type": "BlogPosting",
-        "@id": `${baseUrl}/blog/${post.slug}#article`,
-        headline: locale === "en" ? post.title.en : post.title.de,
-        description: locale === "en" ? post.excerpt.en : post.excerpt.de,
+        "@id": `${getLocalizedUrl(`/blog/${post.slug}`, locale)}#article`,
+        headline: pickLocalized(post.title, locale),
+        description: pickLocalized(post.excerpt, locale),
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
         author: {
@@ -131,7 +122,7 @@ function getBlogIndexJsonLd(locale: string, bt: Awaited<ReturnType<typeof getTra
         },
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": `${baseUrl}/blog/${post.slug}`,
+          "@id": getLocalizedUrl(`/blog/${post.slug}`, locale),
         },
       })),
     ],
@@ -142,28 +133,14 @@ export default async function BlogPage({ params }: BlogPageProps) {
   const { locale } = await params;
   const posts = getBlogPosts();
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
-  const jsonLd = getBlogIndexJsonLd(locale, bt);
-
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
-  const getBlogPostPath = (slug: string) => locale === "en" ? `/blog/${slug}` : `/${locale}/blog/${slug}`;
-
-  // UI strings
-  const blogTitle = locale === "en" ? "Blog & Resources" : "Blog & Ressourcen";
-  const blogSubtitle = locale === "en"
-    ? "Insights and guidance for B2B spice importers sourcing from Indonesia"
-    : "Einblicke und Beratung für B2B-Gewürzimporteure, die aus Indonesien beziehen";
-  const readMore = locale === "en" ? "Read Article" : "Artikel lesen";
-  const readTime = locale === "en" ? "min read" : "Min. Lesezeit";
-  const publishedOn = locale === "en" ? "Published" : "Veröffentlicht";
-  const recentArticles = locale === "en" ? "Recent Articles" : "Aktuelle Artikel";
-  const allCategories = locale === "en" ? "All Categories" : "Alle Kategorien";
+  const t = await getTranslations({ locale, namespace: "blogPage" });
+  const jsonLd = getBlogIndexJsonLd(locale, bt, t);
+  const dateLocale = locale === "de" ? "de-DE" : "en-US";
 
   // Format date
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return locale === "en"
-      ? date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
-      : date.toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" });
+    return date.toLocaleDateString(dateLocale, { year: "numeric", month: "long", day: "numeric" });
   };
 
   return (
@@ -179,30 +156,30 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
       {/* Breadcrumb + Header */}
       <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-      <Breadcrumb
-        items={[
-          { label: bt("home"), href: getHomePath() },
-          { label: bt("blog") },
-        ]}
-      />
+        <Breadcrumb
+          items={[
+            { label: bt("home"), href: getLocalizedPath("/", locale) },
+            { label: bt("blog") },
+          ]}
+        />
 
-      <section className="pb-12 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-stone-900 mb-4">
-            {blogTitle}
-          </h1>
-          <p className="text-xl text-stone-600">
-            {blogSubtitle}
-          </p>
-        </div>
-      </section>
+        <section className="pb-12 px-6">
+          <div className="max-w-4xl mx-auto text-center">
+            <h1 className="text-4xl md:text-5xl font-bold text-stone-900 mb-4">
+              {t("title")}
+            </h1>
+            <p className="text-xl text-stone-600">
+              {t("subtitle")}
+            </p>
+          </div>
+        </section>
       </div>
 
       {/* Categories */}
       <section className="py-8 px-6 bg-white border-b border-stone-200">
         <div className="max-w-4xl mx-auto">
           <div className="flex flex-wrap items-center gap-4 justify-center">
-            <span className="text-sm font-medium text-stone-500">{allCategories}:</span>
+            <span className="text-sm font-medium text-stone-500">{t("allCategories")}:</span>
             {blogCategories.map((category) => (
               <Link
                 key={category}
@@ -219,11 +196,11 @@ export default async function BlogPage({ params }: BlogPageProps) {
       {/* Blog Posts */}
       <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-stone-900 mb-8">{recentArticles}</h2>
+          <h2 className="text-2xl font-bold text-stone-900 mb-8">{t("recentArticles")}</h2>
           <div className="space-y-8">
             {posts.map((post) => {
-              const title = locale === "en" ? post.title.en : post.title.de;
-              const excerpt = locale === "en" ? post.excerpt.en : post.excerpt.de;
+              const title = pickLocalized(post.title, locale);
+              const excerpt = pickLocalized(post.excerpt, locale);
               const category = post.category;
 
               return (
@@ -237,14 +214,14 @@ export default async function BlogPage({ params }: BlogPageProps) {
                       {category}
                     </span>
                     <time className="text-sm text-stone-500">
-                      {publishedOn}: {formatDate(post.publishedAt)}
+                      {t("publishedOn")}: {formatDate(post.publishedAt)}
                     </time>
                     <span className="text-sm text-stone-500">
-                      {post.readTime} {readTime}
+                      {post.readTime} {t("readTime")}
                     </span>
                   </div>
 
-                  <Link href={getBlogPostPath(post.slug)}>
+                  <Link href={getLocalizedPath(`/blog/${post.slug}`, locale)}>
                     <h3 className="text-2xl font-bold text-stone-900 mb-3 hover:text-emerald-600 transition-colors">
                       {title}
                     </h3>
@@ -255,10 +232,10 @@ export default async function BlogPage({ params }: BlogPageProps) {
                   </p>
 
                   <Link
-                    href={getBlogPostPath(post.slug)}
+                    href={getLocalizedPath(`/blog/${post.slug}`, locale)}
                     className="inline-flex items-center text-emerald-600 hover:text-emerald-700 font-medium"
                   >
-                    {readMore}
+                    {t("readMore")}
                     <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
@@ -274,18 +251,16 @@ export default async function BlogPage({ params }: BlogPageProps) {
       <section className="py-16 px-6 bg-emerald-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-white mb-4">
-            {locale === "en" ? "Need More Information?" : "Benötigen Sie weitere Informationen?"}
+            {t("ctaHeading")}
           </h2>
           <p className="text-emerald-100 mb-6 text-lg max-w-2xl mx-auto">
-            {locale === "en"
-              ? "Our team is ready to help with your Indonesian spice import needs. Contact us for detailed information, pricing, and samples."
-              : "Unser Team ist bereit, Ihnen bei Ihren indonesischen Gewürzimportbedürfnissen zu helfen. Kontaktieren Sie uns für detaillierte Informationen, Preise und Muster."}
+            {t("ctaDescription")}
           </p>
           <Link
-            href={locale === "en" ? "/#contact" : `/${locale}/#contact`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 transition-colors"
+            href={getLocalizedPath("/#contact", locale)}
+            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 active:translate-y-px transition-colors duration-200"
           >
-            {locale === "en" ? "Get in Touch" : "Kontaktieren Sie uns"}
+            {t("ctaButton")}
             <svg
               className="w-4 h-4"
               fill="none"

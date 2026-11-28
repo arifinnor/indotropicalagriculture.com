@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getComparisonBySlug, getComparisons, getRelatedComparisons } from "@/data/comparisons";
 import { locales } from "@/i18n/config";
+import { getLocalizedPath, getLocalizedUrl, pickLocalized } from "../../../lib/i18n-utils";
 import Navigation from "../../../components/Navigation";
 import Breadcrumb from "../../../components/Breadcrumb";
 
@@ -31,18 +32,16 @@ export async function generateMetadata({ params }: ComparisonPageProps): Promise
     };
   }
 
-  const url = locale === "en"
-    ? `https://indotropicalagriculture.com/vs/${slug}`
-    : `https://indotropicalagriculture.com/de/vs/${slug}`;
+  const url = getLocalizedUrl(`/vs/${slug}`, locale);
 
   const localeMap: Record<string, string> = {
     en: "en_US",
     de: "de_DE",
   };
 
-  const metaTitle = locale === "en" ? comparison.metaTitle.en : comparison.metaTitle.de;
-  const metaDescription = locale === "en" ? comparison.metaDescription.en : comparison.metaDescription.de;
-  const keywords = locale === "en" ? comparison.keywords.en : comparison.keywords.de;
+  const metaTitle = pickLocalized(comparison.metaTitle, locale);
+  const metaDescription = pickLocalized(comparison.metaDescription, locale);
+  const keywords = pickLocalized(comparison.keywords, locale);
 
   return {
     title: metaTitle,
@@ -63,9 +62,7 @@ export async function generateMetadata({ params }: ComparisonPageProps): Promise
           url: "https://indotropicalagriculture.com/og-image.svg",
           width: 1200,
           height: 630,
-          alt: locale === "en"
-            ? `${comparison.productA.name.en} vs ${comparison.productB.name.en}`
-            : `${comparison.productA.name.de} vs ${comparison.productB.name.de}`,
+          alt: `${pickLocalized(comparison.productA.name, locale)} vs ${pickLocalized(comparison.productB.name, locale)}`,
         },
       ],
     },
@@ -89,21 +86,19 @@ export async function generateMetadata({ params }: ComparisonPageProps): Promise
 function getComparisonJsonLd(locale: string, comparison: ReturnType<typeof getComparisonBySlug>, bt: Awaited<ReturnType<typeof getTranslations>>) {
   if (!comparison) return {};
 
-  const baseUrl = locale === "en"
-    ? "https://indotropicalagriculture.com"
-    : "https://indotropicalagriculture.com/de";
-
-  const productAName = locale === "en" ? comparison.productA.name.en : comparison.productA.name.de;
-  const productBName = locale === "en" ? comparison.productB.name.en : comparison.productB.name.de;
-  const metaTitle = locale === "en" ? comparison.metaTitle.en : comparison.metaTitle.de;
-  const metaDescription = locale === "en" ? comparison.metaDescription.en : comparison.metaDescription.de;
+  const baseUrl = getLocalizedUrl("/", locale);
+  const vsUrl = getLocalizedUrl(`/vs/${comparison.slug}`, locale);
+  const productAName = pickLocalized(comparison.productA.name, locale);
+  const productBName = pickLocalized(comparison.productB.name, locale);
+  const metaTitle = pickLocalized(comparison.metaTitle, locale);
+  const metaDescription = pickLocalized(comparison.metaDescription, locale);
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Article",
-        "@id": `${baseUrl}/vs/${comparison.slug}#article`,
+        "@id": `${vsUrl}#article`,
         headline: metaTitle,
         description: metaDescription,
         datePublished: comparison.publishedAt,
@@ -124,10 +119,10 @@ function getComparisonJsonLd(locale: string, comparison: ReturnType<typeof getCo
         },
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": `${baseUrl}/vs/${comparison.slug}`,
+          "@id": vsUrl,
         },
         articleSection: "Product Comparison",
-        keywords: (locale === "en" ? comparison.keywords.en : comparison.keywords.de).join(", "),
+        keywords: pickLocalized(comparison.keywords, locale).join(", "),
       },
       {
         "@type": "BreadcrumbList",
@@ -159,6 +154,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
   const { locale, slug } = await params;
   const comparison = getComparisonBySlug(slug);
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
+  const t = await getTranslations({ locale, namespace: "comparePage" });
 
   if (!comparison) {
     notFound();
@@ -167,42 +163,24 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
   const jsonLd = getComparisonJsonLd(locale, comparison, bt);
   const relatedComparisons = getRelatedComparisons(comparison.id, locale, 3);
 
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
-  const getComparisonPath = (slug: string) => locale === "en" ? `/vs/${slug}` : `/${locale}/vs/${slug}`;
-  const getProductPath = (productSlug: string) => locale === "en" ? `/products/${productSlug}` : `/${locale}/products/${productSlug}`;
-
   // Get localized content
-  const productAName = locale === "en" ? comparison.productA.name.en : comparison.productA.name.de;
-  const productBName = locale === "en" ? comparison.productB.name.en : comparison.productB.name.de;
-  const productADesc = locale === "en" ? comparison.productA.description.en : comparison.productA.description.de;
-  const productBDesc = locale === "en" ? comparison.productB.description.en : comparison.productB.description.de;
-  const intro = locale === "en" ? comparison.intro.en : comparison.intro.de;
-  const keyDifference = locale === "en" ? comparison.keyDifference.en : comparison.keyDifference.de;
-  const chooseATitle = locale === "en" ? comparison.chooseA.title.en : comparison.chooseA.title.de;
-  const chooseAReasons = locale === "en" ? comparison.chooseA.reasons.en : comparison.chooseA.reasons.de;
-  const chooseBTitle = locale === "en" ? comparison.chooseB.title.en : comparison.chooseB.title.de;
-  const chooseBReasons = locale === "en" ? comparison.chooseB.reasons.en : comparison.chooseB.reasons.de;
-  const conclusion = locale === "en" ? comparison.conclusion.en : comparison.conclusion.de;
-
-  // UI strings
-  const comparisonLabel = locale === "en" ? "Product Comparison" : "Produktvergleich";
-  const specificationsLabel = locale === "en" ? "Specifications" : "Spezifikationen";
-  const keyDifferenceLabel = locale === "en" ? "Key Difference" : "Hauptunterschied";
-  const conclusionLabel = locale === "en" ? "Conclusion" : "Fazit";
-  const relatedComparisonsLabel = locale === "en" ? "Related Comparisons" : "Verwandte Vergleiche";
-  const readMore = locale === "en" ? "Read Comparison" : "Vergleich lesen";
-  const contactCta = locale === "en" ? "Need Help Choosing the Right Product?" : "Hilfe bei der Produktauswahl?";
-  const contactDesc = locale === "en"
-    ? "Our team can help you select the right product for your market. Contact us for detailed information, samples, and pricing."
-    : "Unser Team kann Ihnen helfen, das richtige Produkt für Ihren Markt auszuwählen. Kontaktieren Sie uns für detaillierte Informationen, Muster und Preise.";
-  const contactButton = locale === "en" ? "Contact Our Team" : "Kontaktieren Sie unser Team";
+  const productAName = pickLocalized(comparison.productA.name, locale);
+  const productBName = pickLocalized(comparison.productB.name, locale);
+  const productADesc = pickLocalized(comparison.productA.description, locale);
+  const productBDesc = pickLocalized(comparison.productB.description, locale);
+  const intro = pickLocalized(comparison.intro, locale);
+  const keyDifference = pickLocalized(comparison.keyDifference, locale);
+  const chooseATitle = pickLocalized(comparison.chooseA.title, locale);
+  const chooseAReasons = pickLocalized(comparison.chooseA.reasons, locale);
+  const chooseBTitle = pickLocalized(comparison.chooseB.title, locale);
+  const chooseBReasons = pickLocalized(comparison.chooseB.reasons, locale);
+  const conclusion = pickLocalized(comparison.conclusion, locale);
+  const dateLocale = locale === "de" ? "de-DE" : "en-US";
 
   // Format date
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return locale === "en"
-      ? date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
-      : date.toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" });
+    return date.toLocaleDateString(dateLocale, { year: "numeric", month: "long", day: "numeric" });
   };
 
   return (
@@ -218,36 +196,37 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
 
       {/* Breadcrumb + Header */}
       <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-      <Breadcrumb
-        items={[
-          { label: bt("home"), href: getHomePath() },
-          { label: bt("comparisons") },
-          { label: `${productAName} vs ${productBName}` },
-        ]}
-      />
+        <Breadcrumb
+          items={[
+            { label: bt("home"), href: getLocalizedPath("/", locale) },
+            { label: bt("comparisons") },
+            { label: `${productAName} vs ${productBName}` },
+          ]}
+        />
 
-      <section className="pb-8 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-sm font-semibold rounded-full">
-              {comparisonLabel}
-            </span>
-            <span className="text-sm text-stone-500">
-              {formatDate(comparison.updatedAt)}
-            </span>
+        <section className="pb-8 px-6">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-sm font-medium text-stone-500">
+                {t("comparisonLabel")}
+              </span>
+              <span className="text-stone-300" aria-hidden="true">·</span>
+              <span className="text-sm text-stone-500">
+                {formatDate(comparison.updatedAt)}
+              </span>
+            </div>
+
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance">
+              {productAName} vs {productBName}
+            </h1>
+
+            <div className="bg-white rounded-lg p-6 border-l-4 border-emerald-500 shadow-sm">
+              <p className="text-lg text-stone-700 leading-relaxed">
+                {intro}
+              </p>
+            </div>
           </div>
-
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance">
-            {productAName} vs {productBName}
-          </h1>
-
-          <div className="bg-white rounded-lg p-6 border-l-4 border-emerald-500 shadow-sm">
-            <p className="text-lg text-stone-700 leading-relaxed">
-              {intro}
-            </p>
-          </div>
-        </div>
-      </section>
+        </section>
       </div>
 
       {/* Product Cards */}
@@ -255,7 +234,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Product A Card */}
-            <div className="bg-gradient-to-br from-emerald-50 to-stone-50 rounded-xl p-6 border border-emerald-200">
+            <div className="bg-emerald-50/40 rounded-xl p-6 border border-emerald-200">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
                   A
@@ -267,10 +246,10 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
               </p>
               {comparison.productA.slug && (
                 <Link
-                  href={getProductPath(comparison.productA.slug)}
+                  href={getLocalizedPath(`/products/${comparison.productA.slug}`, locale)}
                   className="inline-flex items-center mt-4 text-emerald-600 hover:text-emerald-700 font-medium"
                 >
-                  {locale === "en" ? "View Product Details" : "Produktdetails anzeigen"}
+                  {t("viewProductDetails")}
                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
@@ -279,9 +258,9 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
             </div>
 
             {/* Product B Card */}
-            <div className="bg-gradient-to-br from-amber-50 to-stone-50 rounded-xl p-6 border border-amber-200">
+            <div className="bg-stone-50 rounded-xl p-6 border border-stone-200">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-amber-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                <div className="w-10 h-10 bg-stone-700 text-white rounded-full flex items-center justify-center font-bold text-lg">
                   B
                 </div>
                 <h2 className="text-2xl font-bold text-stone-900">{productBName}</h2>
@@ -291,10 +270,10 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
               </p>
               {comparison.productB.slug && (
                 <Link
-                  href={getProductPath(comparison.productB.slug)}
-                  className="inline-flex items-center mt-4 text-amber-600 hover:text-amber-700 font-medium"
+                  href={getLocalizedPath(`/products/${comparison.productB.slug}`, locale)}
+                  className="inline-flex items-center mt-4 text-emerald-600 hover:text-emerald-700 font-medium"
                 >
-                  {locale === "en" ? "View Product Details" : "Produktdetails anzeigen"}
+                  {t("viewProductDetails")}
                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
@@ -308,12 +287,12 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
       {/* Key Difference */}
       <section className="py-12 px-6 bg-stone-100">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-xl p-8 text-white">
+          <div className="bg-emerald-700 rounded-xl p-8 text-white">
             <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              {keyDifferenceLabel}
+              {t("keyDifferenceLabel")}
             </h2>
             <p className="text-emerald-50 text-lg leading-relaxed">
               {keyDifference}
@@ -326,19 +305,19 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
       <section className="py-12 px-6 bg-white">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-bold text-stone-900 mb-8">
-            {specificationsLabel}
+            {t("specificationsLabel")}
           </h2>
           <div className="overflow-hidden rounded-xl border border-stone-200">
             <table className="w-full">
               <thead className="bg-stone-100">
                 <tr>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-stone-900 border-b border-stone-200">
-                    {locale === "en" ? "Specification" : "Spezifikation"}
+                    {t("specificationColumn")}
                   </th>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-emerald-700 border-b border-stone-200 bg-emerald-50">
                     {productAName}
                   </th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-amber-700 border-b border-stone-200 bg-amber-50">
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-stone-700 border-b border-stone-200 bg-stone-100">
                     {productBName}
                   </th>
                 </tr>
@@ -347,12 +326,12 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
                 {comparison.specs.map((spec, index) => (
                   <tr key={index} className={index % 2 === 0 ? "bg-white" : "bg-stone-50"}>
                     <td className="px-6 py-4 text-sm font-medium text-stone-900">
-                      {locale === "en" ? spec.label.en : spec.label.de}
+                      {pickLocalized(spec.label, locale)}
                     </td>
-                    <td className="px-6 py-4 text-sm text-stone-700 bg-emerald-50/50">
+                    <td className="px-6 py-4 text-sm text-stone-700 bg-emerald-50/40">
                       {spec.valueA}
                     </td>
-                    <td className="px-6 py-4 text-sm text-stone-700 bg-amber-50/50">
+                    <td className="px-6 py-4 text-sm text-stone-700 bg-stone-50">
                       {spec.valueB}
                     </td>
                   </tr>
@@ -390,9 +369,9 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
             </div>
 
             {/* Choose B */}
-            <div className="bg-white rounded-xl p-6 border-t-4 border-amber-500 shadow-sm">
+            <div className="bg-white rounded-xl p-6 border-t-4 border-stone-500 shadow-sm">
               <h2 className="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
-                <div className="w-8 h-8 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center">
+                <div className="w-8 h-8 bg-stone-100 text-stone-700 rounded-full flex items-center justify-center">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
@@ -402,7 +381,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
               <ul className="space-y-3">
                 {chooseBReasons.map((reason, index) => (
                   <li key={index} className="flex items-start gap-3">
-                    <svg className="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span className="text-stone-700">{reason}</span>
@@ -418,7 +397,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
       <section className="py-12 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-stone-900 mb-6">
-            {conclusionLabel}
+            {t("conclusionLabel")}
           </h2>
           <div className="prose prose-stone max-w-none">
             <p className="text-stone-700 leading-relaxed text-lg">
@@ -433,27 +412,27 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
         <section className="py-12 px-6 bg-stone-100">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-2xl font-bold text-stone-900 mb-6">
-              {relatedComparisonsLabel}
+              {t("relatedComparisonsLabel")}
             </h2>
             <div className="grid gap-6 md:grid-cols-3">
               {relatedComparisons.map((related) => {
-                const relatedTitleA = locale === "en" ? related.productA.name.en : related.productA.name.de;
-                const relatedTitleB = locale === "en" ? related.productB.name.en : related.productB.name.de;
+                const relatedTitleA = pickLocalized(related.productA.name, locale);
+                const relatedTitleB = pickLocalized(related.productB.name, locale);
 
                 return (
                   <Link
                     key={related.id}
-                    href={getComparisonPath(related.slug)}
+                    href={getLocalizedPath(`/vs/${related.slug}`, locale)}
                     className="group bg-white rounded-lg p-5 border border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all"
                   >
-                    <div className="inline-block px-3 py-1 bg-stone-100 text-stone-600 text-xs font-semibold rounded-full mb-3">
-                      {comparisonLabel}
-                    </div>
+                    <p className="text-xs font-medium text-stone-500 mb-2">
+                      {t("comparisonLabel")}
+                    </p>
                     <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-600 transition-colors">
                       {relatedTitleA} vs {relatedTitleB}
                     </h3>
                     <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
-                      {readMore}
+                      {t("readMore")}
                       <svg
                         className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
                         fill="none"
@@ -476,16 +455,16 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
       <section className="py-16 px-6 bg-emerald-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-white mb-4">
-            {contactCta}
+            {t("ctaHeading")}
           </h2>
           <p className="text-emerald-100 mb-6 text-lg max-w-2xl mx-auto">
-            {contactDesc}
+            {t("ctaDescription")}
           </p>
           <Link
-            href={locale === "en" ? "/#contact" : `/${locale}/#contact`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 transition-colors"
+            href={getLocalizedPath("/#contact", locale)}
+            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 active:translate-y-px transition-colors duration-200"
           >
-            {contactButton}
+            {t("ctaButton")}
             <svg
               className="w-4 h-4"
               fill="none"

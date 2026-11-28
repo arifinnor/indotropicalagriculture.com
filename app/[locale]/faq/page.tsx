@@ -4,6 +4,7 @@ import Link from "next/link";
 import FAQClient from "./FAQClient";
 import Navigation from "../../components/Navigation";
 import Breadcrumb from "../../components/Breadcrumb";
+import { getLocalizedPath, getLocalizedUrl } from "../../lib/i18n-utils";
 
 interface FAQPageProps {
   params: Promise<{ locale: string }>;
@@ -13,9 +14,7 @@ export async function generateMetadata({ params }: FAQPageProps): Promise<Metada
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "faq" });
 
-  const url = locale === "en"
-    ? "https://indotropicalagriculture.com/en/faq"
-    : "https://indotropicalagriculture.com/de/faq";
+  const url = getLocalizedUrl("/faq", locale);
 
   const localeMap: Record<string, string> = {
     en: "en_US",
@@ -61,9 +60,8 @@ export async function generateMetadata({ params }: FAQPageProps): Promise<Metada
 // JSON-LD FAQ Schema Generator with Breadcrumb
 // Note: dangerouslySetInnerHTML is used with trusted, server-side translation data only (not user input)
 function getFAQJsonLd(locale: string, t: Awaited<ReturnType<typeof getTranslations>>, bt: Awaited<ReturnType<typeof getTranslations>>) {
-  const baseUrl = locale === "en"
-    ? "https://indotropicalagriculture.com/en"
-    : "https://indotropicalagriculture.com/de";
+  const baseUrl = getLocalizedUrl("/", locale);
+  const faqUrl = getLocalizedUrl("/faq", locale);
 
   const questions = ["moq", "samples", "payment", "shipping", "shippingTime", "documentation", "quality", "sourcing"];
 
@@ -72,8 +70,8 @@ function getFAQJsonLd(locale: string, t: Awaited<ReturnType<typeof getTranslatio
     "@graph": [
       {
         "@type": "FAQPage",
-        "@id": `${baseUrl}/faq#faqpage`,
-        "url": `${baseUrl}/faq`,
+        "@id": `${faqUrl}#faqpage`,
+        "url": faqUrl,
         "inLanguage": locale,
         "about": {
           "@type": "Thing",
@@ -111,7 +109,7 @@ function getFAQJsonLd(locale: string, t: Awaited<ReturnType<typeof getTranslatio
             "@type": "ListItem",
             "position": 2,
             "name": bt("faq"),
-            "item": `${baseUrl}/faq`
+            "item": faqUrl
           }
         ]
       }
@@ -124,8 +122,6 @@ export default async function FAQPage({ params }: FAQPageProps) {
   const t = await getTranslations({ locale, namespace: "faq" });
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
   const jsonLd = getFAQJsonLd(locale, t, bt);
-
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
 
   return (
     <main id="main-content" className="min-h-dvh bg-stone-100">
@@ -141,7 +137,7 @@ export default async function FAQPage({ params }: FAQPageProps) {
       <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
         <Breadcrumb
           items={[
-            { label: bt("home"), href: getHomePath() },
+            { label: bt("home"), href: getLocalizedPath("/", locale) },
             { label: bt("faq") },
           ]}
         />
@@ -170,8 +166,8 @@ export default async function FAQPage({ params }: FAQPageProps) {
             {t("ctaDescription")}
           </p>
           <Link
-            href={locale === "en" ? "/#contact" : `/${locale}/#contact`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 transition-colors"
+            href={getLocalizedPath("/#contact", locale)}
+            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 active:translate-y-px transition-colors duration-200"
           >
             {t("ctaButton")}
             <svg

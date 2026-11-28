@@ -21,10 +21,10 @@ export default function FAQ() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-700 text-sm font-medium mb-6">
+          <p className="text-sm font-medium text-stone-500 mb-3">
             {t("badge")}
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-stone-900 mb-4">
+          </p>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4">
             {t("title")}
           </h2>
           <p className="text-lg md:text-xl text-stone-600 max-w-2xl mx-auto">

@@ -1,5 +1,4 @@
 import Hero from "../components/Hero";
-import VisionMission from "../components/VisionMission";
 import Products from "../components/Products";
 import About from "../components/About";
 import Contact from "../components/Contact";
@@ -21,9 +20,6 @@ export default async function Home({ params }: HomePageProps) {
 
       {/* Hero Section */}
       <Hero />
-
-      {/* Vision & Mission Section */}
-      <VisionMission />
 
       {/* Products Section */}
       <Products />
@@ -83,7 +79,7 @@ export default async function Home({ params }: HomePageProps) {
               </ul>
             </div>
           </div>
-          <div className="pt-6 sm:pt-8 border-t border-stone-800 text-center text-[10px] sm:text-xs text-stone-400">
+          <div className="pt-6 md:pt-8 border-t border-stone-800 text-center text-xs text-stone-400">
             <p>&copy; {new Date().getFullYear()} {t("copyright")}</p>
           </div>
         </div>

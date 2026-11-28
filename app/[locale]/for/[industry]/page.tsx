@@ -5,6 +5,7 @@ import Image from "next/image";
 import { getIndustryBySlug, industries } from "@/data/industries";
 import { locales } from "@/i18n/config";
 import { products } from "@/app/lib/products-data";
+import { getLocalizedPath, getLocalizedUrl } from "@/app/lib/i18n-utils";
 import Navigation from "@/app/components/Navigation";
 import Breadcrumb from "@/app/components/Breadcrumb";
 
@@ -36,9 +37,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "industry" });
   const industryName = locale === "de" && industryData.nameDe ? industryData.nameDe : industryData.name;
 
-  const url = locale === "en"
-    ? `https://indotropicalagriculture.com/for/${industry}`
-    : `https://indotropicalagriculture.com/de/for/${industry}`;
+  const url = getLocalizedUrl(`/for/${industry}`, locale);
 
   const localeMap: Record<string, string> = {
     en: "en_US",
@@ -84,9 +83,7 @@ export async function generateMetadata({
 // JSON-LD Structured Data for Industry Page
 function getIndustryJsonLd(industry: NonNullable<ReturnType<typeof getIndustryBySlug>>, locale: string, bt: Awaited<ReturnType<typeof getTranslations>>) {
   const industryName = locale === "de" && industry.nameDe ? industry.nameDe : industry.name;
-  const baseUrl = locale === "en"
-    ? "https://indotropicalagriculture.com"
-    : "https://indotropicalagriculture.com/de";
+  const baseUrl = getLocalizedUrl("/", locale);
 
   return {
     "@context": "https://schema.org",
@@ -145,7 +142,6 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
 
   const industryName = locale === "de" && industryData.nameDe ? industryData.nameDe : industryData.name;
   const jsonLd = getIndustryJsonLd(industryData, locale, bt);
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
 
   // Filter products by relevant categories for this industry
   const relevantProducts = products.filter((product) =>
@@ -176,7 +172,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
       <Breadcrumb
         items={[
-          { label: bt("home"), href: getHomePath() },
+          { label: bt("home"), href: getLocalizedPath("/", locale) },
           { label: bt("for", { industry: industryName }) },
         ]}
       />
@@ -246,8 +242,8 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
             {relevantProducts.map((product) => (
               <Link
                 key={product.slug}
-                href={locale === "en" ? `/products/${product.slug}` : `/${locale}/products/${product.slug}`}
-                className="group bg-stone-50 rounded-xl border border-stone-200 overflow-hidden hover:border-emerald-500 transition-all duration-300"
+                href={getLocalizedPath(`/products/${product.slug}`, locale)}
+                className="group bg-stone-50 rounded-xl border border-stone-200 overflow-hidden hover:border-emerald-500 transition-colors duration-200"
               >
                 <div className="aspect-square bg-stone-200 overflow-hidden">
                   <Image
@@ -255,7 +251,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
                     alt={product.name}
                     width={400}
                     height={400}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </div>
                 <div className="p-4">
@@ -284,7 +280,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
               return (
                 <Link
                   key={category}
-                  href={locale === "en" ? `/categories/${slug}` : `/${locale}/categories/${slug}`}
+                  href={getLocalizedPath(`/categories/${slug}`, locale)}
                   className="bg-white rounded-lg p-6 text-center border border-stone-200 hover:border-emerald-500 hover:shadow-md transition-all duration-300"
                 >
                   <h3 className="font-semibold text-stone-900 hover:text-emerald-600 transition-colors">

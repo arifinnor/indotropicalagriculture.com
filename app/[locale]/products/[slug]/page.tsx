@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { useTranslations, useLocale } from "next-intl";
 import { getProductBySlug, products } from "../../../lib/products-data";
+import { getLocalizedPath, getLocalizedUrl, pickLocalized } from "../../../lib/i18n-utils";
 import { getGlossaryTerms } from "@/data/glossary";
 import Navigation from "../../../components/Navigation";
 
@@ -79,6 +80,7 @@ export async function generateMetadata({
 
 function ProductContent({ slug }: { slug: string }) {
   const t = useTranslations("productPage");
+  const bt = useTranslations("breadcrumbs");
   const locale = useLocale();
 
   const product = getProductBySlug(slug);
@@ -87,9 +89,11 @@ function ProductContent({ slug }: { slug: string }) {
   const fullDescription = product.fullDescription;
   const specs = product.specifications.filter(spec => spec.label !== "Price");
 
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
-  const getProductsPath = () => locale === "en" ? "/products" : `/${locale}/products`;
-  const getGlossaryPath = (slug: string) => locale === "en" ? `/what-is/${slug}` : `/${locale}/what-is/${slug}`;
+  const homePath = getLocalizedPath("/", locale);
+  const productsPath = getLocalizedPath("/products", locale);
+  const baseUrl = getLocalizedUrl("/", locale);
+  const productUrl = getLocalizedUrl(`/products/${slug}`, locale);
+  const dateLocale = locale === "de" ? "de-DE" : "en-US";
 
   // Get relevant glossary terms for this product
   const allGlossaryTerms = getGlossaryTerms();
@@ -101,7 +105,7 @@ function ProductContent({ slug }: { slug: string }) {
     "@graph": [
       {
         "@type": "Product",
-        "@id": `https://indotropicalagriculture.com${locale === "en" ? "" : `/${locale}`}/products/${slug}#product`,
+        "@id": `${productUrl}#product`,
         inLanguage: locale,
         name: product.name,
         description: fullDescription,
@@ -144,14 +148,14 @@ function ProductContent({ slug }: { slug: string }) {
           {
             "@type": "ListItem",
             position: 1,
-            name: locale === "en" ? "Home" : "Startseite",
-            item: `https://indotropicalagriculture.com${locale === "en" ? "" : `/${locale}`}`,
+            name: bt("home"),
+            item: baseUrl,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: locale === "en" ? "Products" : "Produkte",
-            item: `https://indotropicalagriculture.com${locale === "en" ? "" : `/${locale}`}/products`,
+            name: bt("products"),
+            item: `${baseUrl}/products`,
           },
           {
             "@type": "ListItem",
@@ -177,14 +181,14 @@ function ProductContent({ slug }: { slug: string }) {
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-4">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
-          <Link href={getHomePath()} className="text-stone-500 hover:text-emerald-600 transition-colors">
-            {locale === "en" ? "Home" : "Startseite"}
+          <Link href={homePath} className="text-stone-500 hover:text-emerald-600 transition-colors">
+            {bt("home")}
           </Link>
           <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
-          <Link href={getProductsPath()} className="text-stone-500 hover:text-emerald-600 transition-colors">
-            {locale === "en" ? "Products" : "Produkte"}
+          <Link href={productsPath} className="text-stone-500 hover:text-emerald-600 transition-colors">
+            {bt("products")}
           </Link>
           <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -205,7 +209,7 @@ function ProductContent({ slug }: { slug: string }) {
           <div className="relative">
             {/* Category badge */}
             <div className="absolute top-4 left-4 z-10">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-stone-700 text-sm font-semibold shadow-md">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-stone-700 text-sm font-semibold shadow-sm">
                 <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                 </svg>
@@ -214,7 +218,7 @@ function ProductContent({ slug }: { slug: string }) {
             </div>
 
             {/* Image container */}
-            <div className={`relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-stone-200/50 ${product.bgColor}`}>
+            <div className={`relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg ${product.bgColor}`}>
               <Image
                 src={product.image}
                 alt={product.name}
@@ -224,24 +228,19 @@ function ProductContent({ slug }: { slug: string }) {
                 priority
               />
               {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-900/20 via-transparent to-transparent pointer-events-none" aria-hidden />
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-900/20 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
             </div>
 
             {/* Freshness indicator */}
             {product.lastUpdated && (
-              <div className="absolute bottom-4 left-4 right-4">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 backdrop-blur-sm shadow-md">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" aria-hidden />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" aria-hidden />
-                  </span>
-                  <span className="text-xs font-medium text-stone-600">
-                    {locale === "en" ? "Updated" : "Aktualisiert"}: {new Date(product.lastUpdated).toLocaleDateString(locale === "de" ? "de-DE" : "en-US", {
-                      month: "short",
-                      day: "numeric"
-                    })}
-                  </span>
-                </div>
+              <div className="mt-3">
+                <span className="text-xs font-medium text-stone-500">
+                  {t("updated")}: {new Date(product.lastUpdated).toLocaleDateString(dateLocale, {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </span>
               </div>
             )}
           </div>
@@ -262,7 +261,7 @@ function ProductContent({ slug }: { slug: string }) {
 
             {/* Specifications */}
             <div className="flex-1 bg-white rounded-2xl border border-stone-200 overflow-hidden">
-              <div className="bg-gradient-to-r from-stone-50 to-stone-100 px-4 py-2.5 border-b border-stone-200">
+              <div className="bg-stone-50 px-4 py-2.5 border-b border-stone-200">
                 <h2 className="text-xs font-bold text-stone-900 uppercase tracking-wide flex items-center gap-1.5">
                   <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -303,24 +302,18 @@ function ProductContent({ slug }: { slug: string }) {
 
       {/* CTA Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="relative rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-700 p-8 md:p-12 shadow-xl shadow-emerald-200/50 overflow-hidden">
-          {/* Decorative elements */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" aria-hidden />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" aria-hidden />
-
-          <div className="relative text-center">
+        <div className="rounded-3xl bg-emerald-600 p-8 md:p-12 shadow-sm">
+          <div className="text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
-              {locale === "en" ? "Interested in this product?" : "An diesem Produkt interessiert?"}
+              {t("interestedHeading")}
             </h2>
             <p className="text-emerald-100 mb-8 max-w-xl mx-auto">
-              {locale === "en"
-                ? "Get in touch with us for pricing, availability, and shipping information."
-                : "Kontaktieren Sie uns für Preise, Verfügbarkeit und Versandinformationen."}
+              {t("interestedDescription")}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
-                href={locale === "en" ? "/#contact" : `/${locale}/#contact`}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-emerald-700 font-bold rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-100 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
+                href={getLocalizedPath("/#contact", locale)}
+                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-emerald-700 font-bold rounded-full shadow-sm hover:bg-emerald-50 active:translate-y-px transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -328,8 +321,8 @@ function ProductContent({ slug }: { slug: string }) {
                 {t("requestQuote")}
               </Link>
               <Link
-                href={getProductsPath()}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-500/30 text-white font-semibold rounded-full border-2 border-white/30 hover:bg-emerald-500/50 hover:border-white/50 transition-all focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
+                href={productsPath}
+                className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-700 text-white font-semibold rounded-full border border-white/30 hover:bg-emerald-800 active:translate-y-px transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
               >
                 {t("viewAllProducts")}
               </Link>
@@ -342,22 +335,20 @@ function ProductContent({ slug }: { slug: string }) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
         <div className="text-center mb-6">
           <h3 className="text-lg font-bold text-stone-900 mb-2">
-            {locale === "en" ? "Learn more about Indonesian exports" : "Erfahren Sie mehr über indonesische Exporte"}
+            {t("learnMoreHeading")}
           </h3>
           <p className="text-stone-500 text-sm">
-            {locale === "en"
-              ? "Explore our glossary for detailed information about agricultural products and terms."
-              : "Erkunden Sie unser Glossar für detaillierte Informationen zu landwirtschaftlichen Produkten und Begriffen."}
+            {t("learnMoreDescription")}
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3">
           {relevantTerms.map((term) => {
-            const termTitle = locale === "en" ? term.title.en : term.title.de;
+            const termTitle = pickLocalized(term.title, locale);
             return (
               <Link
                 key={term.id}
-                href={getGlossaryPath(term.slug)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-stone-700 text-sm font-medium rounded-full shadow-sm hover:shadow-md hover:text-emerald-600 border border-stone-200 hover:border-emerald-300 transition-all"
+                href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-stone-700 text-sm font-medium rounded-full shadow-sm hover:text-emerald-600 border border-stone-200 hover:border-emerald-300 transition-colors"
               >
                 <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -367,10 +358,10 @@ function ProductContent({ slug }: { slug: string }) {
             );
           })}
           <Link
-            href={locale === "en" ? "/glossary" : `/${locale}/glossary`}
+            href={getLocalizedPath("/glossary", locale)}
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-50 text-emerald-700 text-sm font-semibold rounded-full border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-300 transition-colors"
           >
-            {locale === "en" ? "View all terms" : "Alle Begriffe anzeigen"}
+            {t("viewAllTerms")}
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>

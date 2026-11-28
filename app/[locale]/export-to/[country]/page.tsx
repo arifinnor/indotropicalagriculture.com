@@ -5,6 +5,7 @@ import Image from "next/image";
 import { getDestinationBySlug, destinations } from "@/data/destinations";
 import { locales } from "@/i18n/config";
 import { products } from "@/app/lib/products-data";
+import { getLocalizedPath, getLocalizedUrl } from "@/app/lib/i18n-utils";
 import Navigation from "@/app/components/Navigation";
 import Breadcrumb from "@/app/components/Breadcrumb";
 
@@ -36,9 +37,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "destination" });
   const countryName = locale === "de" && destination.nameDe ? destination.nameDe : destination.name;
 
-  const url = locale === "en"
-    ? `https://indotropicalagriculture.com/export-to/${country}`
-    : `https://indotropicalagriculture.com/de/export-to/${country}`;
+  const url = getLocalizedUrl(`/export-to/${country}`, locale);
 
   const localeMap: Record<string, string> = {
     en: "en_US",
@@ -84,9 +83,7 @@ export async function generateMetadata({
 // JSON-LD Structured Data for Country Page
 function getCountryJsonLd(destination: NonNullable<ReturnType<typeof getDestinationBySlug>>, locale: string, bt: Awaited<ReturnType<typeof getTranslations>>) {
   const countryName = locale === "de" && destination.nameDe ? destination.nameDe : destination.name;
-  const baseUrl = locale === "en"
-    ? "https://indotropicalagriculture.com"
-    : "https://indotropicalagriculture.com/de";
+  const baseUrl = getLocalizedUrl("/", locale);
 
   return {
     "@context": "https://schema.org",
@@ -145,7 +142,6 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
 
   const countryName = locale === "de" && destination.nameDe ? destination.nameDe : destination.name;
   const jsonLd = getCountryJsonLd(destination, locale, bt);
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
 
   // Filter products based on popular products for this country
   const popularProductSlugs = destination.popularProducts[locale as "en" | "de"] || [];
@@ -170,7 +166,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
       <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
       <Breadcrumb
         items={[
-          { label: bt("home"), href: getHomePath() },
+          { label: bt("home"), href: getLocalizedPath("/", locale) },
           { label: bt("exportTo", { country: countryName }) },
         ]}
       />
@@ -214,8 +210,8 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
             {relevantProducts.map((product) => (
               <Link
                 key={product.slug}
-                href={locale === "en" ? `/products/${product.slug}` : `/${locale}/products/${product.slug}`}
-                className="group bg-stone-50 rounded-xl border border-stone-200 overflow-hidden hover:border-emerald-500 transition-all duration-300"
+                href={getLocalizedPath(`/products/${product.slug}`, locale)}
+                className="group bg-stone-50 rounded-xl border border-stone-200 overflow-hidden hover:border-emerald-500 transition-colors duration-200"
               >
                 <div className="aspect-square bg-stone-200 overflow-hidden">
                   <Image
@@ -223,7 +219,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
                     alt={product.name}
                     width={400}
                     height={400}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </div>
                 <div className="p-4">
@@ -311,8 +307,8 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
             {t("ctaSubtitle", { country: countryName })}
           </p>
           <Link
-            href={locale === "en" ? "/#contact" : `/${locale}/#contact`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
+            href={getLocalizedPath("/#contact", locale)}
+            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 active:translate-y-px transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-600"
           >
             {t("ctaButton")}
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

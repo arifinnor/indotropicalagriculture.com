@@ -4,8 +4,8 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import { locales, defaultLocale } from "@/i18n/config";
-import { getLocalizedPath } from "../lib/i18n-utils";
+import { getLocalizedPath, stripLocalePrefix } from "../lib/i18n-utils";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,9 +15,7 @@ export default function Navigation() {
 
   // Close menu when clicking outside
   useEffect(() => {
-    // Only run on client to prevent hydration mismatch
     if (typeof window === "undefined") return;
-
     if (!isOpen) return;
 
     const handleClickOutside = () => setIsOpen(false);
@@ -36,7 +34,6 @@ export default function Navigation() {
 
   // Prevent body scroll when menu is open
   useEffect(() => {
-    // Only run on client to prevent hydration mismatch
     if (typeof window === "undefined") return;
 
     if (isOpen) {
@@ -56,32 +53,14 @@ export default function Navigation() {
     { href: "#contact", label: t("contact"), isButton: true },
   ];
 
-  // Memoized path without locale prefix
-  const pathWithoutLocale = useMemo(() => {
-    if (pathname.startsWith(`/${locale}/`)) {
-      return pathname.slice(`/${locale}`.length);
-    }
-    if (pathname === `/${locale}`) {
-      return "/";
-    }
-    if (pathname.startsWith(`/${locale}`)) {
-      return pathname.slice(`/${locale}`.length) || "/";
-    }
-    return pathname;
-  }, [pathname, locale]);
+  const pathWithoutLocale = useMemo(
+    () => stripLocalePrefix(pathname, locale),
+    [pathname, locale]
+  );
 
-  // Build correct href for hash-only links (e.g. #about)
-  // When not on the home page, prefix with the localized home path
   const getHashHref = (hash: string) => {
     if (pathWithoutLocale === "/") return hash;
     return getLocalizedPath("/", locale) + hash;
-  };
-
-  // Build locale-aware href for IntlLink
-  const getLocaleHref = (targetLocale: string) => {
-    const prefix = targetLocale === defaultLocale ? "" : `/${targetLocale}`;
-    const path = pathWithoutLocale === "/" ? "" : pathWithoutLocale;
-    return `${prefix}${path}` || "/";
   };
 
   return (
@@ -98,7 +77,7 @@ export default function Navigation() {
               <Link
                 key={link.href}
                 href={getHashHref(link.href)}
-                className="px-5 py-2.5 bg-emerald-600 text-white font-medium rounded-full hover:bg-emerald-700 shadow-md hover:scale-105 active:scale-100 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-transform duration-200"
+                className="px-5 py-2.5 bg-emerald-600 text-white font-medium rounded-full hover:bg-emerald-700 active:translate-y-px shadow-sm focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200"
               >
                 {link.label}
               </Link>
@@ -106,7 +85,7 @@ export default function Navigation() {
               <Link
                 key={link.href}
                 href={getLocalizedPath(link.href, locale)}
-                className="text-stone-600 hover:text-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-md transition-colors font-medium"
+                className="text-stone-600 hover:text-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-md transition-colors duration-200 font-medium"
               >
                 {link.label}
               </Link>
@@ -114,7 +93,7 @@ export default function Navigation() {
               <Link
                 key={link.href}
                 href={getHashHref(link.href)}
-                className="text-stone-600 hover:text-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-md transition-colors font-medium"
+                className="text-stone-600 hover:text-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-md transition-colors duration-200 font-medium"
               >
                 {link.label}
               </Link>
@@ -122,21 +101,7 @@ export default function Navigation() {
           )}
 
           {/* Language Switcher */}
-          <div className="flex items-center gap-1 border border-stone-200 rounded-full p-1">
-            {locales.map((loc) => (
-              <Link
-                key={loc}
-                href={getLocaleHref(loc)}
-                className={`px-3 py-1 text-sm font-medium rounded-full transition-colors ${
-                  locale === loc
-                    ? "bg-emerald-600 text-white"
-                    : "text-stone-600 hover:bg-stone-100"
-                }`}
-              >
-                {loc.toUpperCase()}
-              </Link>
-            ))}
-          </div>
+          <LanguageSwitcher />
         </div>
 
         {/* Mobile Menu Button */}
@@ -181,7 +146,7 @@ export default function Navigation() {
                 <Link
                   key={link.href}
                   href={getHashHref(link.href)}
-                  className="px-5 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 shadow-md text-center focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors"
+                  className="px-5 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 active:translate-y-px shadow-sm text-center focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}
@@ -208,22 +173,7 @@ export default function Navigation() {
             )}
 
             {/* Mobile Language Switcher */}
-            <div className="flex justify-center gap-2 pt-2 border-t border-stone-200">
-              {locales.map((loc) => (
-                <Link
-                  key={loc}
-                  href={getLocaleHref(loc)}
-                  onClick={() => setIsOpen(false)}
-                  className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
-                    locale === loc
-                      ? "bg-emerald-600 text-white"
-                      : "text-stone-600 hover:bg-stone-100"
-                  }`}
-                >
-                  {loc === "en" ? "English" : "Deutsch"}
-                </Link>
-              ))}
-            </div>
+            <LanguageSwitcher variant="mobile" onSelect={() => setIsOpen(false)} />
           </div>
         </div>
       )}
