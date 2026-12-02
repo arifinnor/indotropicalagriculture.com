@@ -63,13 +63,13 @@ export default function FAQClient() {
               placeholder={t("searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => handleSearch(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all shadow-sm"
+              className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all shadow-sm"
             />
           </div>
         </div>
 
         {/* Question count */}
-        <p className="text-sm text-stone-500 mb-6 text-left">
+        <p className="text-sm text-stone-600 mb-6 text-left">
           {t("showingQuestions", {
             count: filtered.length,
             total: questions.length,

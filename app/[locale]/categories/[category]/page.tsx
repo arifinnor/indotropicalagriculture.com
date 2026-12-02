@@ -221,7 +221,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <p className="text-lg md:text-xl text-stone-600 max-w-2xl text-pretty">
             {categoryDescription}
           </p>
-          <p className="text-sm text-stone-500 mt-4 mb-6">
+          <p className="text-sm text-stone-600 mt-4 mb-6">
             {products.length} {products.length === 1
               ? t("productAvailable")
               : t("productsAvailable")}

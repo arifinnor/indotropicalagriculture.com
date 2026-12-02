@@ -183,13 +183,13 @@ function ProductContent({ slug }: { slug: string }) {
       {/* Breadcrumb */}
       <div className="px-4 sm:px-6 pt-28 pb-4">
         <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto flex items-center gap-2 text-sm">
-          <Link href={homePath} className="text-stone-500 hover:text-emerald-600 transition-colors">
+          <Link href={homePath} className="text-stone-600 hover:text-emerald-700 transition-colors">
             {bt("home")}
           </Link>
           <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
-          <Link href={productsPath} className="text-stone-500 hover:text-emerald-600 transition-colors">
+          <Link href={productsPath} className="text-stone-600 hover:text-emerald-700 transition-colors">
             {bt("products")}
           </Link>
           <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -236,7 +236,7 @@ function ProductContent({ slug }: { slug: string }) {
             {/* Freshness indicator */}
             {product.lastUpdated && (
               <div className="mt-3">
-                <span className="text-xs font-medium text-stone-500">
+                <span className="text-xs font-medium text-stone-600">
                   {t("updated")}: {new Date(product.lastUpdated).toLocaleDateString(dateLocale, {
                     month: "short",
                     day: "numeric",
@@ -318,7 +318,7 @@ function ProductContent({ slug }: { slug: string }) {
           <h3 className="text-lg font-bold text-stone-900 mb-1.5">
             {t("learnMoreHeading")}
           </h3>
-          <p className="text-stone-500 text-sm mb-5">
+          <p className="text-stone-600 text-sm mb-5">
             {t("learnMoreDescription")}
           </p>
           <ul className="divide-y divide-stone-200 border-y border-stone-200 max-w-2xl">

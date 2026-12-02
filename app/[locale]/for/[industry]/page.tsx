@@ -135,7 +135,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <main className="min-h-dvh bg-stone-100 flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-stone-900 mb-4">Industry Not Found</h1>
-          <Link href="/" className="text-emerald-600 hover:underline">
+          <Link href="/" className="text-emerald-700 hover:underline">
             Back to Home
           </Link>
         </div>
@@ -205,7 +205,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
                 className="bg-white rounded-xl shadow-sm p-6 border border-stone-200"
               >
                 <div className="flex items-start gap-4">
-                  <span className="text-sm font-mono font-semibold text-emerald-600 tabular-nums pt-1">
+                  <span className="text-sm font-mono font-semibold text-emerald-700 tabular-nums pt-1">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <p className="text-lg text-stone-700">
@@ -255,7 +255,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
                   />
                 </div>
                 <div className="p-4">
-                  <h3 className="font-semibold text-stone-900 group-hover:text-emerald-600 transition-colors">
+                  <h3 className="font-semibold text-stone-900 group-hover:text-emerald-700 transition-colors">
                     {product.name}
                   </h3>
                   <p className="text-sm text-stone-600 mt-1 line-clamp-2">
@@ -283,7 +283,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
                   href={getLocalizedPath(`/categories/${slug}`, locale)}
                   className="bg-white rounded-lg p-6 text-center border border-stone-200 hover:border-emerald-500 hover:shadow-md transition-all duration-300"
                 >
-                  <h3 className="font-semibold text-stone-900 hover:text-emerald-600 transition-colors">
+                  <h3 className="font-semibold text-stone-900 hover:text-emerald-700 transition-colors">
                     {category}
                   </h3>
                 </Link>

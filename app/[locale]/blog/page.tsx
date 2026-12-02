@@ -225,7 +225,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                   </div>
 
                   <Link href={getLocalizedPath(`/blog/${post.slug}`, locale)}>
-                    <h3 className="text-2xl font-bold text-stone-900 mb-3 hover:text-emerald-600 transition-colors">
+                    <h3 className="text-2xl font-bold text-stone-900 mb-3 hover:text-emerald-700 transition-colors">
                       {title}
                     </h3>
                   </Link>
@@ -236,7 +236,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
                   <Link
                     href={getLocalizedPath(`/blog/${post.slug}`, locale)}
-                    className="inline-flex items-center text-emerald-600 hover:text-emerald-700 font-medium"
+                    className="inline-flex items-center text-emerald-700 hover:text-emerald-800 font-medium"
                   >
                     {t("readMore")}
                     <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -23,7 +23,7 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
               {item.href ? (
                 <Link
                   href={item.href}
-                  className="text-stone-500 hover:text-emerald-600 transition-colors"
+                  className="text-stone-600 hover:text-emerald-700 transition-colors"
                 >
                   {item.label}
                 </Link>

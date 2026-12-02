@@ -207,7 +207,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
         <section className="pb-8 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
             <div className="max-w-4xl">
-            <p className="text-sm font-medium text-stone-500 mb-3">
+            <p className="text-sm font-medium text-stone-600 mb-3">
               {t("hsCodeLabel")} {hsCode.code}
             </p>
 
@@ -343,13 +343,13 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
                       <p className="text-xs font-medium text-stone-500 mb-2">
                         {t("hsCodeLabel")} {relatedCode.code}
                       </p>
-                      <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-600 transition-colors">
+                      <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
                         {relatedName}
                       </h3>
                       <p className="text-sm text-stone-600 line-clamp-3">
                         {relatedDesc}
                       </p>
-                      <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
+                      <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
                         {t("viewMore")}
                         <svg
                           className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"

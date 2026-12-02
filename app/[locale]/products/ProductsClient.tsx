@@ -59,13 +59,13 @@ export default function ProductsClient({
               placeholder={t("searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all shadow-sm"
+              className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-stone-200 text-stone-800 placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all shadow-sm"
             />
           </div>
         </div>
 
         {/* Product Count */}
-        <p className="text-sm text-stone-500 mb-6 text-center">
+        <p className="text-sm text-stone-600 mb-6 text-center">
           {t("showingProducts", {
             count: filteredProducts.length,
             total: products.length,
@@ -135,7 +135,7 @@ export default function ProductsClient({
                     <h3 className="text-stone-800 font-semibold text-sm sm:text-base group-hover:text-emerald-700 transition-colors duration-200">
                       {product.name}
                     </h3>
-                    <p className="text-stone-500 text-xs sm:text-sm mt-1 line-clamp-2 group-hover:text-stone-600 transition-colors">
+                    <p className="text-stone-600 text-xs sm:text-sm mt-1 line-clamp-2 group-hover:text-stone-700 transition-colors">
                       {product.shortDescription}
                     </p>
                   </div>

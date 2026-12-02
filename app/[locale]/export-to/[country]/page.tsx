@@ -135,7 +135,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
       <main className="min-h-dvh bg-stone-100 flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-stone-900 mb-4">Destination Not Found</h1>
-          <Link href="/" className="text-emerald-600 hover:underline">
+          <Link href="/" className="text-emerald-700 hover:underline">
             Back to Home
           </Link>
         </div>
@@ -223,7 +223,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
                   />
                 </div>
                 <div className="p-4">
-                  <h3 className="font-semibold text-stone-900 group-hover:text-emerald-600 transition-colors">
+                  <h3 className="font-semibold text-stone-900 group-hover:text-emerald-700 transition-colors">
                     {product.name}
                   </h3>
                   <p className="text-sm text-stone-600 mt-1 line-clamp-2">

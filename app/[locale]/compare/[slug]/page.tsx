@@ -211,11 +211,11 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
           <div className="max-w-6xl mx-auto">
             <div className="max-w-4xl">
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-sm font-medium text-stone-500">
+              <span className="text-sm font-medium text-stone-600">
                 {t("comparisonLabel")}
               </span>
               <span className="text-stone-300" aria-hidden="true">·</span>
-              <span className="text-sm text-stone-500">
+              <span className="text-sm text-stone-600">
                 {formatDate(comparison.updatedAt)}
               </span>
             </div>
@@ -252,7 +252,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
               {comparison.productA.slug && (
                 <Link
                   href={getLocalizedPath(`/products/${comparison.productA.slug}`, locale)}
-                  className="inline-flex items-center mt-4 text-emerald-600 hover:text-emerald-700 font-medium"
+                  className="inline-flex items-center mt-4 text-emerald-700 hover:text-emerald-800 font-medium"
                 >
                   {t("viewProductDetails")}
                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -276,7 +276,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
               {comparison.productB.slug && (
                 <Link
                   href={getLocalizedPath(`/products/${comparison.productB.slug}`, locale)}
-                  className="inline-flex items-center mt-4 text-emerald-600 hover:text-emerald-700 font-medium"
+                  className="inline-flex items-center mt-4 text-emerald-700 hover:text-emerald-800 font-medium"
                 >
                   {t("viewProductDetails")}
                   <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -433,10 +433,10 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
                     <p className="text-xs font-medium text-stone-500 mb-2">
                       {t("comparisonLabel")}
                     </p>
-                    <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-600 transition-colors">
+                    <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
                       {relatedTitleA} vs {relatedTitleB}
                     </h3>
-                    <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
+                    <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
                       {t("readMore")}
                       <svg
                         className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"

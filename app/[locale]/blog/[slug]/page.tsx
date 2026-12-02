@@ -211,12 +211,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
         <div className="pt-28 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
-            <nav className="flex items-center gap-2 text-sm text-stone-500" aria-label="Breadcrumb">
-              <Link href={getLocalizedPath("/", locale)} className="hover:text-emerald-600">
+            <nav className="flex items-center gap-2 text-sm text-stone-600" aria-label="Breadcrumb">
+              <Link href={getLocalizedPath("/", locale)} className="hover:text-emerald-700">
                 {bt("home")}
               </Link>
               <span aria-hidden="true">/</span>
-              <Link href={getLocalizedPath("/blog", locale)} className="hover:text-emerald-600">
+              <Link href={getLocalizedPath("/blog", locale)} className="hover:text-emerald-700">
                 {bt("blog")}
               </Link>
               <span aria-hidden="true">/</span>
@@ -229,11 +229,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="max-w-6xl mx-auto">
             <div className="max-w-4xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="text-sm font-medium text-stone-500">
+              <span className="text-sm font-medium text-stone-600">
                 {category}
               </span>
               <span className="text-stone-300" aria-hidden="true">·</span>
-              <span className="text-sm text-stone-500">
+              <span className="text-sm text-stone-600">
                 {post.readTime} {t("readTime")}
               </span>
             </div>
@@ -242,7 +242,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm text-stone-500 mb-8">
+            <div className="flex flex-wrap items-center gap-4 text-sm text-stone-600 mb-8">
               <span>
                 {t("publishedOn")}: {formatDate(post.publishedAt)}
               </span>
@@ -262,7 +262,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-sm text-stone-500 bg-stone-200 px-2 py-1 rounded"
+                  className="text-sm text-stone-600 bg-stone-200 px-2 py-1 rounded"
                 >
                   {tag}
                 </span>
@@ -324,7 +324,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     <p className="text-xs font-medium text-stone-500 mb-2">
                       {relatedPost.category}
                     </p>
-                    <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-600 transition-colors line-clamp-2">
+                    <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors line-clamp-2">
                       {relatedTitle}
                     </h3>
                     <p className="text-sm text-stone-600 line-clamp-3 mb-3">
@@ -335,7 +335,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       <span>•</span>
                       <time>{formatDate(relatedPost.publishedAt)}</time>
                     </div>
-                    <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
+                    <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
                       {t("readArticle")}
                       <svg
                         className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"

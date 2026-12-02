@@ -280,13 +280,13 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
                       href={getLocalizedPath(`/what-is/${relatedTerm.slug}`, locale)}
                       className="group bg-white rounded-lg p-5 border border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all"
                     >
-                      <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-600 transition-colors">
+                      <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
                         {relatedTitle}
                       </h3>
                       <p className="text-sm text-stone-600 line-clamp-3">
                         {relatedDef}
                       </p>
-                      <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
+                      <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
                         {t("readMore")}
                         <svg
                           className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"

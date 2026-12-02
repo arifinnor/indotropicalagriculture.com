@@ -148,7 +148,7 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
             <p className="text-lg text-stone-600 mb-4 text-pretty max-w-2xl">
               {t("subtitle")}
             </p>
-            <p className="text-sm text-stone-500 mb-6">
+            <p className="text-sm text-stone-600 mb-6">
               {t("termsCount", { count: terms.length })}
             </p>
             <p className="text-base text-stone-600 max-w-2xl leading-relaxed">
@@ -182,13 +182,13 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
                         href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
                         className="group bg-white rounded-lg p-6 border border-stone-200 hover:border-emerald-300 hover:shadow-lg transition-all"
                       >
-                        <h4 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-emerald-600 transition-colors">
+                        <h4 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-emerald-700 transition-colors">
                           {termTitle}
                         </h4>
                         <p className="text-sm text-stone-600 mb-4 line-clamp-3">
                           {termDefinition}
                         </p>
-                        <span className="inline-flex items-center text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
+                        <span className="inline-flex items-center text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
                           {t("readMore")}
                           <svg
                             className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"

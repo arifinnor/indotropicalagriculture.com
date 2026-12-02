@@ -30,7 +30,7 @@ export default function CategoryProductsClient({
         {/* Back Link */}
         <Link
           href={getLocalizedPath("/categories", locale)}
-          className="inline-flex items-center gap-2 text-stone-600 hover:text-emerald-600 font-medium mb-8 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 rounded"
+          className="inline-flex items-center gap-2 text-stone-600 hover:text-emerald-700 font-medium mb-8 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 rounded"
         >
           <svg
             className="w-4 h-4"
@@ -88,7 +88,7 @@ export default function CategoryProductsClient({
                     {product.shortDescription}
                   </p>
 
-                  <span className="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm group-hover:text-emerald-700 transition-colors mt-auto">
+                  <span className="inline-flex items-center gap-2 text-emerald-700 font-semibold text-sm group-hover:text-emerald-800 transition-colors mt-auto">
                     {t("viewDetails")}
                     <svg
                       className="w-4 h-4"

@@ -38,7 +38,7 @@ export default function PageHeader({
         <div className="max-w-6xl mx-auto py-4 flex items-center justify-between">
           <Link
             href={getLocalizedPath("/", locale)}
-            className="text-xl font-bold text-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 rounded"
+            className="text-xl font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 rounded"
           >
             {t("brand")}
           </Link>
@@ -48,7 +48,7 @@ export default function PageHeader({
             {backHref && (
               <Link
                 href={backHref}
-                className="text-sm text-stone-600 hover:text-emerald-600 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 rounded flex items-center gap-1"
+                className="text-sm text-stone-600 hover:text-emerald-700 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 rounded flex items-center gap-1"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -73,7 +73,7 @@ export default function PageHeader({
                 {item.href ? (
                   <Link
                     href={item.href}
-                    className="text-stone-500 hover:text-emerald-600 transition-colors"
+                    className="text-stone-600 hover:text-emerald-700 transition-colors"
                   >
                     {item.label}
                   </Link>
