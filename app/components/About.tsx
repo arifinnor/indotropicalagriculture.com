@@ -36,7 +36,7 @@ export default function About() {
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           {/* Left: Content & Vision/Mission */}
-          <div className="reveal-on-scroll opacity-0 text-left">
+          <div className="reveal-on-scroll text-left">
             <p className="text-sm font-medium text-stone-500 mb-3">
               02 — {t("badge")}
             </p>
@@ -50,7 +50,7 @@ export default function About() {
               {t("intro2")}
             </p>
 
-            <blockquote className="mb-6 pl-4 py-3 border-l-4 border-emerald-600 bg-emerald-50/70 rounded-r-lg">
+            <blockquote className="mb-6 px-5 py-4 border border-emerald-200 bg-emerald-50/70 rounded-xl">
               <p className="text-base md:text-lg font-medium text-emerald-900 italic leading-relaxed">
                 &ldquo;{t("quote")}&rdquo;
               </p>
@@ -88,9 +88,9 @@ export default function About() {
             {values.map((value, index) => (
               <div
                 key={index}
-                className="reveal-on-scroll opacity-0 py-6 flex gap-5 items-start"
+                className="reveal-on-scroll py-6 flex gap-5 items-start"
               >
-                <span className="text-sm font-mono font-semibold text-emerald-600 tabular-nums pt-0.5">
+                <span className="text-sm font-mono font-semibold text-emerald-700 tabular-nums pt-0.5">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>

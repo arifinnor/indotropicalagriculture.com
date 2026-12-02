@@ -33,7 +33,7 @@ export default function PageCTA({
             <div className="flex flex-wrap items-center gap-6 shrink-0">
               <Link
                 href={primaryHref}
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-600 text-white font-semibold rounded-full hover:bg-emerald-700 active:translate-y-px focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200 text-base"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-700 text-white font-semibold rounded-full hover:bg-emerald-800 active:translate-y-px focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200 text-base"
               >
                 {primaryLabel}
                 <svg

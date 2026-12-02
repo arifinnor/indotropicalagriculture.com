@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
@@ -19,7 +17,7 @@ export default function Hero() {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Text Content */}
           <div className="lg:col-span-7 text-left">
-            <p className="text-sm font-medium text-stone-500 mb-4 animate-fade-up">
+            <p className="text-sm font-medium text-stone-600 mb-4 animate-fade-up">
               {t("badge")}
             </p>
 
@@ -36,7 +34,7 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center animate-fade-up stagger-3">
               <a
                 href="#contact"
-                className="px-7 py-3.5 bg-emerald-600 text-white font-semibold rounded-full shadow-sm hover:bg-emerald-700 active:translate-y-px focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200 text-center text-base"
+                className="px-7 py-3.5 bg-emerald-700 text-white font-semibold rounded-full shadow-sm hover:bg-emerald-800 active:translate-y-px focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200 text-center text-base"
               >
                 {t("ctaQuote")}
               </a>
@@ -75,7 +73,7 @@ export default function Hero() {
               <div className="text-2xl md:text-3xl font-bold text-emerald-600 tabular-nums">
                 {stat.value}
               </div>
-              <div className="text-sm text-stone-500 mt-1">{stat.label}</div>
+              <div className="text-sm text-stone-600 mt-1">{stat.label}</div>
             </div>
           ))}
         </div>

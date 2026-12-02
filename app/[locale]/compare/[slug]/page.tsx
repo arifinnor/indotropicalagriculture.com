@@ -241,7 +241,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
             {/* Product A Card */}
             <div className="bg-emerald-50/40 rounded-xl p-6 border border-emerald-200">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                <div className="w-10 h-10 bg-emerald-700 text-white rounded-full flex items-center justify-center font-bold text-lg">
                   A
                 </div>
                 <h2 className="text-2xl font-bold text-stone-900">{productAName}</h2>

@@ -7,24 +7,22 @@ import Footer from "../components/Footer";
 
 export default async function Home() {
   return (
-    <main id="main-content" className="min-h-dvh">
-      {/* Navigation */}
+    <>
       <Navigation />
+      <main id="main-content" className="min-h-dvh">
+        {/* Hero Section */}
+        <Hero />
 
-      {/* Hero Section */}
-      <Hero />
+        {/* Products Section */}
+        <Products />
 
-      {/* Products Section */}
-      <Products />
+        {/* About Section */}
+        <About />
 
-      {/* About Section */}
-      <About />
-
-      {/* Contact Section */}
-      <Contact />
-
-      {/* Footer */}
+        {/* Contact Section */}
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

@@ -66,7 +66,7 @@ export default function Navigation() {
   return (
     <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto py-4 flex items-center justify-between">
-        <Link href={getLocalizedPath("/", locale)} className="text-xl font-bold text-emerald-600">
+        <Link href={getLocalizedPath("/", locale)} className="text-xl font-bold text-emerald-700">
           {t("brand")}
         </Link>
 
@@ -77,7 +77,7 @@ export default function Navigation() {
               <Link
                 key={link.href}
                 href={getHashHref(link.href)}
-                className="px-5 py-2.5 bg-emerald-600 text-white font-medium rounded-full hover:bg-emerald-700 active:translate-y-px shadow-sm focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200"
+                className="px-5 py-2.5 bg-emerald-700 text-white font-medium rounded-full hover:bg-emerald-800 active:translate-y-px shadow-sm focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200"
               >
                 {link.label}
               </Link>
@@ -85,7 +85,7 @@ export default function Navigation() {
               <Link
                 key={link.href}
                 href={getLocalizedPath(link.href, locale)}
-                className="text-stone-600 hover:text-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-md transition-colors duration-200 font-medium"
+                className="text-stone-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-md transition-colors duration-200 font-medium"
               >
                 {link.label}
               </Link>
@@ -93,7 +93,7 @@ export default function Navigation() {
               <Link
                 key={link.href}
                 href={getHashHref(link.href)}
-                className="text-stone-600 hover:text-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-md transition-colors duration-200 font-medium"
+                className="text-stone-600 hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-md transition-colors duration-200 font-medium"
               >
                 {link.label}
               </Link>
@@ -146,7 +146,7 @@ export default function Navigation() {
                 <Link
                   key={link.href}
                   href={getHashHref(link.href)}
-                  className="px-5 py-3 bg-emerald-600 text-white font-medium rounded-xl hover:bg-emerald-700 active:translate-y-px shadow-sm text-center focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200"
+                  className="px-5 py-3 bg-emerald-700 text-white font-medium rounded-xl hover:bg-emerald-800 active:translate-y-px shadow-sm text-center focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors duration-200"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}
@@ -155,7 +155,7 @@ export default function Navigation() {
                 <Link
                   key={link.href}
                   href={getLocalizedPath(link.href, locale)}
-                  className="px-4 py-3 text-stone-700 hover:text-emerald-600 hover:bg-stone-100 rounded-lg focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 transition-colors font-medium"
+                  className="px-4 py-3 text-stone-700 hover:text-emerald-700 hover:bg-stone-100 rounded-lg focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 transition-colors font-medium"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}
@@ -164,7 +164,7 @@ export default function Navigation() {
                 <Link
                   key={link.href}
                   href={getHashHref(link.href)}
-                  className="px-4 py-3 text-stone-700 hover:text-emerald-600 hover:bg-stone-100 rounded-lg focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 transition-colors font-medium"
+                  className="px-4 py-3 text-stone-700 hover:text-emerald-700 hover:bg-stone-100 rounded-lg focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 transition-colors font-medium"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}

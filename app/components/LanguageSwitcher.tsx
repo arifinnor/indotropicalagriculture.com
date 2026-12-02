@@ -33,7 +33,7 @@ export default function LanguageSwitcher({
             onClick={onSelect}
             className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200 ${
               locale === loc
-                ? "bg-emerald-600 text-white"
+                ? "bg-emerald-700 text-white"
                 : "text-stone-600 hover:bg-stone-100"
             }`}
           >
@@ -53,7 +53,7 @@ export default function LanguageSwitcher({
           onClick={onSelect}
           className={`px-3 py-1 text-sm font-medium rounded-full transition-colors duration-200 ${
             locale === loc
-              ? "bg-emerald-600 text-white"
+              ? "bg-emerald-700 text-white"
               : "text-stone-600 hover:bg-stone-100"
           }`}
         >

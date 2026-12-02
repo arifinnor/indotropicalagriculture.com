@@ -37,6 +37,11 @@ html {
 
 /* Animation utilities - only for users who prefer motion */
 @media (prefers-reduced-motion: no-preference) {
+  /* Hide only when JS is present to reveal it; no-JS visitors see content. */
+  .js .reveal-on-scroll:not(.animate-fade-up) {
+    opacity: 0;
+  }
+
   @keyframes fade-up {
     from {
       opacity: 0;

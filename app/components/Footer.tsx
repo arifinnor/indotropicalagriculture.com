@@ -30,19 +30,19 @@ export default function Footer() {
           </div>
           <div>
             <h3 className="text-base sm:text-lg font-bold mb-3 sm:mb-4">{t("quickLinks")}</h3>
-            <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-stone-300">
+            <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm text-stone-300">
               <li>
-                <Link href={getLocalizedPath("/products", locale)} className="hover:text-white transition-colors">
+                <Link href={getLocalizedPath("/products", locale)} className="inline-block py-1 hover:text-white transition-colors">
                   {t("products")}
                 </Link>
               </li>
               <li>
-                <Link href={getHashHref("#about")} className="hover:text-white transition-colors">
+                <Link href={getHashHref("#about")} className="inline-block py-1 hover:text-white transition-colors">
                   {t("aboutUs")}
                 </Link>
               </li>
               <li>
-                <Link href={getHashHref("#contact")} className="hover:text-white transition-colors">
+                <Link href={getHashHref("#contact")} className="inline-block py-1 hover:text-white transition-colors">
                   {t("contact")}
                 </Link>
               </li>
@@ -50,18 +50,18 @@ export default function Footer() {
           </div>
           <div>
             <h3 className="text-base sm:text-lg font-bold mb-3 sm:mb-4">{t("contactLabel")}</h3>
-            <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-stone-300">
+            <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm text-stone-300">
               <li>
-                <a href="mailto:exports@indotropicalagriculture.com" className="hover:text-white transition-colors">
+                <a href="mailto:exports@indotropicalagriculture.com" className="inline-block py-1 hover:text-white transition-colors">
                   exports@indotropicalagriculture.com
                 </a>
               </li>
               <li>
-                <a href="tel:+6281331261210" className="hover:text-white transition-colors">
+                <a href="tel:+6281331261210" className="inline-block py-1 hover:text-white transition-colors">
                   +62813 3126 1210
                 </a>
               </li>
-              <li>{t("location")}</li>
+              <li className="py-1">{t("location")}</li>
             </ul>
           </div>
         </div>
