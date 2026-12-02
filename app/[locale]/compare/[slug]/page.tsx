@@ -312,17 +312,17 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
           <h2 className="text-3xl font-bold text-stone-900 mb-8">
             {t("specificationsLabel")}
           </h2>
-          <div className="overflow-hidden rounded-xl border border-stone-200">
-            <table className="w-full">
+          <div className="overflow-x-auto rounded-xl border border-stone-200">
+            <table className="w-full hyphens-auto">
               <thead className="bg-stone-100">
                 <tr>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-stone-900 border-b border-stone-200">
+                  <th className="px-3 py-3 sm:px-6 sm:py-4 text-left text-sm font-semibold text-stone-900 border-b border-stone-200">
                     {t("specificationColumn")}
                   </th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-emerald-700 border-b border-stone-200 bg-emerald-50">
+                  <th className="px-3 py-3 sm:px-6 sm:py-4 text-left text-sm font-semibold text-emerald-700 border-b border-stone-200 bg-emerald-50">
                     {productAName}
                   </th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold text-stone-700 border-b border-stone-200 bg-stone-100">
+                  <th className="px-3 py-3 sm:px-6 sm:py-4 text-left text-sm font-semibold text-stone-700 border-b border-stone-200 bg-stone-100">
                     {productBName}
                   </th>
                 </tr>
@@ -330,13 +330,13 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
               <tbody className="divide-y divide-stone-200">
                 {comparison.specs.map((spec, index) => (
                   <tr key={index} className={index % 2 === 0 ? "bg-white" : "bg-stone-50"}>
-                    <td className="px-6 py-4 text-sm font-medium text-stone-900">
+                    <td className="px-3 py-3 sm:px-6 sm:py-4 text-sm font-medium text-stone-900">
                       {pickLocalized(spec.label, locale)}
                     </td>
-                    <td className="px-6 py-4 text-sm text-stone-700 bg-emerald-50/40">
+                    <td className="px-3 py-3 sm:px-6 sm:py-4 text-sm text-stone-700 bg-emerald-50/40">
                       {spec.valueA}
                     </td>
-                    <td className="px-6 py-4 text-sm text-stone-700 bg-stone-50">
+                    <td className="px-3 py-3 sm:px-6 sm:py-4 text-sm text-stone-700 bg-stone-50">
                       {spec.valueB}
                     </td>
                   </tr>

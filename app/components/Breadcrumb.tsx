@@ -19,7 +19,7 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
           const isLast = index === items.length - 1;
 
           return (
-            <div key={index} className="flex items-center gap-2">
+            <div key={index} className={`flex items-center gap-2 ${isLast ? "min-w-0" : "shrink-0"}`}>
               {item.href ? (
                 <Link
                   href={item.href}
