@@ -229,7 +229,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
               </h1>
 
               <div className="bg-emerald-50/70 rounded-xl p-6 border border-emerald-200">
-                <p className="text-lg text-stone-700 leading-relaxed">
+                <p className="text-lg text-stone-700 leading-relaxed max-w-measure text-pretty">
                   {definition}
                 </p>
               </div>
@@ -244,7 +244,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
             <div className="max-w-4xl">
             {/* Summary */}
             <section className="mb-10">
-              <p className="text-lg text-stone-600 leading-relaxed">
+              <p className="text-lg text-stone-600 leading-relaxed max-w-measure text-pretty">
                 {content.summary}
               </p>
             </section>
@@ -256,7 +256,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
                   {section.heading}
                 </h2>
                 <div className="prose prose-stone max-w-none">
-                  <p className="text-stone-600 leading-relaxed whitespace-pre-line">
+                  <p className="text-stone-600 leading-relaxed whitespace-pre-line max-w-measure text-pretty">
                     {section.content}
                   </p>
                 </div>
@@ -283,7 +283,7 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
                         <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
                           {relatedTitle}
                         </h3>
-                        <p className="text-sm text-stone-600 line-clamp-3">
+                        <p className="text-sm text-stone-600 line-clamp-3 text-pretty">
                           {relatedDef}
                         </p>
                         <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">

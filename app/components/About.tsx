@@ -62,7 +62,7 @@ export default function About() {
                 <dt className="text-sm font-semibold text-stone-900 mb-1.5">
                   {tVision("visionTitle")}
                 </dt>
-                <dd className="text-sm text-stone-600 leading-relaxed">
+                <dd className="text-sm text-stone-600 leading-relaxed text-pretty">
                   {tVision("vision")}
                 </dd>
               </div>
@@ -70,7 +70,7 @@ export default function About() {
                 <dt className="text-sm font-semibold text-stone-900 mb-1.5">
                   {tVision("missionTitle")}
                 </dt>
-                <dd className="text-sm text-stone-600 leading-relaxed">
+                <dd className="text-sm text-stone-600 leading-relaxed text-pretty">
                   {tVision("mission")}
                 </dd>
               </div>
@@ -97,7 +97,7 @@ export default function About() {
                   <h3 className="text-lg font-bold mb-1.5 text-stone-900">
                     {value.title}
                   </h3>
-                  <p className="text-stone-600 text-sm leading-relaxed">
+                  <p className="text-stone-600 text-sm leading-relaxed text-pretty">
                     {value.description}
                   </p>
                 </div>

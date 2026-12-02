@@ -282,7 +282,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <h2 className="text-2xl font-bold text-stone-900 mb-4">
                     {section.heading}
                   </h2>
-                  <p className="text-stone-700 leading-relaxed mb-4 whitespace-pre-line">
+                  <p className="text-stone-700 leading-relaxed mb-4 whitespace-pre-line max-w-measure text-pretty">
                     {section.content}
                   </p>
                   {section.listItems && section.listItems.length > 0 && (
@@ -327,7 +327,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors line-clamp-2">
                         {relatedTitle}
                       </h3>
-                      <p className="text-sm text-stone-600 line-clamp-3 mb-3">
+                      <p className="text-sm text-stone-600 line-clamp-3 text-pretty mb-3">
                         {relatedExcerpt}
                       </p>
                       <div className="flex items-center gap-2 text-xs text-stone-500">

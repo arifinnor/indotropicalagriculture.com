@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Reading measure: 52ch of Geist renders ~74 characters per line (65ch renders ~92, too wide). */
+@theme {
+  --container-measure: 52ch;
+}
+
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }

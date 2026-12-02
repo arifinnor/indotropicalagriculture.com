@@ -225,7 +225,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
               </h1>
 
               <div className="bg-emerald-50/70 rounded-xl p-6 border border-emerald-200">
-                <p className="text-lg text-stone-700 leading-relaxed">
+                <p className="text-lg text-stone-700 leading-relaxed max-w-measure text-pretty">
                   {intro}
                 </p>
               </div>
@@ -299,7 +299,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
                 </svg>
                 {t("keyDifferenceLabel")}
               </h2>
-              <p className="text-emerald-50 text-lg leading-relaxed">
+              <p className="text-emerald-50 text-lg leading-relaxed max-w-measure text-pretty">
                 {keyDifference}
               </p>
             </div>
@@ -405,7 +405,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
               {t("conclusionLabel")}
             </h2>
             <div className="prose prose-stone max-w-3xl">
-              <p className="text-stone-700 leading-relaxed text-lg">
+              <p className="text-stone-700 leading-relaxed text-lg max-w-measure text-pretty">
                 {conclusion}
               </p>
             </div>

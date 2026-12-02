@@ -216,7 +216,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
               </h1>
 
               <div className="bg-emerald-50/70 rounded-xl p-6 border border-emerald-200">
-                <p className="text-lg text-stone-700 leading-relaxed">
+                <p className="text-lg text-stone-700 leading-relaxed max-w-measure text-pretty">
                   {description}
                 </p>
               </div>
@@ -315,7 +315,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
                     <h3 className="text-lg font-semibold text-stone-900 mb-3">
                       {regulation.title}
                     </h3>
-                    <p className="text-stone-600 leading-relaxed whitespace-pre-line">
+                    <p className="text-stone-600 leading-relaxed whitespace-pre-line max-w-measure text-pretty">
                       {regulation.content}
                     </p>
                   </div>
@@ -346,7 +346,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
                         <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
                           {relatedName}
                         </h3>
-                        <p className="text-sm text-stone-600 line-clamp-3">
+                        <p className="text-sm text-stone-600 line-clamp-3 text-pretty">
                           {relatedDesc}
                         </p>
                         <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">

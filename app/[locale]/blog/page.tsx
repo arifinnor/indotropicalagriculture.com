@@ -230,7 +230,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                       </h3>
                     </Link>
 
-                    <p className="text-stone-600 mb-4 leading-relaxed">
+                    <p className="text-stone-600 mb-4 leading-relaxed max-w-measure text-pretty">
                       {excerpt}
                     </p>
 

@@ -225,7 +225,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
               <h2 className="text-3xl font-bold text-stone-900 mb-6">
                 {t("useCaseTitle")}
               </h2>
-              <p className="text-lg text-stone-700 leading-relaxed">
+              <p className="text-lg text-stone-700 leading-relaxed max-w-measure text-pretty">
                 {industryData.useCase[locale as "en" | "de"]}
               </p>
             </div>
@@ -258,7 +258,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
                     <h3 className="font-semibold text-stone-900 group-hover:text-emerald-700 transition-colors">
                       {product.name}
                     </h3>
-                    <p className="text-sm text-stone-600 mt-1 line-clamp-2">
+                    <p className="text-sm text-stone-600 mt-1 line-clamp-2 text-pretty">
                       {product.shortDescription}
                     </p>
                   </div>

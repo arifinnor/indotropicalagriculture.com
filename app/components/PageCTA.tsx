@@ -26,7 +26,7 @@ export default function PageCTA({
               <h2 className="font-display text-2xl md:text-3xl font-bold text-stone-900 mb-2 hyphens-auto">
                 {heading}
               </h2>
-              <p className="text-stone-600 text-base leading-relaxed">
+              <p className="text-stone-600 text-base leading-relaxed max-w-measure text-pretty">
                 {description}
               </p>
             </div>

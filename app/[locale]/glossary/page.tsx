@@ -151,7 +151,7 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
               <p className="text-sm text-stone-600 mb-6">
                 {t("termsCount", { count: terms.length })}
               </p>
-              <p className="text-base text-stone-600 max-w-2xl leading-relaxed">
+              <p className="text-base text-stone-600 max-w-measure text-pretty leading-relaxed">
                 {t("description")}
               </p>
             </div>

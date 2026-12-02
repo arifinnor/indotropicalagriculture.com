@@ -208,7 +208,7 @@ A disciplined single-family palette: warm mineral neutrals carry the page, and a
 - **Headline** (700, 48px desktop / 30px mobile, line-height 1 / 36px, -0.025em): Section headings on the home page and product, category, FAQ and CTA titles on inner pages.
 - **Title** (600–700, 16–18px, line-height 24–28px): Product card names, value list titles, contact card headings, footer column heads. Always Geist.
 - **Lead** (400, 20px desktop / 18px mobile, line-height 1.625): Hero subtitle and section introductions, held to a 36–42rem measure with pretty wrapping.
-- **Body** (400, 16px, line-height 1.625): Paragraphs, product descriptions, FAQ answers.
+- **Body** (400, 16px, line-height 1.625): Paragraphs, product descriptions, FAQ answers. Held to a ~74-character measure (`max-w-measure`, 52ch of Geist) with pretty wrapping.
 - **Label** (500–600, 12–14px, line-height 16–20px): Form labels, category chips, breadcrumbs, specification keys, stat labels.
 - **Mono Index** (600, 14px, tabular figures): The 01–04 value indices and aligned numeric figures.
 
