@@ -121,7 +121,7 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
   const jsonLd = getGlossaryJsonLd(locale, terms, bt, t);
 
   return (
-    <main id="main-content" className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -130,98 +130,99 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
 
       {/* Navigation */}
       <Navigation />
+      <main id="main-content">
+        {/* Breadcrumb + Header */}
+        <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
+          <Breadcrumb
+            items={[
+              { label: bt("home"), href: getLocalizedPath("/", locale) },
+              { label: bt("glossary") },
+            ]}
+          />
 
-      {/* Breadcrumb + Header */}
-      <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-        <Breadcrumb
-          items={[
-            { label: bt("home"), href: getLocalizedPath("/", locale) },
-            { label: bt("glossary") },
-          ]}
-        />
+          <section className="pb-12 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto text-left">
+              <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
+                {t("title")}
+              </h1>
+              <p className="text-lg text-stone-600 mb-4 text-pretty max-w-2xl">
+                {t("subtitle")}
+              </p>
+              <p className="text-sm text-stone-600 mb-6">
+                {t("termsCount", { count: terms.length })}
+              </p>
+              <p className="text-base text-stone-600 max-w-2xl leading-relaxed">
+                {t("description")}
+              </p>
+            </div>
+          </section>
+        </div>
 
-        <section className="pb-12 px-4 sm:px-6">
-          <div className="max-w-6xl mx-auto text-left">
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
-              {t("title")}
-            </h1>
-            <p className="text-lg text-stone-600 mb-4 text-pretty max-w-2xl">
-              {t("subtitle")}
-            </p>
-            <p className="text-sm text-stone-600 mb-6">
-              {t("termsCount", { count: terms.length })}
-            </p>
-            <p className="text-base text-stone-600 max-w-2xl leading-relaxed">
-              {t("description")}
-            </p>
+        {/* Glossary Terms by Category */}
+        <section className="py-12 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-2xl font-bold text-stone-900 mb-8">{t("browseAll")}</h2>
+
+            {categories.map((category) => {
+              const categoryTerms = terms.filter((term) => term.category === category);
+
+              return (
+                <div key={category} className="mb-12">
+                  <h3 className="text-xl font-semibold text-emerald-700 mb-4 pb-2 border-b border-emerald-200">
+                    {category}
+                  </h3>
+                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {categoryTerms.map((term) => {
+                      const termTitle = pickLocalized(term.title, locale);
+                      const termDefinition = pickLocalized(term.definition, locale).substring(0, 120) + "...";
+
+                      return (
+                        <Link
+                          key={term.id}
+                          href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
+                          className="group bg-white rounded-lg p-6 border border-stone-200 hover:border-emerald-300 hover:shadow-lg transition-all"
+                        >
+                          <h4 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-emerald-700 transition-colors">
+                            {termTitle}
+                          </h4>
+                          <p className="text-sm text-stone-600 mb-4 line-clamp-3">
+                            {termDefinition}
+                          </p>
+                          <span className="inline-flex items-center text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
+                            {t("readMore")}
+                            <svg
+                              className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                            </svg>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
-      </div>
 
-      {/* Glossary Terms by Category */}
-      <section className="py-12 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-bold text-stone-900 mb-8">{t("browseAll")}</h2>
-
-          {categories.map((category) => {
-            const categoryTerms = terms.filter((term) => term.category === category);
-
-            return (
-              <div key={category} className="mb-12">
-                <h3 className="text-xl font-semibold text-emerald-700 mb-4 pb-2 border-b border-emerald-200">
-                  {category}
-                </h3>
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {categoryTerms.map((term) => {
-                    const termTitle = pickLocalized(term.title, locale);
-                    const termDefinition = pickLocalized(term.definition, locale).substring(0, 120) + "...";
-
-                    return (
-                      <Link
-                        key={term.id}
-                        href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
-                        className="group bg-white rounded-lg p-6 border border-stone-200 hover:border-emerald-300 hover:shadow-lg transition-all"
-                      >
-                        <h4 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-emerald-700 transition-colors">
-                          {termTitle}
-                        </h4>
-                        <p className="text-sm text-stone-600 mb-4 line-clamp-3">
-                          {termDefinition}
-                        </p>
-                        <span className="inline-flex items-center text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
-                          {t("readMore")}
-                          <svg
-                            className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <PageCTA
-        heading={t("ctaHeading")}
-        description={t("ctaDescription")}
-        primaryLabel={t("ctaButton")}
-        primaryHref={getLocalizedPath("/#contact", locale)}
-        secondaryLabel={pt("viewAllProducts")}
-        secondaryHref={getLocalizedPath("/products", locale)}
-      />
+        {/* CTA */}
+        <PageCTA
+          heading={t("ctaHeading")}
+          description={t("ctaDescription")}
+          primaryLabel={t("ctaButton")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={pt("viewAllProducts")}
+          secondaryHref={getLocalizedPath("/products", locale)}
+        />
+      </main>
 
       {/* Footer */}
       <Footer />
-    </main>
+    </div>
   );
 }

@@ -132,9 +132,9 @@ export default function ProductsClient({
 
                   {/* Product info */}
                   <div className="mt-3 sm:mt-4 text-center">
-                    <h3 className="text-stone-800 font-semibold text-sm sm:text-base group-hover:text-emerald-700 transition-colors duration-200">
+                    <h2 className="text-stone-800 font-semibold text-sm sm:text-base group-hover:text-emerald-700 transition-colors duration-200">
                       {product.name}
-                    </h3>
+                    </h2>
                     <p className="text-stone-600 text-xs sm:text-sm mt-1 line-clamp-2 group-hover:text-stone-700 transition-colors">
                       {product.shortDescription}
                     </p>

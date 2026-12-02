@@ -203,7 +203,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const jsonLd = getCategoryJsonLd(locale, categorySlug, categoryName, products, bt, t);
 
   return (
-    <main id="main-content" className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -211,90 +211,91 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       />
 
       <Navigation />
-
-      {/* Header */}
-      <section className="pt-28 pb-12 px-4 sm:px-6 bg-gradient-to-b from-emerald-50/60 to-stone-100">
-        <div className="max-w-6xl mx-auto text-left">
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-4 text-balance hyphens-auto">
-            {categoryName}
-          </h1>
-          <p className="text-lg md:text-xl text-stone-600 max-w-2xl text-pretty">
-            {categoryDescription}
-          </p>
-          <p className="text-sm text-stone-600 mt-4 mb-6">
-            {products.length} {products.length === 1
-              ? t("productAvailable")
-              : t("productsAvailable")}
-          </p>
-          <Link
-            href={getLocalizedPath("/products", locale)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-emerald-700 font-semibold rounded-full border border-emerald-200 hover:bg-emerald-50 hover:border-emerald-300 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
-            {t("browseAllProducts")}
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </Link>
-        </div>
-      </section>
-
-      <CategoryProductsClient
-        products={products}
-        categoryName={categoryName}
-        locale={locale}
-      />
-
-      {/* Learn More - Glossary Links */}
-      <section className="py-12 px-4 sm:px-6 bg-white">
-        <div className="max-w-6xl mx-auto text-left">
-          <h2 className="text-2xl font-bold text-stone-900 mb-2">
-            {t("learnTitle")}
-          </h2>
-          <p className="text-stone-600 mb-5 max-w-2xl">
-            {t("learnDescription")}
-          </p>
-          <ul className="divide-y divide-stone-200 border-y border-stone-200 max-w-2xl">
-            {allGlossaryTerms.slice(0, 4).map((term) => {
-              const termTitle = pickLocalized(term.title, locale);
-              return (
-                <li key={term.id}>
-                  <Link
-                    href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-stone-700 hover:text-emerald-700 transition-colors"
-                  >
-                    <span>{termTitle}</span>
-                    <span aria-hidden="true" className="text-stone-400">→</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-4">
+      <main id="main-content">
+        {/* Header */}
+        <section className="pt-28 pb-12 px-4 sm:px-6 bg-gradient-to-b from-emerald-50/60 to-stone-100">
+          <div className="max-w-6xl mx-auto text-left">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-4 text-balance hyphens-auto">
+              {categoryName}
+            </h1>
+            <p className="text-lg md:text-xl text-stone-600 max-w-2xl text-pretty">
+              {categoryDescription}
+            </p>
+            <p className="text-sm text-stone-600 mt-4 mb-6">
+              {products.length} {products.length === 1
+                ? t("productAvailable")
+                : t("productsAvailable")}
+            </p>
             <Link
-              href={getLocalizedPath("/glossary", locale)}
-              className="text-sm font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 transition-colors"
+              href={getLocalizedPath("/products", locale)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-emerald-700 font-semibold rounded-full border border-emerald-200 hover:bg-emerald-50 hover:border-emerald-300 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
             >
-              {t("viewAllTerms")}
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+              {t("browseAllProducts")}
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <PageCTA
-        heading={t("categoryCtaHeading")}
-        description={t("categoryCtaDescription")}
-        primaryLabel={t("categoryCtaButton")}
-        primaryHref={getLocalizedPath("/#contact", locale)}
-        secondaryLabel={t("browseAllProducts")}
-        secondaryHref={getLocalizedPath("/products", locale)}
-      />
+        <CategoryProductsClient
+          products={products}
+          categoryName={categoryName}
+          locale={locale}
+        />
+
+        {/* Learn More - Glossary Links */}
+        <section className="py-12 px-4 sm:px-6 bg-white">
+          <div className="max-w-6xl mx-auto text-left">
+            <h2 className="text-2xl font-bold text-stone-900 mb-2">
+              {t("learnTitle")}
+            </h2>
+            <p className="text-stone-600 mb-5 max-w-2xl">
+              {t("learnDescription")}
+            </p>
+            <ul className="divide-y divide-stone-200 border-y border-stone-200 max-w-2xl">
+              {allGlossaryTerms.slice(0, 4).map((term) => {
+                const termTitle = pickLocalized(term.title, locale);
+                return (
+                  <li key={term.id}>
+                    <Link
+                      href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
+                      className="flex items-center justify-between py-3 text-sm font-medium text-stone-700 hover:text-emerald-700 transition-colors"
+                    >
+                      <span>{termTitle}</span>
+                      <span aria-hidden="true" className="text-stone-400">→</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-4">
+              <Link
+                href={getLocalizedPath("/glossary", locale)}
+                className="text-sm font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 transition-colors"
+              >
+                {t("viewAllTerms")}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <PageCTA
+          heading={t("categoryCtaHeading")}
+          description={t("categoryCtaDescription")}
+          primaryLabel={t("categoryCtaButton")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={t("browseAllProducts")}
+          secondaryHref={getLocalizedPath("/products", locale)}
+        />
+      </main>
 
       {/* Footer */}
       <Footer />
-    </main>
+    </div>
   );
 }

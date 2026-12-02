@@ -155,7 +155,7 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
   );
 
   return (
-    <main id="main-content" className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -164,136 +164,137 @@ export default async function DestinationPage({ params }: DestinationPageProps) 
 
       {/* Navigation */}
       <Navigation />
+      <main id="main-content">
+        {/* Breadcrumb + Hero */}
+        <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
+        <Breadcrumb
+          items={[
+            { label: bt("home"), href: getLocalizedPath("/", locale) },
+            { label: bt("exportTo", { country: countryName }) },
+          ]}
+        />
 
-      {/* Breadcrumb + Hero */}
-      <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-      <Breadcrumb
-        items={[
-          { label: bt("home"), href: getLocalizedPath("/", locale) },
-          { label: bt("exportTo", { country: countryName }) },
-        ]}
-      />
-
-      <section className="pb-16 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto text-left">
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4 hyphens-auto">
-            {t("heroTitle", { country: countryName })}
-          </h1>
-          <p className="text-lg md:text-xl text-stone-600 max-w-2xl">
-            {t("heroSubtitle", { country: countryName })}
-          </p>
-        </div>
-      </section>
-      </div>
-
-      {/* Import Regulations */}
-      <section className="py-16 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-stone-200">
-            <h2 className="text-3xl font-bold text-stone-900 mb-6">
-              {t("regulationsTitle")}
-            </h2>
-            <p className="text-lg text-stone-700 leading-relaxed">
-              {destination.importRegulations[locale as "en" | "de"]}
+        <section className="pb-16 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto text-left">
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4 hyphens-auto">
+              {t("heroTitle", { country: countryName })}
+            </h1>
+            <p className="text-lg md:text-xl text-stone-600 max-w-2xl">
+              {t("heroSubtitle", { country: countryName })}
             </p>
           </div>
+        </section>
         </div>
-      </section>
 
-      {/* Popular Products */}
-      <section className="py-16 px-4 sm:px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-stone-900 mb-12 text-center">
-            {t("productsTitle", { country: countryName })}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {relevantProducts.map((product) => (
-              <Link
-                key={product.slug}
-                href={getLocalizedPath(`/products/${product.slug}`, locale)}
-                className="group bg-stone-50 rounded-xl border border-stone-200 overflow-hidden hover:border-emerald-500 transition-colors duration-200"
-              >
-                <div className="aspect-square bg-stone-200 overflow-hidden">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    width={400}
-                    height={400}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-4">
-                  <h3 className="font-semibold text-stone-900 group-hover:text-emerald-700 transition-colors">
-                    {product.name}
-                  </h3>
-                  <p className="text-sm text-stone-600 mt-1 line-clamp-2">
-                    {product.shortDescription}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Shipping Information */}
-      <section className="py-16 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Shipping Route */}
-            <div className="bg-white rounded-2xl shadow-sm p-8 border border-stone-200">
-              <h3 className="text-2xl font-bold text-stone-900 mb-4">
-                {t("shippingRouteTitle")}
-              </h3>
-              <p className="text-lg text-stone-700">
-                {destination.shippingRoute[locale as "en" | "de"]}
-              </p>
-            </div>
-
-            {/* Transit Time */}
-            <div className="bg-white rounded-2xl shadow-sm p-8 border border-stone-200">
-              <h3 className="text-2xl font-bold text-stone-900 mb-4">
-                {t("transitTimeTitle")}
-              </h3>
-              <p className="text-lg text-stone-700">
-                {destination.transitTime[locale as "en" | "de"]}
+        {/* Import Regulations */}
+        <section className="py-16 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-stone-200">
+              <h2 className="text-3xl font-bold text-stone-900 mb-6">
+                {t("regulationsTitle")}
+              </h2>
+              <p className="text-lg text-stone-700 leading-relaxed">
+                {destination.importRegulations[locale as "en" | "de"]}
               </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Payment Methods */}
-      <section className="py-16 px-4 sm:px-6 bg-emerald-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-sm p-8 md:p-12 border border-stone-200">
-            <h2 className="text-3xl font-bold text-stone-900 mb-6">
-              {t("paymentTitle")}
+        {/* Popular Products */}
+        <section className="py-16 px-4 sm:px-6 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold text-stone-900 mb-12 text-center">
+              {t("productsTitle", { country: countryName })}
             </h2>
-            <ul className="grid sm:grid-cols-2 gap-4">
-              {destination.preferredPayment[locale as "en" | "de"].map((method) => (
-                <li key={method} className="flex items-start">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mr-3 mt-2.5 shrink-0" aria-hidden="true" />
-                  <span className="text-lg text-stone-700">{method}</span>
-                </li>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {relevantProducts.map((product) => (
+                <Link
+                  key={product.slug}
+                  href={getLocalizedPath(`/products/${product.slug}`, locale)}
+                  className="group bg-stone-50 rounded-xl border border-stone-200 overflow-hidden hover:border-emerald-500 transition-colors duration-200"
+                >
+                  <div className="aspect-square bg-stone-200 overflow-hidden">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={400}
+                      height={400}
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-semibold text-stone-900 group-hover:text-emerald-700 transition-colors">
+                      {product.name}
+                    </h3>
+                    <p className="text-sm text-stone-600 mt-1 line-clamp-2">
+                      {product.shortDescription}
+                    </p>
+                  </div>
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <PageCTA
-        heading={t("ctaTitle", { country: countryName })}
-        description={t("ctaSubtitle", { country: countryName })}
-        primaryLabel={t("ctaButton")}
-        primaryHref={getLocalizedPath("/#contact", locale)}
-        secondaryLabel={pt("viewAllProducts")}
-        secondaryHref={getLocalizedPath("/products", locale)}
-      />
+        {/* Shipping Information */}
+        <section className="py-16 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-8">
+              {/* Shipping Route */}
+              <div className="bg-white rounded-2xl shadow-sm p-8 border border-stone-200">
+                <h3 className="text-2xl font-bold text-stone-900 mb-4">
+                  {t("shippingRouteTitle")}
+                </h3>
+                <p className="text-lg text-stone-700">
+                  {destination.shippingRoute[locale as "en" | "de"]}
+                </p>
+              </div>
+
+              {/* Transit Time */}
+              <div className="bg-white rounded-2xl shadow-sm p-8 border border-stone-200">
+                <h3 className="text-2xl font-bold text-stone-900 mb-4">
+                  {t("transitTimeTitle")}
+                </h3>
+                <p className="text-lg text-stone-700">
+                  {destination.transitTime[locale as "en" | "de"]}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Payment Methods */}
+        <section className="py-16 px-4 sm:px-6 bg-emerald-50">
+          <div className="max-w-6xl mx-auto">
+            <div className="bg-white rounded-2xl shadow-sm p-8 md:p-12 border border-stone-200">
+              <h2 className="text-3xl font-bold text-stone-900 mb-6">
+                {t("paymentTitle")}
+              </h2>
+              <ul className="grid sm:grid-cols-2 gap-4">
+                {destination.preferredPayment[locale as "en" | "de"].map((method) => (
+                  <li key={method} className="flex items-start">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mr-3 mt-2.5 shrink-0" aria-hidden="true" />
+                    <span className="text-lg text-stone-700">{method}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <PageCTA
+          heading={t("ctaTitle", { country: countryName })}
+          description={t("ctaSubtitle", { country: countryName })}
+          primaryLabel={t("ctaButton")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={pt("viewAllProducts")}
+          secondaryHref={getLocalizedPath("/products", locale)}
+        />
+      </main>
 
       {/* Footer */}
       <Footer />
-    </main>
+    </div>
   );
 }

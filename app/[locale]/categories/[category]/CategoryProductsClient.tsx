@@ -78,7 +78,7 @@ export default function CategoryProductsClient({
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-stone-900/50 via-transparent to-transparent" aria-hidden="true" />
                   <div className="absolute bottom-3 left-4 text-white">
-                    <h3 className="text-lg font-bold text-balance drop-shadow-sm">{product.name}</h3>
+                    <h2 className="text-lg font-bold text-balance drop-shadow-sm">{product.name}</h2>
                   </div>
                 </div>
 

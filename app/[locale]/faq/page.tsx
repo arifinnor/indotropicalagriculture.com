@@ -126,7 +126,7 @@ export default async function FAQPage({ params }: FAQPageProps) {
   const jsonLd = getFAQJsonLd(locale, t, bt);
 
   return (
-    <main id="main-content" className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data (trusted server-side translation data only) */}
       <script
         type="application/ld+json"
@@ -134,42 +134,43 @@ export default async function FAQPage({ params }: FAQPageProps) {
       />
 
       <Navigation />
+      <main id="main-content">
+        {/* Breadcrumb + Header */}
+        <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
+          <Breadcrumb
+            items={[
+              { label: bt("home"), href: getLocalizedPath("/", locale) },
+              { label: bt("faq") },
+            ]}
+          />
 
-      {/* Breadcrumb + Header */}
-      <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-        <Breadcrumb
-          items={[
-            { label: bt("home"), href: getLocalizedPath("/", locale) },
-            { label: bt("faq") },
-          ]}
+          <section className="pb-12 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto text-left">
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-4 text-balance hyphens-auto">
+                {t("title")}
+              </h1>
+              <p className="text-lg md:text-xl text-stone-600 max-w-2xl text-pretty">
+                {t("subtitle")}
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <FAQClient />
+
+        {/* CTA */}
+        <PageCTA
+          heading={t("ctaHeading")}
+          description={t("ctaDescription")}
+          primaryLabel={t("ctaButton")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={pt("viewAllProducts")}
+          secondaryHref={getLocalizedPath("/products", locale)}
         />
-
-        <section className="pb-12 px-4 sm:px-6">
-          <div className="max-w-6xl mx-auto text-left">
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-4 text-balance hyphens-auto">
-              {t("title")}
-            </h1>
-            <p className="text-lg md:text-xl text-stone-600 max-w-2xl text-pretty">
-              {t("subtitle")}
-            </p>
-          </div>
-        </section>
-      </div>
-
-      <FAQClient />
-
-      {/* CTA */}
-      <PageCTA
-        heading={t("ctaHeading")}
-        description={t("ctaDescription")}
-        primaryLabel={t("ctaButton")}
-        primaryHref={getLocalizedPath("/#contact", locale)}
-        secondaryLabel={pt("viewAllProducts")}
-        secondaryHref={getLocalizedPath("/products", locale)}
-      />
+      </main>
 
       {/* Footer */}
       <Footer />
-    </main>
+    </div>
   );
 }

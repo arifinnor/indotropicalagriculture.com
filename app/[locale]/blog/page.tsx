@@ -147,7 +147,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
   };
 
   return (
-    <main id="main-content" className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -156,112 +156,113 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
       {/* Navigation */}
       <Navigation />
+      <main id="main-content">
+        {/* Breadcrumb + Header */}
+        <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
+          <Breadcrumb
+            items={[
+              { label: bt("home"), href: getLocalizedPath("/", locale) },
+              { label: bt("blog") },
+            ]}
+          />
 
-      {/* Breadcrumb + Header */}
-      <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-        <Breadcrumb
-          items={[
-            { label: bt("home"), href: getLocalizedPath("/", locale) },
-            { label: bt("blog") },
-          ]}
-        />
+          <section className="pb-12 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto text-left">
+              <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4 hyphens-auto">
+                {t("title")}
+              </h1>
+              <p className="text-xl text-stone-600 max-w-2xl">
+                {t("subtitle")}
+              </p>
+            </div>
+          </section>
+        </div>
 
-        <section className="pb-12 px-4 sm:px-6">
-          <div className="max-w-6xl mx-auto text-left">
-            <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-4 hyphens-auto">
-              {t("title")}
-            </h1>
-            <p className="text-xl text-stone-600 max-w-2xl">
-              {t("subtitle")}
-            </p>
+        {/* Categories */}
+        <section className="py-8 px-4 sm:px-6 bg-white border-b border-stone-200">
+          <div className="max-w-6xl mx-auto">
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="text-sm font-medium text-stone-500">{t("allCategories")}:</span>
+              {blogCategories.map((category) => (
+                <Link
+                  key={category}
+                  href={`#${category.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="px-4 py-2 bg-stone-100 hover:bg-emerald-100 text-stone-700 hover:text-emerald-700 rounded-full text-sm font-medium transition-colors"
+                >
+                  {category}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
-      </div>
 
-      {/* Categories */}
-      <section className="py-8 px-4 sm:px-6 bg-white border-b border-stone-200">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="text-sm font-medium text-stone-500">{t("allCategories")}:</span>
-            {blogCategories.map((category) => (
-              <Link
-                key={category}
-                href={`#${category.toLowerCase().replace(/\s+/g, "-")}`}
-                className="px-4 py-2 bg-stone-100 hover:bg-emerald-100 text-stone-700 hover:text-emerald-700 rounded-full text-sm font-medium transition-colors"
-              >
-                {category}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+        {/* Blog Posts */}
+        <section className="py-12 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-2xl font-bold text-stone-900 mb-8">{t("recentArticles")}</h2>
+            <div className="space-y-8 max-w-4xl">
+              {posts.map((post) => {
+                const title = pickLocalized(post.title, locale);
+                const excerpt = pickLocalized(post.excerpt, locale);
+                const category = post.category;
 
-      {/* Blog Posts */}
-      <section className="py-12 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-bold text-stone-900 mb-8">{t("recentArticles")}</h2>
-          <div className="space-y-8 max-w-4xl">
-            {posts.map((post) => {
-              const title = pickLocalized(post.title, locale);
-              const excerpt = pickLocalized(post.excerpt, locale);
-              const category = post.category;
-
-              return (
-                <article
-                  key={post.id}
-                  id={category.toLowerCase().replace(/\s+/g, "-")}
-                  className="bg-white rounded-xl p-6 md:p-8 shadow-sm border border-stone-200 hover:border-emerald-300 transition-colors"
-                >
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full">
-                      {category}
-                    </span>
-                    <time className="text-sm text-stone-500">
-                      {t("publishedOn")}: {formatDate(post.publishedAt)}
-                    </time>
-                    <span className="text-sm text-stone-500">
-                      {post.readTime} {t("readTime")}
-                    </span>
-                  </div>
-
-                  <Link href={getLocalizedPath(`/blog/${post.slug}`, locale)}>
-                    <h3 className="text-2xl font-bold text-stone-900 mb-3 hover:text-emerald-700 transition-colors">
-                      {title}
-                    </h3>
-                  </Link>
-
-                  <p className="text-stone-600 mb-4 leading-relaxed">
-                    {excerpt}
-                  </p>
-
-                  <Link
-                    href={getLocalizedPath(`/blog/${post.slug}`, locale)}
-                    className="inline-flex items-center text-emerald-700 hover:text-emerald-800 font-medium"
+                return (
+                  <article
+                    key={post.id}
+                    id={category.toLowerCase().replace(/\s+/g, "-")}
+                    className="bg-white rounded-xl p-6 md:p-8 shadow-sm border border-stone-200 hover:border-emerald-300 transition-colors"
                   >
-                    {t("readMore")}
-                    <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                    <div className="flex flex-wrap items-center gap-3 mb-4">
+                      <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full">
+                        {category}
+                      </span>
+                      <time className="text-sm text-stone-500">
+                        {t("publishedOn")}: {formatDate(post.publishedAt)}
+                      </time>
+                      <span className="text-sm text-stone-500">
+                        {post.readTime} {t("readTime")}
+                      </span>
+                    </div>
 
-      {/* CTA */}
-      <PageCTA
-        heading={t("ctaHeading")}
-        description={t("ctaDescription")}
-        primaryLabel={t("ctaButton")}
-        primaryHref={getLocalizedPath("/#contact", locale)}
-        secondaryLabel={pt("viewAllProducts")}
-        secondaryHref={getLocalizedPath("/products", locale)}
-      />
+                    <Link href={getLocalizedPath(`/blog/${post.slug}`, locale)}>
+                      <h3 className="text-2xl font-bold text-stone-900 mb-3 hover:text-emerald-700 transition-colors">
+                        {title}
+                      </h3>
+                    </Link>
+
+                    <p className="text-stone-600 mb-4 leading-relaxed">
+                      {excerpt}
+                    </p>
+
+                    <Link
+                      href={getLocalizedPath(`/blog/${post.slug}`, locale)}
+                      className="inline-flex items-center text-emerald-700 hover:text-emerald-800 font-medium"
+                    >
+                      {t("readMore")}
+                      <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <PageCTA
+          heading={t("ctaHeading")}
+          description={t("ctaDescription")}
+          primaryLabel={t("ctaButton")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={pt("viewAllProducts")}
+          secondaryHref={getLocalizedPath("/products", locale)}
+        />
+      </main>
 
       {/* Footer */}
       <Footer />
-    </main>
+    </div>
   );
 }

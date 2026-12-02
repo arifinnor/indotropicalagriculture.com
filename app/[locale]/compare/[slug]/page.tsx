@@ -187,7 +187,7 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
   };
 
   return (
-    <main id="main-content" className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -196,278 +196,279 @@ export default async function ComparisonPage({ params }: ComparisonPageProps) {
 
       {/* Navigation */}
       <Navigation />
+      <main id="main-content">
+        {/* Breadcrumb + Header */}
+        <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
+          <Breadcrumb
+            items={[
+              { label: bt("home"), href: getLocalizedPath("/", locale) },
+              { label: bt("comparisons") },
+              { label: `${productAName} vs ${productBName}` },
+            ]}
+          />
 
-      {/* Breadcrumb + Header */}
-      <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-        <Breadcrumb
-          items={[
-            { label: bt("home"), href: getLocalizedPath("/", locale) },
-            { label: bt("comparisons") },
-            { label: `${productAName} vs ${productBName}` },
-          ]}
-        />
+          <section className="pb-8 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="max-w-4xl">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="text-sm font-medium text-stone-600">
+                  {t("comparisonLabel")}
+                </span>
+                <span className="text-stone-300" aria-hidden="true">·</span>
+                <span className="text-sm text-stone-600">
+                  {formatDate(comparison.updatedAt)}
+                </span>
+              </div>
 
-        <section className="pb-8 px-4 sm:px-6">
+              <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
+                {productAName} vs {productBName}
+              </h1>
+
+              <div className="bg-emerald-50/70 rounded-xl p-6 border border-emerald-200">
+                <p className="text-lg text-stone-700 leading-relaxed">
+                  {intro}
+                </p>
+              </div>
+            </div>
+            </div>
+          </section>
+        </div>
+
+        {/* Product Cards */}
+        <section className="py-12 px-4 sm:px-6 bg-white">
           <div className="max-w-6xl mx-auto">
-            <div className="max-w-4xl">
-            <div className="flex items-center gap-3 mb-3">
-              <span className="text-sm font-medium text-stone-600">
-                {t("comparisonLabel")}
-              </span>
-              <span className="text-stone-300" aria-hidden="true">·</span>
-              <span className="text-sm text-stone-600">
-                {formatDate(comparison.updatedAt)}
-              </span>
-            </div>
+            <div className="grid md:grid-cols-2 gap-8">
+              {/* Product A Card */}
+              <div className="bg-emerald-50/40 rounded-xl p-6 border border-emerald-200">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-emerald-700 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                    A
+                  </div>
+                  <h2 className="text-2xl font-bold text-stone-900">{productAName}</h2>
+                </div>
+                <p className="text-stone-600 leading-relaxed">
+                  {productADesc}
+                </p>
+                {comparison.productA.slug && (
+                  <Link
+                    href={getLocalizedPath(`/products/${comparison.productA.slug}`, locale)}
+                    className="inline-flex items-center mt-4 text-emerald-700 hover:text-emerald-800 font-medium"
+                  >
+                    {t("viewProductDetails")}
+                    <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </Link>
+                )}
+              </div>
 
-            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
-              {productAName} vs {productBName}
-            </h1>
-
-            <div className="bg-white rounded-lg p-6 border-l-4 border-emerald-500 shadow-sm">
-              <p className="text-lg text-stone-700 leading-relaxed">
-                {intro}
-              </p>
+              {/* Product B Card */}
+              <div className="bg-stone-50 rounded-xl p-6 border border-stone-200">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 bg-stone-700 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                    B
+                  </div>
+                  <h2 className="text-2xl font-bold text-stone-900">{productBName}</h2>
+                </div>
+                <p className="text-stone-600 leading-relaxed">
+                  {productBDesc}
+                </p>
+                {comparison.productB.slug && (
+                  <Link
+                    href={getLocalizedPath(`/products/${comparison.productB.slug}`, locale)}
+                    className="inline-flex items-center mt-4 text-emerald-700 hover:text-emerald-800 font-medium"
+                  >
+                    {t("viewProductDetails")}
+                    <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </Link>
+                )}
+              </div>
             </div>
-          </div>
           </div>
         </section>
-      </div>
 
-      {/* Product Cards */}
-      <section className="py-12 px-4 sm:px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Product A Card */}
-            <div className="bg-emerald-50/40 rounded-xl p-6 border border-emerald-200">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-emerald-700 text-white rounded-full flex items-center justify-center font-bold text-lg">
-                  A
-                </div>
-                <h2 className="text-2xl font-bold text-stone-900">{productAName}</h2>
-              </div>
-              <p className="text-stone-600 leading-relaxed">
-                {productADesc}
-              </p>
-              {comparison.productA.slug && (
-                <Link
-                  href={getLocalizedPath(`/products/${comparison.productA.slug}`, locale)}
-                  className="inline-flex items-center mt-4 text-emerald-700 hover:text-emerald-800 font-medium"
-                >
-                  {t("viewProductDetails")}
-                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </Link>
-              )}
-            </div>
-
-            {/* Product B Card */}
-            <div className="bg-stone-50 rounded-xl p-6 border border-stone-200">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-stone-700 text-white rounded-full flex items-center justify-center font-bold text-lg">
-                  B
-                </div>
-                <h2 className="text-2xl font-bold text-stone-900">{productBName}</h2>
-              </div>
-              <p className="text-stone-600 leading-relaxed">
-                {productBDesc}
-              </p>
-              {comparison.productB.slug && (
-                <Link
-                  href={getLocalizedPath(`/products/${comparison.productB.slug}`, locale)}
-                  className="inline-flex items-center mt-4 text-emerald-700 hover:text-emerald-800 font-medium"
-                >
-                  {t("viewProductDetails")}
-                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </Link>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Key Difference */}
-      <section className="py-12 px-4 sm:px-6 bg-stone-100">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-emerald-700 rounded-xl p-8 text-white">
-            <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              {t("keyDifferenceLabel")}
-            </h2>
-            <p className="text-emerald-50 text-lg leading-relaxed">
-              {keyDifference}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Specifications Table */}
-      <section className="py-12 px-4 sm:px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-stone-900 mb-8">
-            {t("specificationsLabel")}
-          </h2>
-          <div className="overflow-x-auto rounded-xl border border-stone-200">
-            <table className="w-full hyphens-auto">
-              <thead className="bg-stone-100">
-                <tr>
-                  <th className="px-3 py-3 sm:px-6 sm:py-4 text-left text-sm font-semibold text-stone-900 border-b border-stone-200">
-                    {t("specificationColumn")}
-                  </th>
-                  <th className="px-3 py-3 sm:px-6 sm:py-4 text-left text-sm font-semibold text-emerald-700 border-b border-stone-200 bg-emerald-50">
-                    {productAName}
-                  </th>
-                  <th className="px-3 py-3 sm:px-6 sm:py-4 text-left text-sm font-semibold text-stone-700 border-b border-stone-200 bg-stone-100">
-                    {productBName}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-stone-200">
-                {comparison.specs.map((spec, index) => (
-                  <tr key={index} className={index % 2 === 0 ? "bg-white" : "bg-stone-50"}>
-                    <td className="px-3 py-3 sm:px-6 sm:py-4 text-sm font-medium text-stone-900">
-                      {pickLocalized(spec.label, locale)}
-                    </td>
-                    <td className="px-3 py-3 sm:px-6 sm:py-4 text-sm text-stone-700 bg-emerald-50/40">
-                      {spec.valueA}
-                    </td>
-                    <td className="px-3 py-3 sm:px-6 sm:py-4 text-sm text-stone-700 bg-stone-50">
-                      {spec.valueB}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Choosing Guidance */}
-      <section className="py-12 px-4 sm:px-6 bg-stone-100">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Choose A */}
-            <div className="bg-white rounded-xl p-6 border-t-4 border-emerald-500 shadow-sm">
-              <h2 className="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
-                <div className="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                {productAName}: {chooseATitle}
-              </h2>
-              <ul className="space-y-3">
-                {chooseAReasons.map((reason, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <svg className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-stone-700">{reason}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Choose B */}
-            <div className="bg-white rounded-xl p-6 border-t-4 border-stone-500 shadow-sm">
-              <h2 className="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
-                <div className="w-8 h-8 bg-stone-100 text-stone-700 rounded-full flex items-center justify-center">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                {productBName}: {chooseBTitle}
-              </h2>
-              <ul className="space-y-3">
-                {chooseBReasons.map((reason, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <svg className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-stone-700">{reason}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Conclusion */}
-      <section className="py-12 px-4 sm:px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-bold text-stone-900 mb-6">
-            {t("conclusionLabel")}
-          </h2>
-          <div className="prose prose-stone max-w-3xl">
-            <p className="text-stone-700 leading-relaxed text-lg">
-              {conclusion}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Related Comparisons */}
-      {relatedComparisons.length > 0 && (
+        {/* Key Difference */}
         <section className="py-12 px-4 sm:px-6 bg-stone-100">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-2xl font-bold text-stone-900 mb-6">
-              {t("relatedComparisonsLabel")}
-            </h2>
-            <div className="grid gap-6 md:grid-cols-3">
-              {relatedComparisons.map((related) => {
-                const relatedTitleA = pickLocalized(related.productA.name, locale);
-                const relatedTitleB = pickLocalized(related.productB.name, locale);
-
-                return (
-                  <Link
-                    key={related.id}
-                    href={getLocalizedPath(`/vs/${related.slug}`, locale)}
-                    className="group bg-white rounded-lg p-5 border border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all"
-                  >
-                    <p className="text-xs font-medium text-stone-500 mb-2">
-                      {t("comparisonLabel")}
-                    </p>
-                    <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
-                      {relatedTitleA} vs {relatedTitleB}
-                    </h3>
-                    <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
-                      {t("readMore")}
-                      <svg
-                        className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </Link>
-                );
-              })}
+            <div className="bg-emerald-700 rounded-xl p-8 text-white">
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                {t("keyDifferenceLabel")}
+              </h2>
+              <p className="text-emerald-50 text-lg leading-relaxed">
+                {keyDifference}
+              </p>
             </div>
           </div>
         </section>
-      )}
 
-      {/* CTA */}
-      <PageCTA
-        heading={t("ctaHeading")}
-        description={t("ctaDescription")}
-        primaryLabel={t("ctaButton")}
-        primaryHref={getLocalizedPath("/#contact", locale)}
-        secondaryLabel={pt("viewAllProducts")}
-        secondaryHref={getLocalizedPath("/products", locale)}
-      />
+        {/* Specifications Table */}
+        <section className="py-12 px-4 sm:px-6 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold text-stone-900 mb-8">
+              {t("specificationsLabel")}
+            </h2>
+            <div className="overflow-x-auto rounded-xl border border-stone-200">
+              <table className="w-full hyphens-auto">
+                <thead className="bg-stone-100">
+                  <tr>
+                    <th className="px-3 py-3 sm:px-6 sm:py-4 text-left text-sm font-semibold text-stone-900 border-b border-stone-200">
+                      {t("specificationColumn")}
+                    </th>
+                    <th className="px-3 py-3 sm:px-6 sm:py-4 text-left text-sm font-semibold text-emerald-700 border-b border-stone-200 bg-emerald-50">
+                      {productAName}
+                    </th>
+                    <th className="px-3 py-3 sm:px-6 sm:py-4 text-left text-sm font-semibold text-stone-700 border-b border-stone-200 bg-stone-100">
+                      {productBName}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-stone-200">
+                  {comparison.specs.map((spec, index) => (
+                    <tr key={index} className={index % 2 === 0 ? "bg-white" : "bg-stone-50"}>
+                      <td className="px-3 py-3 sm:px-6 sm:py-4 text-sm font-medium text-stone-900">
+                        {pickLocalized(spec.label, locale)}
+                      </td>
+                      <td className="px-3 py-3 sm:px-6 sm:py-4 text-sm text-stone-700 bg-emerald-50/40">
+                        {spec.valueA}
+                      </td>
+                      <td className="px-3 py-3 sm:px-6 sm:py-4 text-sm text-stone-700 bg-stone-50">
+                        {spec.valueB}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Choosing Guidance */}
+        <section className="py-12 px-4 sm:px-6 bg-stone-100">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-8">
+              {/* Choose A */}
+              <div className="bg-white rounded-xl p-6 border border-emerald-200 shadow-sm">
+                <h2 className="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
+                  <div className="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  {productAName}: {chooseATitle}
+                </h2>
+                <ul className="space-y-3">
+                  {chooseAReasons.map((reason, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <svg className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span className="text-stone-700">{reason}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Choose B */}
+              <div className="bg-white rounded-xl p-6 border border-stone-200 shadow-sm">
+                <h2 className="text-xl font-bold text-stone-900 mb-4 flex items-center gap-2">
+                  <div className="w-8 h-8 bg-stone-100 text-stone-700 rounded-full flex items-center justify-center">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  {productBName}: {chooseBTitle}
+                </h2>
+                <ul className="space-y-3">
+                  {chooseBReasons.map((reason, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <svg className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span className="text-stone-700">{reason}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Conclusion */}
+        <section className="py-12 px-4 sm:px-6 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-2xl font-bold text-stone-900 mb-6">
+              {t("conclusionLabel")}
+            </h2>
+            <div className="prose prose-stone max-w-3xl">
+              <p className="text-stone-700 leading-relaxed text-lg">
+                {conclusion}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Related Comparisons */}
+        {relatedComparisons.length > 0 && (
+          <section className="py-12 px-4 sm:px-6 bg-stone-100">
+            <div className="max-w-6xl mx-auto">
+              <h2 className="text-2xl font-bold text-stone-900 mb-6">
+                {t("relatedComparisonsLabel")}
+              </h2>
+              <div className="grid gap-6 md:grid-cols-3">
+                {relatedComparisons.map((related) => {
+                  const relatedTitleA = pickLocalized(related.productA.name, locale);
+                  const relatedTitleB = pickLocalized(related.productB.name, locale);
+
+                  return (
+                    <Link
+                      key={related.id}
+                      href={getLocalizedPath(`/vs/${related.slug}`, locale)}
+                      className="group bg-white rounded-lg p-5 border border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all"
+                    >
+                      <p className="text-xs font-medium text-stone-500 mb-2">
+                        {t("comparisonLabel")}
+                      </p>
+                      <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
+                        {relatedTitleA} vs {relatedTitleB}
+                      </h3>
+                      <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
+                        {t("readMore")}
+                        <svg
+                          className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* CTA */}
+        <PageCTA
+          heading={t("ctaHeading")}
+          description={t("ctaDescription")}
+          primaryLabel={t("ctaButton")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={pt("viewAllProducts")}
+          secondaryHref={getLocalizedPath("/products", locale)}
+        />
+      </main>
 
       {/* Footer */}
       <Footer />
-    </main>
+    </div>
   );
 }

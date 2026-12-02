@@ -185,7 +185,7 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
   const regulations = pickLocalized(hsCode.regulations, locale);
 
   return (
-    <main id="main-content" className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -194,195 +194,196 @@ export default async function HSCodePage({ params }: HSCodePageProps) {
 
       {/* Navigation */}
       <Navigation />
+      <main id="main-content">
+        {/* Breadcrumb + Header */}
+        <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
+          <Breadcrumb
+            items={[
+              { label: bt("home"), href: getLocalizedPath("/", locale) },
+              { label: bt("hsCodeReference") },
+            ]}
+          />
 
-      {/* Breadcrumb + Header */}
-      <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-        <Breadcrumb
-          items={[
-            { label: bt("home"), href: getLocalizedPath("/", locale) },
-            { label: bt("hsCodeReference") },
-          ]}
-        />
+          <section className="pb-8 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="max-w-4xl">
+              <p className="text-sm font-medium text-stone-600 mb-3">
+                {t("hsCodeLabel")} {hsCode.code}
+              </p>
 
-        <section className="pb-8 px-4 sm:px-6">
+              <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
+                {name}
+              </h1>
+
+              <div className="bg-emerald-50/70 rounded-xl p-6 border border-emerald-200">
+                <p className="text-lg text-stone-700 leading-relaxed">
+                  {description}
+                </p>
+              </div>
+            </div>
+            </div>
+          </section>
+        </div>
+
+        {/* Content Sections */}
+        <article className="py-12 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
             <div className="max-w-4xl">
-            <p className="text-sm font-medium text-stone-600 mb-3">
-              {t("hsCodeLabel")} {hsCode.code}
-            </p>
+            {/* Products */}
+            {hsCode.products.length > 0 && (
+              <section className="mb-10">
+                <h2 className="text-2xl font-bold text-stone-900 mb-4">
+                  {t("productsLabel")}
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {hsCode.products.map((product) => (
+                    <span
+                      key={product}
+                      className="inline-block px-3 py-1 bg-stone-200 text-stone-700 text-sm font-medium rounded-full"
+                    >
+                      {product}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
 
-            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
-              {name}
-            </h1>
-
-            <div className="bg-white rounded-lg p-6 border-l-4 border-emerald-500 shadow-sm">
-              <p className="text-lg text-stone-700 leading-relaxed">
-                {description}
-              </p>
-            </div>
-          </div>
-          </div>
-        </section>
-      </div>
-
-      {/* Content Sections */}
-      <article className="py-12 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="max-w-4xl">
-          {/* Products */}
-          {hsCode.products.length > 0 && (
+            {/* HS Code Structure */}
             <section className="mb-10">
               <h2 className="text-2xl font-bold text-stone-900 mb-4">
-                {t("productsLabel")}
+                {t("structureLabel")}
               </h2>
-              <div className="flex flex-wrap gap-2">
-                {hsCode.products.map((product) => (
-                  <span
-                    key={product}
-                    className="inline-block px-3 py-1 bg-stone-200 text-stone-700 text-sm font-medium rounded-full"
-                  >
-                    {product}
-                  </span>
+              <div className="bg-white rounded-lg p-6 border border-stone-200">
+                <code className="text-emerald-700 font-mono text-sm">
+                  {structure}
+                </code>
+              </div>
+            </section>
+
+            {/* Import Duties */}
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+                {t("importDutiesLabel")}
+              </h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-white rounded-lg p-6 border border-stone-200">
+                  <h3 className="text-lg font-semibold text-stone-900 mb-3">{t("euDutyLabel")}</h3>
+                  <div className="mb-2">
+                    <span className="text-sm text-stone-500">{t("rateLabel")}:</span>
+                    <span className="ml-2 text-xl font-bold text-emerald-600">{hsCode.euDuty.rate}</span>
+                  </div>
+                  <p className="text-sm text-stone-600">{euDuty}</p>
+                </div>
+                <div className="bg-white rounded-lg p-6 border border-stone-200">
+                  <h3 className="text-lg font-semibold text-stone-900 mb-3">{t("usDutyLabel")}</h3>
+                  <div className="mb-2">
+                    <span className="text-sm text-stone-500">{t("rateLabel")}:</span>
+                    <span className="ml-2 text-xl font-bold text-emerald-600">{hsCode.usDuty.rate}</span>
+                  </div>
+                  <p className="text-sm text-stone-600">{usDuty}</p>
+                </div>
+              </div>
+            </section>
+
+            {/* Certifications */}
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+                {t("certificationsLabel")}
+              </h2>
+              <div className="bg-white rounded-lg p-6 border border-stone-200">
+                <ul className="space-y-2">
+                  {certifications.map((cert, index) => (
+                    <li key={index} className="flex items-start gap-2">
+                      <svg className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span className="text-stone-700">{cert}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+
+            {/* Regulations */}
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold text-stone-900 mb-4">
+                {t("regulationsLabel")}
+              </h2>
+              <div className="space-y-6">
+                {regulations.map((regulation, index) => (
+                  <div key={index} className="bg-white rounded-lg p-6 border border-stone-200">
+                    <h3 className="text-lg font-semibold text-stone-900 mb-3">
+                      {regulation.title}
+                    </h3>
+                    <p className="text-stone-600 leading-relaxed whitespace-pre-line">
+                      {regulation.content}
+                    </p>
+                  </div>
                 ))}
               </div>
             </section>
-          )}
 
-          {/* HS Code Structure */}
-          <section className="mb-10">
-            <h2 className="text-2xl font-bold text-stone-900 mb-4">
-              {t("structureLabel")}
-            </h2>
-            <div className="bg-white rounded-lg p-6 border border-stone-200">
-              <code className="text-emerald-700 font-mono text-sm">
-                {structure}
-              </code>
-            </div>
-          </section>
+            {/* Related HS Codes */}
+            {relatedCodes.length > 0 && (
+              <section className="mt-16 pt-8 border-t border-stone-300">
+                <h2 className="text-2xl font-bold text-stone-900 mb-6">
+                  {t("relatedCodesLabel")}
+                </h2>
+                <div className="grid gap-6 md:grid-cols-3">
+                  {relatedCodes.map((relatedCode) => {
+                    const relatedName = pickLocalized(relatedCode.name, locale);
+                    const relatedDesc = pickLocalized(relatedCode.description, locale).substring(0, 100) + "...";
 
-          {/* Import Duties */}
-          <section className="mb-10">
-            <h2 className="text-2xl font-bold text-stone-900 mb-4">
-              {t("importDutiesLabel")}
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white rounded-lg p-6 border border-stone-200">
-                <h3 className="text-lg font-semibold text-stone-900 mb-3">{t("euDutyLabel")}</h3>
-                <div className="mb-2">
-                  <span className="text-sm text-stone-500">{t("rateLabel")}:</span>
-                  <span className="ml-2 text-xl font-bold text-emerald-600">{hsCode.euDuty.rate}</span>
+                    return (
+                      <Link
+                        key={relatedCode.id}
+                        href={getLocalizedPath(`/hs-code-${relatedCode.slug}`, locale)}
+                        className="group bg-white rounded-lg p-5 border border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all"
+                      >
+                        <p className="text-xs font-medium text-stone-500 mb-2">
+                          {t("hsCodeLabel")} {relatedCode.code}
+                        </p>
+                        <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
+                          {relatedName}
+                        </h3>
+                        <p className="text-sm text-stone-600 line-clamp-3">
+                          {relatedDesc}
+                        </p>
+                        <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
+                          {t("viewMore")}
+                          <svg
+                            className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </span>
+                      </Link>
+                    );
+                  })}
                 </div>
-                <p className="text-sm text-stone-600">{euDuty}</p>
-              </div>
-              <div className="bg-white rounded-lg p-6 border border-stone-200">
-                <h3 className="text-lg font-semibold text-stone-900 mb-3">{t("usDutyLabel")}</h3>
-                <div className="mb-2">
-                  <span className="text-sm text-stone-500">{t("rateLabel")}:</span>
-                  <span className="ml-2 text-xl font-bold text-emerald-600">{hsCode.usDuty.rate}</span>
-                </div>
-                <p className="text-sm text-stone-600">{usDuty}</p>
-              </div>
+              </section>
+            )}
             </div>
-          </section>
-
-          {/* Certifications */}
-          <section className="mb-10">
-            <h2 className="text-2xl font-bold text-stone-900 mb-4">
-              {t("certificationsLabel")}
-            </h2>
-            <div className="bg-white rounded-lg p-6 border border-stone-200">
-              <ul className="space-y-2">
-                {certifications.map((cert, index) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-stone-700">{cert}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          {/* Regulations */}
-          <section className="mb-10">
-            <h2 className="text-2xl font-bold text-stone-900 mb-4">
-              {t("regulationsLabel")}
-            </h2>
-            <div className="space-y-6">
-              {regulations.map((regulation, index) => (
-                <div key={index} className="bg-white rounded-lg p-6 border border-stone-200">
-                  <h3 className="text-lg font-semibold text-stone-900 mb-3">
-                    {regulation.title}
-                  </h3>
-                  <p className="text-stone-600 leading-relaxed whitespace-pre-line">
-                    {regulation.content}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Related HS Codes */}
-          {relatedCodes.length > 0 && (
-            <section className="mt-16 pt-8 border-t border-stone-300">
-              <h2 className="text-2xl font-bold text-stone-900 mb-6">
-                {t("relatedCodesLabel")}
-              </h2>
-              <div className="grid gap-6 md:grid-cols-3">
-                {relatedCodes.map((relatedCode) => {
-                  const relatedName = pickLocalized(relatedCode.name, locale);
-                  const relatedDesc = pickLocalized(relatedCode.description, locale).substring(0, 100) + "...";
-
-                  return (
-                    <Link
-                      key={relatedCode.id}
-                      href={getLocalizedPath(`/hs-code-${relatedCode.slug}`, locale)}
-                      className="group bg-white rounded-lg p-5 border border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all"
-                    >
-                      <p className="text-xs font-medium text-stone-500 mb-2">
-                        {t("hsCodeLabel")} {relatedCode.code}
-                      </p>
-                      <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
-                        {relatedName}
-                      </h3>
-                      <p className="text-sm text-stone-600 line-clamp-3">
-                        {relatedDesc}
-                      </p>
-                      <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
-                        {t("viewMore")}
-                        <svg
-                          className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          )}
           </div>
-        </div>
-      </article>
+        </article>
 
-      {/* CTA */}
-      <PageCTA
-        heading={t("ctaHeading")}
-        description={t("ctaDescription", { name })}
-        primaryLabel={t("ctaButton")}
-        primaryHref={getLocalizedPath("/#contact", locale)}
-        secondaryLabel={pt("viewAllProducts")}
-        secondaryHref={getLocalizedPath("/products", locale)}
-      />
+        {/* CTA */}
+        <PageCTA
+          heading={t("ctaHeading")}
+          description={t("ctaDescription", { name })}
+          primaryLabel={t("ctaButton")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={pt("viewAllProducts")}
+          secondaryHref={getLocalizedPath("/products", locale)}
+        />
+      </main>
 
       {/* Footer */}
       <Footer />
-    </main>
+    </div>
   );
 }

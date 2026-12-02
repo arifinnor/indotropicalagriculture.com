@@ -170,7 +170,7 @@ function ProductContent({ slug }: { slug: string }) {
   };
 
   return (
-    <main id="main-content" lang={locale} className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -179,178 +179,179 @@ function ProductContent({ slug }: { slug: string }) {
 
       {/* Navigation */}
       <Navigation />
+      <main id="main-content" lang={locale}>
+        {/* Breadcrumb */}
+        <div className="px-4 sm:px-6 pt-28 pb-4">
+          <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto flex items-center gap-2 text-sm">
+            <Link href={homePath} className="text-stone-600 hover:text-emerald-700 transition-colors">
+              {bt("home")}
+            </Link>
+            <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+            <Link href={productsPath} className="text-stone-600 hover:text-emerald-700 transition-colors">
+              {bt("products")}
+            </Link>
+            <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+            <span className="text-stone-900 font-medium truncate max-w-[200px]" aria-current="page">
+              {product.name}
+            </span>
+          </nav>
+        </div>
 
-      {/* Breadcrumb */}
-      <div className="px-4 sm:px-6 pt-28 pb-4">
-        <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto flex items-center gap-2 text-sm">
-          <Link href={homePath} className="text-stone-600 hover:text-emerald-700 transition-colors">
-            {bt("home")}
-          </Link>
-          <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-          <Link href={productsPath} className="text-stone-600 hover:text-emerald-700 transition-colors">
-            {bt("products")}
-          </Link>
-          <svg className="w-4 h-4 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-          <span className="text-stone-900 font-medium truncate max-w-[200px]" aria-current="page">
-            {product.name}
-          </span>
-        </nav>
-      </div>
-
-      {/* Product Hero */}
-      <section
-        aria-labelledby="product-title"
-        className="px-4 sm:px-6 py-8 md:py-12"
-      >
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          {/* Left: Product Image */}
-          <div className="relative">
-            {/* Category badge */}
-            <div className="absolute top-4 left-4 z-10">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-stone-700 text-sm font-semibold shadow-sm">
-                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                </svg>
-                {product.category}
-              </span>
-            </div>
-
-            {/* Image container */}
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-stone-200 border border-stone-200 shadow-sm">
-              <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-                priority
-              />
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-900/20 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
-            </div>
-
-            {/* Freshness indicator */}
-            {product.lastUpdated && (
-              <div className="mt-3">
-                <span className="text-xs font-medium text-stone-600">
-                  {t("updated")}: {new Date(product.lastUpdated).toLocaleDateString(dateLocale, {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
+        {/* Product Hero */}
+        <section
+          aria-labelledby="product-title"
+          className="px-4 sm:px-6 py-8 md:py-12"
+        >
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+            {/* Left: Product Image */}
+            <div className="relative">
+              {/* Category badge */}
+              <div className="absolute top-4 left-4 z-10">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 text-stone-700 text-sm font-semibold shadow-sm">
+                  <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                  </svg>
+                  {product.category}
                 </span>
               </div>
-            )}
-          </div>
 
-          {/* Right: Product Info */}
-          <div className="flex flex-col">
-            {/* Title */}
-            <header className="mb-4">
-              <h1 id="product-title" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 tracking-tight hyphens-auto">
-                {product.name}
-              </h1>
-            </header>
-
-            {/* Description */}
-            <p className="text-base text-stone-600 leading-relaxed mb-6">
-              {fullDescription}
-            </p>
-
-            {/* Specifications */}
-            <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
-              <div className="bg-stone-50 px-4 py-3 border-b border-stone-200">
-                <h2 className="text-sm font-semibold text-stone-900 flex items-center gap-1.5">
-                  <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                  </svg>
-                  {t("specifications")}
-                </h2>
+              {/* Image container */}
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-stone-200 border border-stone-200 shadow-sm">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                  priority
+                />
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-900/20 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
               </div>
-              <dl className="divide-y divide-stone-100" aria-label={`${product.name} specifications`}>
-                {specs.map((spec, index) => {
-                  const isList = spec.value.includes("\n");
-                  return (
-                    <div
-                      key={index}
-                      className={`group hover:bg-stone-50 transition-colors ${isList ? "flex flex-col" : "flex"}`}
-                    >
-                      <dt
-                        className={`px-4 text-left text-sm font-medium text-stone-600 ${
-                          isList ? "pt-2.5" : "py-2.5 w-1/2"
-                        }`}
+
+              {/* Freshness indicator */}
+              {product.lastUpdated && (
+                <div className="mt-3">
+                  <span className="text-xs font-medium text-stone-600">
+                    {t("updated")}: {new Date(product.lastUpdated).toLocaleDateString(dateLocale, {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Right: Product Info */}
+            <div className="flex flex-col">
+              {/* Title */}
+              <header className="mb-4">
+                <h1 id="product-title" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 tracking-tight hyphens-auto">
+                  {product.name}
+                </h1>
+              </header>
+
+              {/* Description */}
+              <p className="text-base text-stone-600 leading-relaxed mb-6">
+                {fullDescription}
+              </p>
+
+              {/* Specifications */}
+              <div className="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+                <div className="bg-stone-50 px-4 py-3 border-b border-stone-200">
+                  <h2 className="text-sm font-semibold text-stone-900 flex items-center gap-1.5">
+                    <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    {t("specifications")}
+                  </h2>
+                </div>
+                <dl className="divide-y divide-stone-100" aria-label={`${product.name} specifications`}>
+                  {specs.map((spec, index) => {
+                    const isList = spec.value.includes("\n");
+                    return (
+                      <div
+                        key={index}
+                        className={`group hover:bg-stone-50 transition-colors ${isList ? "flex flex-col" : "flex"}`}
                       >
-                        {spec.label}
-                      </dt>
-                      <dd
-                        className={`px-4 py-2.5 text-sm font-semibold text-emerald-700 whitespace-pre-line ${
-                          isList ? "text-left" : "text-right ml-auto"
-                        }`}
-                      >
-                        {spec.value}
-                      </dd>
-                    </div>
-                  );
-                })}
-              </dl>
+                        <dt
+                          className={`px-4 text-left text-sm font-medium text-stone-600 ${
+                            isList ? "pt-2.5" : "py-2.5 w-1/2"
+                          }`}
+                        >
+                          {spec.label}
+                        </dt>
+                        <dd
+                          className={`px-4 py-2.5 text-sm font-semibold text-emerald-700 whitespace-pre-line ${
+                            isList ? "text-left" : "text-right ml-auto"
+                          }`}
+                        >
+                          {spec.value}
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <PageCTA
-        heading={t("interestedHeading")}
-        description={t("interestedDescription")}
-        primaryLabel={t("requestQuote")}
-        primaryHref={getLocalizedPath("/#contact", locale)}
-        secondaryLabel={t("viewAllProducts")}
-        secondaryHref={productsPath}
-      />
+        {/* CTA Section */}
+        <PageCTA
+          heading={t("interestedHeading")}
+          description={t("interestedDescription")}
+          primaryLabel={t("requestQuote")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={t("viewAllProducts")}
+          secondaryHref={productsPath}
+        />
 
-      {/* Learn More - Glossary Links */}
-      <section className="px-4 sm:px-6 pb-16">
-        <div className="max-w-6xl mx-auto border-t border-stone-200 pt-10 text-left">
-          <h3 className="text-lg font-bold text-stone-900 mb-1.5">
-            {t("learnMoreHeading")}
-          </h3>
-          <p className="text-stone-600 text-sm mb-5">
-            {t("learnMoreDescription")}
-          </p>
-          <ul className="divide-y divide-stone-200 border-y border-stone-200 max-w-2xl">
-            {relevantTerms.map((term) => {
-              const termTitle = pickLocalized(term.title, locale);
-              return (
-                <li key={term.id}>
-                  <Link
-                    href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
-                    className="flex items-center justify-between py-3 text-sm font-medium text-stone-700 hover:text-emerald-700 transition-colors"
-                  >
-                    <span>{termTitle}</span>
-                    <span aria-hidden="true" className="text-stone-400">→</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-4">
-            <Link
-              href={getLocalizedPath("/glossary", locale)}
-              className="text-sm font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 transition-colors"
-            >
-              {t("viewAllTerms")}
-            </Link>
+        {/* Learn More - Glossary Links */}
+        <section className="px-4 sm:px-6 pb-16">
+          <div className="max-w-6xl mx-auto border-t border-stone-200 pt-10 text-left">
+            <h3 className="text-lg font-bold text-stone-900 mb-1.5">
+              {t("learnMoreHeading")}
+            </h3>
+            <p className="text-stone-600 text-sm mb-5">
+              {t("learnMoreDescription")}
+            </p>
+            <ul className="divide-y divide-stone-200 border-y border-stone-200 max-w-2xl">
+              {relevantTerms.map((term) => {
+                const termTitle = pickLocalized(term.title, locale);
+                return (
+                  <li key={term.id}>
+                    <Link
+                      href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
+                      className="flex items-center justify-between py-3 text-sm font-medium text-stone-700 hover:text-emerald-700 transition-colors"
+                    >
+                      <span>{termTitle}</span>
+                      <span aria-hidden="true" className="text-stone-400">→</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-4">
+              <Link
+                href={getLocalizedPath("/glossary", locale)}
+                className="text-sm font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-4 transition-colors"
+              >
+                {t("viewAllTerms")}
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       {/* Footer */}
       <Footer />
-    </main>
+    </div>
   );
 }
 
