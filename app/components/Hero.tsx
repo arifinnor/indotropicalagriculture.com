@@ -49,16 +49,20 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: Real Product Photo */}
+          {/* Right: Blended & Faded Product Photo */}
           <div className="lg:col-span-5 animate-fade-up stagger-2">
-            <div className="relative aspect-[4/3] lg:aspect-square rounded-2xl overflow-hidden bg-stone-200 border border-stone-200 shadow-sm">
+            <div className="relative aspect-[4/3] lg:aspect-square overflow-hidden [mask-image:radial-gradient(ellipse_48%_46%_at_52%_50%,black_45%,transparent_98%)]">
               <Image
                 src="/products/clove.webp"
                 alt={t("imageAlt")}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
+                className="object-cover mix-blend-multiply opacity-85"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-stone-100/50 via-transparent to-transparent"
+                aria-hidden="true"
               />
             </div>
           </div>
