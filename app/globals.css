@@ -1,7 +1,16 @@
 @import "tailwindcss";
 
+/* Reading measure: 52ch of Geist renders ~74 characters per line (65ch renders ~92, too wide). */
+@theme {
+  --container-measure: 52ch;
+}
+
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .font-display {
@@ -37,6 +46,11 @@ html {
 
 /* Animation utilities - only for users who prefer motion */
 @media (prefers-reduced-motion: no-preference) {
+  /* Hide only when JS is present to reveal it; no-JS visitors see content. */
+  .js .reveal-on-scroll:not(.animate-fade-up) {
+    opacity: 0;
+  }
+
   @keyframes fade-up {
     from {
       opacity: 0;
@@ -86,11 +100,11 @@ html {
   }
 
   /* Stagger delays */
-  .delay-100 { animation-delay: 50ms; }
-  .delay-200 { animation-delay: 100ms; }
-  .delay-300 { animation-delay: 150ms; }
-  .delay-400 { animation-delay: 200ms; }
-  .delay-500 { animation-delay: 250ms; }
+  .stagger-1 { animation-delay: 50ms; }
+  .stagger-2 { animation-delay: 100ms; }
+  .stagger-3 { animation-delay: 150ms; }
+  .stagger-4 { animation-delay: 200ms; }
+  .stagger-5 { animation-delay: 250ms; }
 }
 
 /* For users who prefer reduced motion, show content immediately */
@@ -110,5 +124,13 @@ html {
 
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Print: never leave scroll-reveal content hidden */
+@media print {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

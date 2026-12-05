@@ -27,6 +27,7 @@
     "faq": "FAQ",
     "about": "About",
     "contact": "Contact Us",
+    "back": "Back",
     "closeMenu": "Close navigation menu",
     "openMenu": "Open navigation menu",
     "mobileNav": "Mobile navigation"
@@ -36,34 +37,36 @@
     "title": "Supplying across",
     "titleHighlight": "the world.",
     "subtitle": "Indonesian agriculture supplier, trader and exporter.",
+    "imageAlt": "Dried Indonesian mace",
     "ctaQuote": "Request a Quote",
     "ctaProducts": "View Products",
-    "stat1": {
-      "value": "100%",
-      "label": "Direct from Farmers"
-    },
-    "stat2": {
-      "value": "Worldwide",
-      "label": "Global Shipping"
-    },
-    "stat3": {
-      "value": "15+",
-      "label": "Years Experience"
-    },
-    "stat4": {
-      "value": "24/7",
-      "label": "Support"
-    },
-    "scroll": "Scroll"
+    "terms": {
+      "moq": {
+        "value": "1 MT",
+        "label": "Minimum order"
+      },
+      "fcl": {
+        "value": "15–18 MT",
+        "label": "Per 20ft container"
+      },
+      "incoterms": {
+        "value": "FOB · CIF",
+        "label": "Incoterms"
+      },
+      "payment": {
+        "value": "T/T 30/70 · L/C",
+        "label": "Payment"
+      },
+      "samples": {
+        "value": "500 g–1 kg",
+        "label": "Samples, deductible"
+      }
+    }
   },
   "visionMission": {
-    "badge": "Our Purpose",
     "title": "Vision & Mission",
-    "subtitle": "Guided by purpose, driven by impact",
     "visionTitle": "Our Vision",
-    "vision": "Providing fresh and high-quality Indonesian agricultural products to the world.",
-    "missionTitle": "Our Mission",
-    "mission": "To realize our vision, we are committed to supporting Indonesian farmers to improve their well-being and quality of life through education and training."
+    "vision": "Providing fresh and high-quality Indonesian agricultural products to the world."
   },
   "products": {
     "badge": "What We Offer",
@@ -81,6 +84,7 @@
     },
     "viewDetails": "View Details",
     "viewAll": "View All Products",
+    "browseCategories": "Browse Categories",
     "moreProducts": "Looking for other Indonesian agriculture products?",
     "contactMore": "Contact Us for More Products"
   },
@@ -88,11 +92,10 @@
     "badge": "About Us",
     "title": "Your Trusted Partner for Indonesian Agriculture",
     "intro1": "Indo Tropical Agriculture connects buyers worldwide with the finest agricultural products from Indonesia. Our deep roots in Indonesian farming communities combined with international trade expertise make us your ideal partner.",
-    "intro2": "We believe in sustainable practices, fair trade, and building long-term relationships with both our farmers and customers.",
-    "quote": "Every product we export carries our commitment to quality and our dedication to the farmers who make it possible.",
+    "intro2": "Every product is sourced directly from farming communities in Sumatra, Java, Kalimantan, Sulawesi and Papua, backed by more than 15 years of export experience.",
     "value1": {
       "title": "Direct from Farmers",
-      "description": "We work directly with Indonesian farmers, ensuring fair trade and eliminating middlemen for better pricing."
+      "description": "We work directly with Indonesian farmers, cutting out middlemen for better pricing and traceable origin."
     },
     "value2": {
       "title": "Quality Focus",
@@ -106,14 +109,14 @@
       "title": "Competitive Pricing",
       "description": "Direct sourcing and efficient operations allow us to offer competitive prices without compromising quality."
     },
-    "sustainableSourcing": "Sustainable Sourcing",
-    "fairTrade": "Fair Trade Practices",
-    "qualityAssured": "Quality Assured"
+    "directSourcing": "Direct farmer sourcing",
+    "qualityInspection": "Pre-shipment quality inspection",
+    "traceableOrigin": "Traceable origin regions"
   },
   "contact": {
     "badge": "Get in Touch",
-    "title": "Let's Start a Conversation",
-    "subtitle": "Interested in our products? Contact us for quotes, product details, or partnership inquiries.",
+    "title": "Request a Quote or Sample",
+    "subtitle": "Tell us the product, volume and destination, and we'll reply with pricing and terms within 24 hours.",
     "form": {
       "nameLabel": "Full Name",
       "namePlaceholder": "Your name",
@@ -121,20 +124,22 @@
       "emailPlaceholder": "your@email.com",
       "companyLabel": "Company Name",
       "companyPlaceholder": "Your company",
-      "productLabel": "Product Interest",
-      "productPlaceholder": "Select a category",
-      "spices": "Spices",
-      "coffee": "Coffee",
-      "herbs": "Herbs",
-      "nuts": "Nuts",
-      "beans": "Beans",
-      "other": "Other Products",
+      "productLabel": "Product",
+      "productPlaceholder": "Select a product",
+      "other": "Other or several products",
+      "quantityLabel": "Quantity (MT)",
+      "quantityPlaceholder": "e.g. 18",
+      "portLabel": "Destination port",
+      "portPlaceholder": "e.g. Hamburg",
+      "incotermLabel": "Incoterm",
+      "incotermUnsure": "Not sure yet",
+      "sampleLabel": "I'd like a sample first (500 g–1 kg, cost deductible from the first order)",
       "messageLabel": "Message",
-      "messagePlaceholder": "Tell us about your requirements...",
+      "messagePlaceholder": "Packing, grade, target delivery date, certificates you need…",
       "sending": "Sending...",
-      "send": "Send Message",
-      "success": "Thank you for your message! We'll get back to you within 24 hours.",
-      "error": "Something went wrong. Please try again or contact us by email or phone.",
+      "send": "Send Request",
+      "success": "Thank you. We'll reply within 24 hours with pricing and terms.",
+      "error": "Something went wrong. Please try again, or reach us by <email>email</email> or <whatsapp>WhatsApp</whatsapp>.",
       "required": "*"
     },
     "info": {
@@ -164,6 +169,12 @@
     "specifications": "Specifications",
     "requestQuote": "Request a Quote",
     "viewAllProducts": "View All Products",
+    "updated": "Updated",
+    "interestedHeading": "Interested in this product?",
+    "interestedDescription": "Get in touch with us for pricing, availability, and shipping information.",
+    "learnMoreHeading": "Learn more about Indonesian exports",
+    "learnMoreDescription": "Explore our glossary for detailed information about agricultural products and terms.",
+    "viewAllTerms": "View all terms",
     "cloves": {
       "name": "Cloves",
       "description": "Cloves come from the flower buds of an evergreen tree that is native to the North Moluccas Islands in Indonesia. Strong of aroma and hot and pungent in taste, cloves are used to flavour many foods, particularly meats and bakery products.",
@@ -292,7 +303,22 @@
     },
     "ctaHeading": "Looking for something specific?",
     "ctaDescription": "Can't find the right category? Browse our full product catalog or contact us to discuss your requirements.",
-    "ctaButton": "Contact Us"
+    "ctaButton": "Contact Us",
+    "browseAllProducts": "Browse All Products",
+    "catalogName": "Indo Tropical Agriculture Product Categories",
+    "catalogDescription": "Browse Indonesian agricultural products by category including spices, herbs, nuts, coffee, and beans.",
+    "backToCategories": "Back to Categories",
+    "viewDetails": "View Details",
+    "noProductsInCategory": "No products found in this category.",
+    "productAvailable": "product available",
+    "productsAvailable": "products available",
+    "categoryCollectionDescription": "Premium {category} sourced directly from Indonesian farmers. Wholesale export to European and global markets.",
+    "learnTitle": "Learn About Indonesian Exports",
+    "learnDescription": "Understanding the terminology and standards helps you make informed purchasing decisions.",
+    "viewAllTerms": "View All Terms →",
+    "categoryCtaHeading": "Can't Find What You're Looking For?",
+    "categoryCtaDescription": "We offer many more products beyond our catalog. Contact us to discuss your specific requirements.",
+    "categoryCtaButton": "Contact Us"
   },
   "common": {
     "skipToContent": "Skip to main content",
@@ -345,8 +371,7 @@
     "ctaHeading": "Still have questions?",
     "ctaDescription": "Our team is here to help. Contact us directly and we'll get back to you within 24 hours.",
     "ctaButton": "Contact Us"
-  }
-,
+  },
   "destination": {
     "metaTitle": "Export to {country} | Indo Tropical Agriculture",
     "metaDescription": "Indonesian agricultural products exported to {country}. Learn about import regulations, popular products, shipping routes, and payment methods for importing Indonesian spices and other products to {country}.",
@@ -383,7 +408,106 @@
     "viewDetails": "View Details",
     "ctaHeading": "Can't Find What You're Looking For?",
     "ctaDescription": "We offer many more products beyond our catalog. Contact us to discuss your specific requirements.",
+    "ctaButton": "Contact Us",
+    "metaTitle": "Products | Indo Tropical Agriculture - Indonesian Exporter",
+    "ogTitle": "Products | Indo Tropical Agriculture",
+    "catalogName": "Indo Tropical Agriculture Product Catalog",
+    "catalogDescription": "Complete catalog of Indonesian agricultural products available for export",
+    "itemListName": "Indonesian Agricultural Products",
+    "itemListDescription": "Premium agricultural products from Indonesia available for export"
+  },
+  "glossaryPage": {
+    "metaTitle": "Glossary | Indo Tropical Agriculture - Indonesian Export Terms Explained",
+    "metaDescription": "Comprehensive glossary of terms related to Indonesian agricultural exports. Learn about HS codes, spice grading, export documentation, vanilla bean grades, clove growing regions, and more.",
+    "metaKeywords": [
+      "indonesian export glossary",
+      "agricultural export terms",
+      "hs code explanation",
+      "spice grading guide",
+      "export documentation indonesia",
+      "vanilla bean grades",
+      "clore growing regions",
+      "indonesian spice terms"
+    ],
+    "jsonLdDescription": "Comprehensive glossary of Indonesian agricultural export terms.",
+    "title": "Glossary",
+    "subtitle": "Understanding Indonesian agricultural export terminology",
+    "description": "Our comprehensive glossary explains the key terms, concepts, and standards related to exporting agricultural products from Indonesia. Whether you're a buyer, importer, or industry professional, these resources will help you navigate the Indonesian export market with confidence.",
+    "browseAll": "Browse All Terms",
+    "readMore": "Read More",
+    "termsCount": "{count} educational terms",
+    "ctaHeading": "Need More Information?",
+    "ctaDescription": "Our team is ready to help you understand the Indonesian export process and find the right products for your business.",
     "ctaButton": "Contact Us"
+  },
+  "glossaryTermPage": {
+    "categoryLabel": "Category",
+    "lastUpdated": "Last updated",
+    "relatedTermsLabel": "Related Terms",
+    "readMore": "Read More",
+    "ctaHeading": "Still Have Questions?",
+    "ctaDescription": "Contact our team for more information about this topic or how we can help with your Indonesian import needs.",
+    "ctaButton": "Get in Touch"
+  },
+  "blogPage": {
+    "metaTitle": "Blog | Indo Tropical Agriculture",
+    "metaDescription": "Insights and resources for B2B spice importers: Indonesian agricultural export guides, sustainability practices, quality control, and shipping logistics.",
+    "metaKeywords": ["indonesian spice blog", "b2b import guide", "spice export", "indonesian agriculture"],
+    "collectionName": "Blog - Indo Tropical Agriculture",
+    "collectionDescription": "Collection of articles about Indonesian agricultural exports, spice trade, and B2B import guidance.",
+    "aboutName": "Indonesian Agricultural Exports",
+    "title": "Blog & Resources",
+    "subtitle": "Insights and guidance for B2B spice importers sourcing from Indonesia",
+    "readMore": "Read Article",
+    "readTime": "min read",
+    "publishedOn": "Published",
+    "recentArticles": "Recent Articles",
+    "allCategories": "All Categories",
+    "ctaHeading": "Need More Information?",
+    "ctaDescription": "Our team is ready to help with your Indonesian spice import needs. Contact us for detailed information, pricing, and samples.",
+    "ctaButton": "Get in Touch"
+  },
+  "blogPostPage": {
+    "aboutName": "Indonesian Agricultural Exports",
+    "readTime": "min read",
+    "publishedOn": "Published",
+    "updatedOn": "Updated",
+    "authorLabel": "By",
+    "tagsLabel": "Tags",
+    "relatedArticles": "Related Articles",
+    "readArticle": "Read Article",
+    "ctaHeading": "Have Questions About This Topic?",
+    "ctaDescription": "Our team can provide more information and guidance on importing Indonesian agricultural products.",
+    "ctaButton": "Contact Our Team"
+  },
+  "hsCodePage": {
+    "hsCodeLabel": "HS Code",
+    "productsLabel": "Products",
+    "structureLabel": "HS Code Structure",
+    "importDutiesLabel": "Import Duties",
+    "euDutyLabel": "EU Import Duty",
+    "usDutyLabel": "US Import Duty",
+    "certificationsLabel": "Required Certifications",
+    "regulationsLabel": "Import Regulations",
+    "relatedCodesLabel": "Related HS Codes",
+    "viewMore": "View Details",
+    "ctaHeading": "Need Help with HS Code Compliance?",
+    "ctaDescription": "Our team can help you understand the import requirements for {name}. Contact us for detailed information on documentation, certifications, and importing from Indonesia.",
+    "ctaButton": "Contact Our Team",
+    "rateLabel": "Rate"
+  },
+  "comparePage": {
+    "comparisonLabel": "Product Comparison",
+    "specificationsLabel": "Specifications",
+    "specificationColumn": "Specification",
+    "keyDifferenceLabel": "Key Difference",
+    "conclusionLabel": "Conclusion",
+    "relatedComparisonsLabel": "Related Comparisons",
+    "readMore": "Read Comparison",
+    "viewProductDetails": "View Product Details",
+    "ctaHeading": "Need Help Choosing the Right Product?",
+    "ctaDescription": "Our team can help you select the right product for your market. Contact us for detailed information, samples, and pricing.",
+    "ctaButton": "Contact Our Team"
   },
   "breadcrumbs": {
     "home": "Home",

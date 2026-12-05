@@ -4,8 +4,11 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getGlossaryTermBySlug, getGlossaryTerms, getRelatedTerms } from "@/data/glossary";
 import { locales } from "@/i18n/config";
+import { getLocalizedPath, getLocalizedUrl, pickLocalized } from "../../../lib/i18n-utils";
 import Navigation from "../../../components/Navigation";
 import Breadcrumb from "../../../components/Breadcrumb";
+import PageCTA from "../../../components/PageCTA";
+import Footer from "../../../components/Footer";
 
 interface GlossaryTermPageProps {
   params: Promise<{ locale: string; term: string }>;
@@ -31,18 +34,16 @@ export async function generateMetadata({ params }: GlossaryTermPageProps): Promi
     };
   }
 
-  const url = locale === "en"
-    ? `https://indotropicalagriculture.com/what-is/${termSlug}`
-    : `https://indotropicalagriculture.com/de/what-is/${termSlug}`;
+  const url = getLocalizedUrl(`/what-is/${termSlug}`, locale);
 
   const localeMap: Record<string, string> = {
     en: "en_US",
     de: "de_DE",
   };
 
-  const metaTitle = locale === "en" ? term.metaTitle.en : term.metaTitle.de;
-  const metaDescription = locale === "en" ? term.metaDescription.en : term.metaDescription.de;
-  const keywords = locale === "en" ? term.keywords.en : term.keywords.de;
+  const metaTitle = pickLocalized(term.metaTitle, locale);
+  const metaDescription = pickLocalized(term.metaDescription, locale);
+  const keywords = pickLocalized(term.keywords, locale);
 
   return {
     title: metaTitle,
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }: GlossaryTermPageProps): Promi
           url: "https://indotropicalagriculture.com/og-image.svg",
           width: 1200,
           height: 630,
-          alt: locale === "en" ? term.title.en : term.title.de,
+          alt: pickLocalized(term.title, locale),
         },
       ],
     },
@@ -87,20 +88,18 @@ export async function generateMetadata({ params }: GlossaryTermPageProps): Promi
 function getArticleJsonLd(locale: string, term: ReturnType<typeof getGlossaryTermBySlug>, bt: Awaited<ReturnType<typeof getTranslations>>) {
   if (!term) return {};
 
-  const baseUrl = locale === "en"
-    ? "https://indotropicalagriculture.com"
-    : "https://indotropicalagriculture.com/de";
-
-  const title = locale === "en" ? term.title.en : term.title.de;
-  const description = locale === "en" ? term.definition.en : term.definition.de;
-  const content = locale === "en" ? term.content.en : term.content.de;
+  const baseUrl = getLocalizedUrl("/", locale);
+  const termUrl = getLocalizedUrl(`/what-is/${term.slug}`, locale);
+  const title = pickLocalized(term.title, locale);
+  const description = pickLocalized(term.definition, locale);
+  const content = pickLocalized(term.content, locale);
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Article",
-        "@id": `${baseUrl}/what-is/${term.slug}#article`,
+        "@id": `${termUrl}#article`,
         headline: title,
         description: content.summary,
         datePublished: term.publishedAt,
@@ -121,10 +120,10 @@ function getArticleJsonLd(locale: string, term: ReturnType<typeof getGlossaryTer
         },
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": `${baseUrl}/what-is/${term.slug}`,
+          "@id": termUrl,
         },
         articleSection: term.category,
-        keywords: (locale === "en" ? term.keywords.en : term.keywords.de).join(", "),
+        keywords: pickLocalized(term.keywords, locale).join(", "),
       },
       {
         "@type": "BreadcrumbList",
@@ -139,7 +138,7 @@ function getArticleJsonLd(locale: string, term: ReturnType<typeof getGlossaryTer
             "@type": "ListItem",
             position: 2,
             name: bt("glossary"),
-            item: `${baseUrl}/glossary`,
+            item: getLocalizedUrl("/glossary", locale),
           },
           {
             "@type": "ListItem",
@@ -150,13 +149,13 @@ function getArticleJsonLd(locale: string, term: ReturnType<typeof getGlossaryTer
       },
       {
         "@type": "DefinedTerm",
-        "@id": `${baseUrl}/what-is/${term.slug}#term`,
+        "@id": `${termUrl}#term`,
         name: title,
         description,
         inDefinedTermSet: {
           "@type": "DefinedTermSet",
           name: "Indonesian Agricultural Export Glossary",
-          url: `${baseUrl}/glossary`,
+          url: getLocalizedUrl("/glossary", locale),
         },
         termCode: term.id,
       },
@@ -168,6 +167,8 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
   const { locale, term: termSlug } = await params;
   const term = getGlossaryTermBySlug(termSlug);
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
+  const t = await getTranslations({ locale, namespace: "glossaryTermPage" });
+  const pt = await getTranslations({ locale, namespace: "productPage" });
 
   if (!term) {
     notFound();
@@ -176,37 +177,21 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
   const jsonLd = getArticleJsonLd(locale, term, bt);
   const relatedTerms = getRelatedTerms(term.id, locale);
 
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
-  const getGlossaryPath = () => locale === "en" ? "/glossary" : `/${locale}/glossary`;
-  const getTermPath = (slug: string) => locale === "en" ? `/what-is/${slug}` : `/${locale}/what-is/${slug}`;
-
   // Get localized content
-  const title = locale === "en" ? term.title.en : term.title.de;
-  const definition = locale === "en" ? term.definition.en : term.definition.de;
-  const content = locale === "en" ? term.content.en : term.content.de;
+  const title = pickLocalized(term.title, locale);
+  const definition = pickLocalized(term.definition, locale);
+  const content = pickLocalized(term.content, locale);
   const category = term.category;
-
-  // UI strings
-  const categoryLabel = locale === "en" ? "Category" : "Kategorie";
-  const lastUpdated = locale === "en" ? "Last updated" : "Zuletzt aktualisiert";
-  const relatedTermsLabel = locale === "en" ? "Related Terms" : "Verwandte Begriffe";
-  const readMore = locale === "en" ? "Read More" : "Mehr lesen";
-  const contactCta = locale === "en" ? "Still Have Questions?" : "Haben Sie noch Fragen?";
-  const contactDesc = locale === "en"
-    ? "Contact our team for more information about this topic or how we can help with your Indonesian import needs."
-    : "Kontaktieren Sie unser Team für weitere Informationen zu diesem Thema oder wie wir bei Ihren indonesischen Importbedürfnissen helfen können.";
-  const contactButton = locale === "en" ? "Get in Touch" : "Kontaktieren Sie uns";
+  const dateLocale = locale === "de" ? "de-DE" : "en-US";
 
   // Format date
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return locale === "en"
-      ? date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
-      : date.toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" });
+    return date.toLocaleDateString(dateLocale, { year: "numeric", month: "long", day: "numeric" });
   };
 
   return (
-    <main id="main-content" className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -215,152 +200,127 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
 
       {/* Navigation */}
       <Navigation />
+      <main id="main-content">
+        {/* Breadcrumb + Header */}
+        <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
+          <Breadcrumb
+            items={[
+              { label: bt("home"), href: getLocalizedPath("/", locale) },
+              { label: bt("glossary"), href: getLocalizedPath("/glossary", locale) },
+              { label: title },
+            ]}
+          />
 
-      {/* Breadcrumb + Header */}
-      <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-      <Breadcrumb
-        items={[
-          { label: bt("home"), href: getHomePath() },
-          { label: bt("glossary"), href: getGlossaryPath() },
-          { label: title },
-        ]}
-      />
+          <section className="pb-8 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="max-w-4xl">
+              <div className="flex flex-wrap items-center gap-3 mb-3">
+                <span className="text-sm font-medium text-stone-600">
+                  {t("categoryLabel")}: {category}
+                </span>
+                <span className="text-stone-300" aria-hidden="true">·</span>
+                <span className="text-sm text-stone-600">
+                  {t("lastUpdated")}: {formatDate(term.updatedAt)}
+                </span>
+              </div>
 
-      <section className="pb-8 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full">
-              {categoryLabel}: {category}
-            </span>
-            <span className="text-sm text-stone-500">
-              {lastUpdated}: {formatDate(term.updatedAt)}
-            </span>
-          </div>
+              <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
+                What is {title}?
+              </h1>
 
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-stone-900 mb-6 text-balance">
-            What is {title}?
-          </h1>
-
-          <div className="bg-white rounded-lg p-6 border-l-4 border-emerald-500 shadow-sm">
-            <p className="text-lg text-stone-700 leading-relaxed">
-              {definition}
-            </p>
-          </div>
-        </div>
-      </section>
-      </div>
-
-      {/* Content Sections */}
-      <article className="py-12 px-6">
-        <div className="max-w-4xl mx-auto">
-          {/* Summary */}
-          <section className="mb-10">
-            <p className="text-lg text-stone-600 leading-relaxed">
-              {content.summary}
-            </p>
-          </section>
-
-          {/* Detailed Sections */}
-          {content.sections.map((section, index) => (
-            <section key={index} className="mb-10">
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">
-                {section.heading}
-              </h2>
-              <div className="prose prose-stone max-w-none">
-                <p className="text-stone-600 leading-relaxed whitespace-pre-line">
-                  {section.content}
+              <div className="bg-emerald-50/70 rounded-xl p-6 border border-emerald-200">
+                <p className="text-lg text-stone-700 leading-relaxed max-w-measure text-pretty">
+                  {definition}
                 </p>
               </div>
-            </section>
-          ))}
-
-          {/* Related Terms */}
-          {relatedTerms.length > 0 && (
-            <section className="mt-16 pt-8 border-t border-stone-300">
-              <h2 className="text-2xl font-bold text-stone-900 mb-6">
-                {relatedTermsLabel}
-              </h2>
-              <div className="grid gap-6 md:grid-cols-3">
-                {relatedTerms.map((relatedTerm) => {
-                  const relatedTitle = locale === "en" ? relatedTerm.title.en : relatedTerm.title.de;
-                  const relatedDef = locale === "en"
-                    ? relatedTerm.definition.en.substring(0, 100) + "..."
-                    : relatedTerm.definition.de.substring(0, 100) + "...";
-
-                  return (
-                    <Link
-                      key={relatedTerm.id}
-                      href={getTermPath(relatedTerm.slug)}
-                      className="group bg-white rounded-lg p-5 border border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all"
-                    >
-                      <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-600 transition-colors">
-                        {relatedTitle}
-                      </h3>
-                      <p className="text-sm text-stone-600 line-clamp-3">
-                        {relatedDef}
-                      </p>
-                      <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
-                        {readMore}
-                        <svg
-                          className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          )}
+            </div>
+            </div>
+          </section>
         </div>
-      </article>
 
-      {/* CTA */}
-      <section className="py-16 px-6 bg-emerald-600">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            {contactCta}
-          </h2>
-          <p className="text-emerald-100 mb-6 text-lg max-w-2xl mx-auto">
-            {contactDesc}
-          </p>
-          <Link
-            href={locale === "en" ? "/#contact" : `/${locale}/#contact`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 transition-colors"
-          >
-            {contactButton}
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </Link>
-        </div>
-      </section>
+        {/* Content Sections */}
+        <article className="py-12 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="max-w-4xl">
+            {/* Summary */}
+            <section className="mb-10">
+              <p className="text-lg text-stone-600 leading-relaxed max-w-measure text-pretty">
+                {content.summary}
+              </p>
+            </section>
+
+            {/* Detailed Sections */}
+            {content.sections.map((section, index) => (
+              <section key={index} className="mb-10">
+                <h2 className="text-2xl font-bold text-stone-900 mb-4">
+                  {section.heading}
+                </h2>
+                <div className="prose prose-stone max-w-none">
+                  <p className="text-stone-600 leading-relaxed whitespace-pre-line max-w-measure text-pretty">
+                    {section.content}
+                  </p>
+                </div>
+              </section>
+            ))}
+
+            {/* Related Terms */}
+            {relatedTerms.length > 0 && (
+              <section className="mt-16 pt-8 border-t border-stone-300">
+                <h2 className="text-2xl font-bold text-stone-900 mb-6">
+                  {t("relatedTermsLabel")}
+                </h2>
+                <div className="grid gap-6 md:grid-cols-3">
+                  {relatedTerms.map((relatedTerm) => {
+                    const relatedTitle = pickLocalized(relatedTerm.title, locale);
+                    const relatedDef = pickLocalized(relatedTerm.definition, locale).substring(0, 100) + "...";
+
+                    return (
+                      <Link
+                        key={relatedTerm.id}
+                        href={getLocalizedPath(`/what-is/${relatedTerm.slug}`, locale)}
+                        className="group bg-white rounded-lg p-5 border border-stone-200 hover:border-emerald-300 hover:shadow-md transition-all"
+                      >
+                        <h3 className="text-lg font-semibold text-stone-900 mb-2 group-hover:text-emerald-700 transition-colors">
+                          {relatedTitle}
+                        </h3>
+                        <p className="text-sm text-stone-600 line-clamp-3 text-pretty">
+                          {relatedDef}
+                        </p>
+                        <span className="inline-flex items-center mt-3 text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
+                          {t("readMore")}
+                          <svg
+                            className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+            </div>
+          </div>
+        </article>
+
+        {/* CTA */}
+        <PageCTA
+          heading={t("ctaHeading")}
+          description={t("ctaDescription")}
+          primaryLabel={t("ctaButton")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={pt("viewAllProducts")}
+          secondaryHref={getLocalizedPath("/products", locale)}
+        />
+      </main>
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-100 py-12 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-stone-400 text-sm">
-            &copy; {new Date().getFullYear()} Indo Tropical Agriculture. All rights
-            reserved.
-          </p>
-        </div>
-      </footer>
-    </main>
+      <Footer />
+    </div>
   );
 }

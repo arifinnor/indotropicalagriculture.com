@@ -2,8 +2,11 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { getGlossaryTerms, getGlossaryCategories } from "@/data/glossary";
+import { getLocalizedPath, getLocalizedUrl, pickLocalized } from "../../lib/i18n-utils";
 import Navigation from "../../components/Navigation";
 import Breadcrumb from "../../components/Breadcrumb";
+import PageCTA from "../../components/PageCTA";
+import Footer from "../../components/Footer";
 
 interface GlossaryPageProps {
   params: Promise<{ locale: string }>;
@@ -11,43 +14,18 @@ interface GlossaryPageProps {
 
 export async function generateMetadata({ params }: GlossaryPageProps): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "glossaryPage" });
 
-  const url = locale === "en"
-    ? "https://indotropicalagriculture.com/glossary"
-    : "https://indotropicalagriculture.com/de/glossary";
+  const url = getLocalizedUrl("/glossary", locale);
 
   const localeMap: Record<string, string> = {
     en: "en_US",
     de: "de_DE",
   };
 
-  const metaTitle = locale === "en"
-    ? "Glossary | Indo Tropical Agriculture - Indonesian Export Terms Explained"
-    : "Glossar | Indo Tropical Agriculture - Indonesische Exportbegriffe erklärt";
-
-  const metaDescription = locale === "en"
-    ? "Comprehensive glossary of terms related to Indonesian agricultural exports. Learn about HS codes, spice grading, export documentation, vanilla bean grades, clove growing regions, and more."
-    : "Umfassendes Glossar der Begriffe im Zusammenhang mit indonesischen Landwirtschaftsexporten. Erfahren Sie mehr über HS-Codes, Gewürzgrading, Exportdokumentation, Vanillebohnen-Grade und mehr.";
-
-  const keywords = locale === "en" ? [
-    "indonesian export glossary",
-    "agricultural export terms",
-    "hs code explanation",
-    "spice grading guide",
-    "export documentation indonesia",
-    "vanilla bean grades",
-    "clore growing regions",
-    "indonesian spice terms"
-  ] : [
-    "indonesischer exportglossar",
-    "landwirtschaftsexportbegriffe",
-    "hs-code-erklärung",
-    "gewürzgrading-leitfaden",
-    "exportdokumentation indonesien",
-    "vanillebohnen-grade",
-    "gewürznelken-anbaugebiete",
-    "indonesische gewürzbegriffe"
-  ];
+  const metaTitle = t("metaTitle");
+  const metaDescription = t("metaDescription");
+  const keywords = t.raw("metaKeywords") as string[];
 
   return {
     title: metaTitle,
@@ -86,23 +64,24 @@ export async function generateMetadata({ params }: GlossaryPageProps): Promise<M
 }
 
 // JSON-LD CollectionPage Schema for Glossary Index
-function getGlossaryJsonLd(locale: string, terms: ReturnType<typeof getGlossaryTerms>, bt: Awaited<ReturnType<typeof getTranslations>>) {
-  const baseUrl = locale === "en"
-    ? "https://indotropicalagriculture.com"
-    : "https://indotropicalagriculture.com/de";
-
+function getGlossaryJsonLd(
+  locale: string,
+  terms: ReturnType<typeof getGlossaryTerms>,
+  bt: Awaited<ReturnType<typeof getTranslations>>,
+  t: Awaited<ReturnType<typeof getTranslations>>
+) {
+  const baseUrl = getLocalizedUrl("/", locale);
+  const glossaryUrl = getLocalizedUrl("/glossary", locale);
   const title = bt("glossary");
-  const description = locale === "en"
-    ? "Comprehensive glossary of Indonesian agricultural export terms."
-    : "Umfassendes Glossar der Begriffe für indonesische Landwirtschaftsexporte.";
+  const description = t("jsonLdDescription");
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": `${baseUrl}/glossary#collection`,
-        url: `${baseUrl}/glossary`,
+        "@id": `${glossaryUrl}#collection`,
+        url: glossaryUrl,
         name: `Indo Tropical Agriculture ${title}`,
         description,
         numberOfItems: terms.length,
@@ -137,26 +116,12 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
   const terms = getGlossaryTerms();
   const categories = getGlossaryCategories();
   const bt = await getTranslations({ locale, namespace: "breadcrumbs" });
-  const jsonLd = getGlossaryJsonLd(locale, terms, bt);
-
-  const getHomePath = () => locale === "en" ? "/" : `/${locale}`;
-  const getTermPath = (slug: string) => locale === "en" ? `/what-is/${slug}` : `/${locale}/what-is/${slug}`;
-
-  const pageTitle = locale === "en" ? "Glossary" : "Glossar";
-  const pageSubtitle = locale === "en"
-    ? "Understanding Indonesian agricultural export terminology"
-    : "Verständnis der Terminologie des indonesischen Landwirtschaftsexports";
-  const pageDescription = locale === "en"
-    ? "Our comprehensive glossary explains the key terms, concepts, and standards related to exporting agricultural products from Indonesia. Whether you're a buyer, importer, or industry professional, these resources will help you navigate the Indonesian export market with confidence."
-    : "Unser umfassendes Glossar erklärt die wichtigsten Begriffe, Konzepte und Standards im Zusammenhang mit dem Export von Landwirtschaftsprodukten aus Indonesien. Ob Käufer, Importeur oder Branchenprofi, diese Ressourcen helfen Ihnen, sich sicher auf dem indonesischen Exportmarkt zurechtzufinden.";
-  const browseAll = locale === "en" ? "Browse All Terms" : "Alle Begriffe durchsuchen";
-  const readMore = locale === "en" ? "Read More" : "Mehr lesen";
-  const termsCount = locale === "en"
-    ? `${terms.length} educational terms`
-    : `${terms.length} Bildungsbegriffe`;
+  const t = await getTranslations({ locale, namespace: "glossaryPage" });
+  const pt = await getTranslations({ locale, namespace: "productPage" });
+  const jsonLd = getGlossaryJsonLd(locale, terms, bt, t);
 
   return (
-    <main id="main-content" className="min-h-dvh bg-stone-100">
+    <div className="min-h-dvh bg-stone-100">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -165,137 +130,99 @@ export default async function GlossaryPage({ params }: GlossaryPageProps) {
 
       {/* Navigation */}
       <Navigation />
+      <main id="main-content">
+        {/* Breadcrumb + Header */}
+        <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
+          <Breadcrumb
+            items={[
+              { label: bt("home"), href: getLocalizedPath("/", locale) },
+              { label: bt("glossary") },
+            ]}
+          />
 
-      {/* Breadcrumb + Header */}
-      <div className="bg-gradient-to-b from-emerald-50/60 to-stone-100">
-      <Breadcrumb
-        items={[
-          { label: bt("home"), href: getHomePath() },
-          { label: bt("glossary") },
-        ]}
-      />
-
-      <section className="pb-12 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <span className="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-800 text-sm font-semibold rounded-full mb-6">
-            {pageTitle}
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold text-stone-900 mb-6 text-balance">
-            {pageTitle}
-          </h1>
-          <p className="text-lg text-stone-600 mb-4 text-pretty">
-            {pageSubtitle}
-          </p>
-          <p className="text-sm text-stone-500 mb-6">
-            {termsCount}
-          </p>
-          <p className="text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
-            {pageDescription}
-          </p>
+          <section className="pb-12 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto text-left">
+              <h1 className="font-display text-4xl md:text-5xl font-bold text-stone-900 mb-6 text-balance hyphens-auto">
+                {t("title")}
+              </h1>
+              <p className="text-lg text-stone-600 mb-4 text-pretty max-w-2xl">
+                {t("subtitle")}
+              </p>
+              <p className="text-sm text-stone-600 mb-6">
+                {t("termsCount", { count: terms.length })}
+              </p>
+              <p className="text-base text-stone-600 max-w-measure text-pretty leading-relaxed">
+                {t("description")}
+              </p>
+            </div>
+          </section>
         </div>
-      </section>
-      </div>
 
-      {/* Glossary Terms by Category */}
-      <section className="py-12 px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-bold text-stone-900 mb-8">{browseAll}</h2>
+        {/* Glossary Terms by Category */}
+        <section className="py-12 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-2xl font-bold text-stone-900 mb-8">{t("browseAll")}</h2>
 
-          {categories.map((category) => {
-            const categoryTerms = terms.filter((t) => t.category === category);
-            const categoryLabel = category;
+            {categories.map((category) => {
+              const categoryTerms = terms.filter((term) => term.category === category);
 
-            return (
-              <div key={category} className="mb-12">
-                <h3 className="text-xl font-semibold text-emerald-700 mb-4 pb-2 border-b border-emerald-200">
-                  {categoryLabel}
-                </h3>
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {categoryTerms.map((term) => {
-                    const termTitle = locale === "en" ? term.title.en : term.title.de;
-                    const termDefinition = locale === "en"
-                      ? term.definition.en.substring(0, 120) + "..."
-                      : term.definition.de.substring(0, 120) + "...";
+              return (
+                <div key={category} className="mb-12">
+                  <h3 className="text-xl font-semibold text-emerald-700 mb-4 pb-2 border-b border-emerald-200">
+                    {category}
+                  </h3>
+                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {categoryTerms.map((term) => {
+                      const termTitle = pickLocalized(term.title, locale);
+                      const termDefinition = pickLocalized(term.definition, locale).substring(0, 120) + "...";
 
-                    return (
-                      <Link
-                        key={term.id}
-                        href={getTermPath(term.slug)}
-                        className="group bg-white rounded-lg p-6 border border-stone-200 hover:border-emerald-300 hover:shadow-lg transition-all"
-                      >
-                        <h4 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-emerald-600 transition-colors">
-                          {termTitle}
-                        </h4>
-                        <p className="text-sm text-stone-600 mb-4 line-clamp-3">
-                          {termDefinition}
-                        </p>
-                        <span className="inline-flex items-center text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
-                          {readMore}
-                          <svg
-                            className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </span>
-                      </Link>
-                    );
-                  })}
+                      return (
+                        <Link
+                          key={term.id}
+                          href={getLocalizedPath(`/what-is/${term.slug}`, locale)}
+                          className="group bg-white rounded-lg p-6 border border-stone-200 hover:border-emerald-300 hover:shadow-lg transition-all"
+                        >
+                          <h4 className="text-lg font-semibold text-stone-900 mb-3 group-hover:text-emerald-700 transition-colors">
+                            {termTitle}
+                          </h4>
+                          <p className="text-sm text-stone-600 mb-4 line-clamp-3">
+                            {termDefinition}
+                          </p>
+                          <span className="inline-flex items-center text-sm font-medium text-emerald-700 group-hover:text-emerald-800">
+                            {t("readMore")}
+                            <svg
+                              className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                              aria-hidden="true"
+                            >
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                            </svg>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              );
+            })}
+          </div>
+        </section>
 
-      {/* CTA */}
-      <section className="py-16 px-6 bg-emerald-600">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            {locale === "en"
-              ? "Need More Information?"
-              : "Benötigen Sie weitere Informationen?"}
-          </h2>
-          <p className="text-emerald-100 mb-6 text-lg">
-            {locale === "en"
-              ? "Our team is ready to help you understand the Indonesian export process and find the right products for your business."
-              : "Unser Team hilft Ihnen gerne, den indonesischen Exportprozess zu verstehen und die richtigen Produkte für Ihr Unternehmen zu finden."}
-          </p>
-          <Link
-            href={locale === "en" ? "/#contact" : `/${locale}/#contact`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-white text-emerald-700 font-semibold rounded-full hover:bg-emerald-50 transition-colors"
-          >
-            {locale === "en" ? "Contact Us" : "Kontaktieren Sie uns"}
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </Link>
-        </div>
-      </section>
+        {/* CTA */}
+        <PageCTA
+          heading={t("ctaHeading")}
+          description={t("ctaDescription")}
+          primaryLabel={t("ctaButton")}
+          primaryHref={getLocalizedPath("/#contact", locale)}
+          secondaryLabel={pt("viewAllProducts")}
+          secondaryHref={getLocalizedPath("/products", locale)}
+        />
+      </main>
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-100 py-12 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-stone-400 text-sm">
-            &copy; {new Date().getFullYear()} Indo Tropical Agriculture. All rights
-            reserved.
-          </p>
-        </div>
-      </footer>
-    </main>
+      <Footer />
+    </div>
   );
 }

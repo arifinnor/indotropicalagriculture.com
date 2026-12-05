@@ -21,6 +21,10 @@ npm run lint     # Run ESLint
 
 No `typecheck`, `test`, or `format` scripts exist. No testing framework is configured.
 
+### Stop the dev server before automated bulk edits
+
+`next dev` rebuilds on every file change. Any tool that edits many files in one pass — AI coding agents, codemods, bulk refactoring scripts — triggers continuous rebuilds that waste resources and can starve the machine. Stop `npm run dev` before starting such a tool, and restart it when the work is done.
+
 ## Tech Stack & Architecture
 
 - **Framework**: Next.js 16.2 with App Router

@@ -5,6 +5,7 @@ import { getTranslations, getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locales } from "@/i18n/config";
 import GoogleAnalytics from "../components/GoogleAnalytics";
+import { getLocalizedUrl } from "../lib/i18n-utils";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -24,10 +25,7 @@ const fraunces = Fraunces({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c1917" },
-  ],
+  themeColor: "#fafaf9",
 };
 
 export async function generateMetadata({
@@ -83,7 +81,7 @@ export async function generateMetadata({
       images: ["https://indotropicalagriculture.com/og-image.svg"],
     },
     alternates: {
-      canonical: locale === "en" ? "https://indotropicalagriculture.com" : "https://indotropicalagriculture.com/de",
+      canonical: getLocalizedUrl("/", locale),
       languages: {
         en: "https://indotropicalagriculture.com",
         de: "https://indotropicalagriculture.com/de",
@@ -220,8 +218,9 @@ export default async function LocaleLayout({
   const jsonLd = await getJsonLd(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -234,7 +233,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-emerald-600 focus:text-white focus:rounded-lg focus:font-medium"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-emerald-700 focus:text-white focus:rounded-lg focus:font-medium"
           >
             Skip to main content
           </a>

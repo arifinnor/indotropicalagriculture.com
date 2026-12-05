@@ -1,15 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { getLocalizedPath } from "../../lib/i18n-utils";
 
 const CATEGORY_COLORS: Record<string, string> = {
-  spices: "bg-amber-100 text-amber-800 border-amber-200 hover:border-amber-300 hover:bg-amber-200",
-  herbs: "bg-emerald-100 text-emerald-800 border-emerald-200 hover:border-emerald-300 hover:bg-emerald-200",
-  nuts: "bg-orange-100 text-orange-800 border-orange-200 hover:border-orange-300 hover:bg-orange-200",
-  coffee: "bg-stone-200 text-stone-800 border-stone-300 hover:border-stone-400 hover:bg-stone-300",
-  beans: "bg-green-100 text-green-800 border-green-200 hover:border-green-300 hover:bg-green-200",
-  seafood: "bg-blue-100 text-blue-800 border-blue-200 hover:border-blue-300 hover:bg-blue-200",
-  other: "bg-stone-100 text-stone-800 border-stone-200 hover:border-stone-300 hover:bg-stone-200",
+  spices: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  herbs: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  nuts: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  coffee: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  beans: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  seafood: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
+  other: "bg-white text-stone-800 border-stone-200 hover:border-emerald-300 hover:bg-emerald-50/40",
 };
 
 interface Category {
@@ -17,7 +19,7 @@ interface Category {
   name: string;
   description: string;
   productCount: number;
-  icon?: string;
+  image?: string;
 }
 
 interface CategoriesClientProps {
@@ -25,57 +27,52 @@ interface CategoriesClientProps {
   locale: string;
 }
 
-const CATEGORY_ICONS: Record<string, string> = {
-  spices: "🌶",
-  herbs: "🌿",
-  nuts: "🥜",
-  coffee: "☕",
-  beans: "🫘",
-  seafood: "🐟",
-  other: "🌾",
-};
-
 export default function CategoriesClient({ categories, locale }: CategoriesClientProps) {
-  const getCategoryPath = (slug: string) => locale === "en" ? `/categories/${slug}` : `/${locale}/categories/${slug}`;
-
   return (
-    <section className="py-12 px-6">
+    <section className="py-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((category) => {
             const colorClass = CATEGORY_COLORS[category.slug] || CATEGORY_COLORS.other;
-            const icon = CATEGORY_ICONS[category.slug] || CATEGORY_ICONS.other;
 
             return (
               <Link
                 key={category.slug}
-                href={getCategoryPath(category.slug)}
+                href={getLocalizedPath(`/categories/${category.slug}`, locale)}
                 className="group"
               >
                 <div
-                  className={`h-full p-6 rounded-2xl border-2 transition-all duration-300 ${colorClass}`}
+                  className={`h-full p-6 rounded-2xl border transition-colors duration-200 ${colorClass}`}
                 >
-                  {/* Icon and Name */}
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="text-3xl" role="img" aria-label={`${category.name} icon`}>
-                      {icon}
-                    </span>
-                    <h2 className="text-xl font-bold">
+                  {/* Product thumbnail and Name */}
+                  <div className="flex items-center gap-3.5 mb-3">
+                    {category.image && (
+                      <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-stone-100 border border-stone-200 shrink-0">
+                        <Image
+                          src={category.image}
+                          alt={category.name}
+                          fill
+                          sizes="48px"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <h2 className="text-xl font-bold text-stone-900">
                       {category.name}
                     </h2>
                   </div>
 
                   {/* Description */}
-                  <p className="text-sm leading-relaxed mb-4 opacity-90">
+                  <p className="text-sm text-stone-600 leading-relaxed mb-4">
                     {category.description}
                   </p>
 
                   {/* Product Count and CTA */}
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium opacity-80">
+                    <span className="text-sm font-medium text-stone-500">
                       {category.productCount} {category.productCount === 1 ? "product" : "products"}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-sm group-hover:gap-2 transition-all">
+                    <span className="inline-flex items-center gap-1 font-semibold text-sm text-emerald-700 group-hover:text-emerald-800 transition-colors">
                       View
                       <svg
                         className="w-4 h-4"
