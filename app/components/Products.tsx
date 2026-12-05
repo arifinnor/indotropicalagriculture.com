@@ -41,23 +41,15 @@ export default function Products() {
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-stone-200 shadow-sm">
                 {product.image ? (
-                  <>
-                    <Image
-                      src={product.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-stone-900/50 via-transparent to-transparent"
-                      aria-hidden="true"
-                    />
-                  </>
+                  <Image
+                    src={product.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
                 ) : (
-                  <div className={`absolute inset-0 ${product.bgColor}`}>
-                    <div className="absolute inset-0 bg-gradient-to-t from-stone-900/50 to-transparent" aria-hidden="true" />
-                  </div>
+                  <div className={`absolute inset-0 ${product.bgColor}`} />
                 )}
 
                 {/* Category badge */}
@@ -73,9 +65,15 @@ export default function Products() {
                 <h3 className="text-stone-900 font-semibold text-base group-hover:text-emerald-700 transition-colors duration-200">
                   {product.name}
                 </h3>
-                <p className="text-stone-500 text-sm mt-1 line-clamp-1">
-                  {getLocalizedDescription(product, locale)}
-                </p>
+                {product.hsCode ? (
+                  <p className="mt-1 font-mono text-sm tabular-nums text-stone-600">
+                    HS <span className="text-emerald-700 font-semibold">{product.hsCode}</span>
+                  </p>
+                ) : (
+                  <p className="text-stone-500 text-sm mt-1 line-clamp-1">
+                    {getLocalizedDescription(product, locale)}
+                  </p>
+                )}
               </div>
             </Link>
           ))}

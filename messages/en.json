@@ -37,32 +37,36 @@
     "title": "Supplying across",
     "titleHighlight": "the world.",
     "subtitle": "Indonesian agriculture supplier, trader and exporter.",
-    "imageAlt": "Whole Indonesian cloves",
+    "imageAlt": "Dried Indonesian mace",
     "ctaQuote": "Request a Quote",
     "ctaProducts": "View Products",
-    "stat1": {
-      "value": "100%",
-      "label": "Direct from Farmers"
-    },
-    "stat2": {
-      "value": "Worldwide",
-      "label": "Global Shipping"
-    },
-    "stat3": {
-      "value": "15+",
-      "label": "Years Experience"
-    },
-    "stat4": {
-      "value": "24h",
-      "label": "Response Time"
+    "terms": {
+      "moq": {
+        "value": "1 MT",
+        "label": "Minimum order"
+      },
+      "fcl": {
+        "value": "15–18 MT",
+        "label": "Per 20ft container"
+      },
+      "incoterms": {
+        "value": "FOB · CIF",
+        "label": "Incoterms"
+      },
+      "payment": {
+        "value": "T/T 30/70 · L/C",
+        "label": "Payment"
+      },
+      "samples": {
+        "value": "500 g–1 kg",
+        "label": "Samples, deductible"
+      }
     }
   },
   "visionMission": {
     "title": "Vision & Mission",
     "visionTitle": "Our Vision",
-    "vision": "Providing fresh and high-quality Indonesian agricultural products to the world.",
-    "missionTitle": "Our Mission",
-    "mission": "To realize our vision, we are committed to supporting Indonesian farmers to improve their well-being and quality of life through education and training."
+    "vision": "Providing fresh and high-quality Indonesian agricultural products to the world."
   },
   "products": {
     "badge": "What We Offer",
@@ -88,11 +92,10 @@
     "badge": "About Us",
     "title": "Your Trusted Partner for Indonesian Agriculture",
     "intro1": "Indo Tropical Agriculture connects buyers worldwide with the finest agricultural products from Indonesia. Our deep roots in Indonesian farming communities combined with international trade expertise make us your ideal partner.",
-    "intro2": "We believe in sustainable practices, fair trade, and building long-term relationships with both our farmers and customers.",
-    "quote": "Every product we export carries our commitment to quality and our dedication to the farmers who make it possible.",
+    "intro2": "Every product is sourced directly from farming communities in Sumatra, Java, Kalimantan, Sulawesi and Papua, backed by more than 15 years of export experience.",
     "value1": {
       "title": "Direct from Farmers",
-      "description": "We work directly with Indonesian farmers, ensuring fair trade and eliminating middlemen for better pricing."
+      "description": "We work directly with Indonesian farmers, cutting out middlemen for better pricing and traceable origin."
     },
     "value2": {
       "title": "Quality Focus",
@@ -106,14 +109,14 @@
       "title": "Competitive Pricing",
       "description": "Direct sourcing and efficient operations allow us to offer competitive prices without compromising quality."
     },
-    "sustainableSourcing": "Sustainable Sourcing",
-    "fairTrade": "Fair Trade Practices",
-    "qualityAssured": "Quality Assured"
+    "directSourcing": "Direct farmer sourcing",
+    "qualityInspection": "Pre-shipment quality inspection",
+    "traceableOrigin": "Traceable origin regions"
   },
   "contact": {
     "badge": "Get in Touch",
-    "title": "Let's Start a Conversation",
-    "subtitle": "Interested in our products? Contact us for quotes, product details, or partnership inquiries.",
+    "title": "Request a Quote or Sample",
+    "subtitle": "Tell us the product, volume and destination, and we'll reply with pricing and terms within 24 hours.",
     "form": {
       "nameLabel": "Full Name",
       "namePlaceholder": "Your name",
@@ -121,21 +124,22 @@
       "emailPlaceholder": "your@email.com",
       "companyLabel": "Company Name",
       "companyPlaceholder": "Your company",
-      "productLabel": "Product Interest",
-      "productPlaceholder": "Select a category",
-      "spices": "Spices",
-      "coffee": "Coffee",
-      "herbs": "Herbs",
-      "nuts": "Nuts",
-      "beans": "Beans",
-      "seafood": "Seafood",
-      "other": "Other Products",
+      "productLabel": "Product",
+      "productPlaceholder": "Select a product",
+      "other": "Other or several products",
+      "quantityLabel": "Quantity (MT)",
+      "quantityPlaceholder": "e.g. 18",
+      "portLabel": "Destination port",
+      "portPlaceholder": "e.g. Hamburg",
+      "incotermLabel": "Incoterm",
+      "incotermUnsure": "Not sure yet",
+      "sampleLabel": "I'd like a sample first (500 g–1 kg, cost deductible from the first order)",
       "messageLabel": "Message",
-      "messagePlaceholder": "Tell us about your requirements...",
+      "messagePlaceholder": "Packing, grade, target delivery date, certificates you need…",
       "sending": "Sending...",
-      "send": "Send Message",
-      "success": "Thank you for your message. We'll get back to you within 24 hours.",
-      "error": "Something went wrong. Please try again or contact us by email or phone.",
+      "send": "Send Request",
+      "success": "Thank you. We'll reply within 24 hours with pricing and terms.",
+      "error": "Something went wrong. Please try again, or reach us by <email>email</email> or <whatsapp>WhatsApp</whatsapp>.",
       "required": "*"
     },
     "info": {
@@ -367,8 +371,7 @@
     "ctaHeading": "Still have questions?",
     "ctaDescription": "Our team is here to help. Contact us directly and we'll get back to you within 24 hours.",
     "ctaButton": "Contact Us"
-  }
-,
+  },
   "destination": {
     "metaTitle": "Export to {country} | Indo Tropical Agriculture",
     "metaDescription": "Indonesian agricultural products exported to {country}. Learn about import regulations, popular products, shipping routes, and payment methods for importing Indonesian spices and other products to {country}.",

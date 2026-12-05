@@ -307,7 +307,7 @@ function ProductContent({ slug }: { slug: string }) {
           heading={t("interestedHeading")}
           description={t("interestedDescription")}
           primaryLabel={t("requestQuote")}
-          primaryHref={getLocalizedPath("/#contact", locale)}
+          primaryHref={`${getLocalizedPath("/", locale)}?product=${product.slug}#contact`}
           secondaryLabel={t("viewAllProducts")}
           secondaryHref={productsPath}
         />

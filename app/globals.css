@@ -9,6 +9,10 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 .font-display {
   font-family: var(--font-fraunces), var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -120,5 +124,13 @@ html {
 
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Print: never leave scroll-reveal content hidden */
+@media print {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

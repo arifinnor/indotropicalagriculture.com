@@ -1,3 +1,4 @@
+import { getAllProducts } from "../lib/products-data";
 import Hero from "../components/Hero";
 import Products from "../components/Products";
 import About from "../components/About";
@@ -6,6 +7,8 @@ import Navigation from "../components/Navigation";
 import Footer from "../components/Footer";
 
 export default async function Home() {
+  const contactProducts = getAllProducts().map(({ slug, name, category }) => ({ slug, name, category }));
+
   return (
     <>
       <Navigation />
@@ -20,7 +23,7 @@ export default async function Home() {
         <About />
 
         {/* Contact Section */}
-        <Contact />
+        <Contact products={contactProducts} />
       </main>
       <Footer />
     </>

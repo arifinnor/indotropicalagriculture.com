@@ -29,13 +29,13 @@ export default function About() {
     },
   ];
 
-  const badges = [t("sustainableSourcing"), t("fairTrade"), t("qualityAssured")];
+  const badges = [t("directSourcing"), t("qualityInspection"), t("traceableOrigin")];
 
   return (
     <section id="about" ref={sectionRef} className="py-20 md:py-28 px-4 sm:px-6 bg-white">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          {/* Left: Content & Vision/Mission */}
+          {/* Left: Content & Vision */}
           <div className="reveal-on-scroll text-left">
             <p className="text-sm font-medium text-stone-500 mb-3">
               02 — {t("badge")}
@@ -50,31 +50,10 @@ export default function About() {
               {t("intro2")}
             </p>
 
-            <blockquote className="mb-6 px-5 py-4 border border-emerald-200 bg-emerald-50/70 rounded-xl">
-              <p className="text-base md:text-lg font-medium text-emerald-900 italic leading-relaxed">
-                &ldquo;{t("quote")}&rdquo;
-              </p>
-            </blockquote>
-
-            {/* Vision & Mission */}
-            <dl className="grid sm:grid-cols-2 gap-6 py-6 my-6 border-y border-stone-200">
-              <div>
-                <dt className="text-sm font-semibold text-stone-900 mb-1.5">
-                  {tVision("visionTitle")}
-                </dt>
-                <dd className="text-sm text-stone-600 leading-relaxed text-pretty">
-                  {tVision("vision")}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-sm font-semibold text-stone-900 mb-1.5">
-                  {tVision("missionTitle")}
-                </dt>
-                <dd className="text-sm text-stone-600 leading-relaxed text-pretty">
-                  {tVision("mission")}
-                </dd>
-              </div>
-            </dl>
+            {/* Vision */}
+            <p className="text-sm text-stone-600 leading-relaxed text-pretty py-6 my-6 border-y border-stone-200">
+              <span className="font-semibold text-stone-900">{tVision("visionTitle")}:</span> {tVision("vision")}
+            </p>
 
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-stone-700">
               {badges.map((item, i) => (

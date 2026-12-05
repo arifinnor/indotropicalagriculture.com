@@ -39,32 +39,36 @@
     "title": "Lieferung weltweit",
     "titleHighlight": "überall.",
     "subtitle": "Indonesischer Landwirtschaftslieferant, Händler und Exporteur.",
-    "imageAlt": "Ganze indonesische Gewürznelken",
+    "imageAlt": "Getrocknete indonesische Macis",
     "ctaQuote": "Angebot anfordern",
     "ctaProducts": "Produkte anzeigen",
-    "stat1": {
-      "value": "100%",
-      "label": "Direkt von Bauern"
-    },
-    "stat2": {
-      "value": "Weltweit",
-      "label": "Globaler Versand"
-    },
-    "stat3": {
-      "value": "15+",
-      "label": "Jahre Erfahrung"
-    },
-    "stat4": {
-      "value": "24 Std.",
-      "label": "Antwortzeit"
+    "terms": {
+      "moq": {
+        "value": "1 MT",
+        "label": "Mindestmenge"
+      },
+      "fcl": {
+        "value": "15–18 MT",
+        "label": "Pro 20-Fuß-Container"
+      },
+      "incoterms": {
+        "value": "FOB · CIF",
+        "label": "Incoterms"
+      },
+      "payment": {
+        "value": "T/T 30/70 · L/C",
+        "label": "Zahlung"
+      },
+      "samples": {
+        "value": "500 g–1 kg",
+        "label": "Muster, verrechenbar"
+      }
     }
   },
   "visionMission": {
     "title": "Vision & Mission",
     "visionTitle": "Unsere Vision",
-    "vision": "Frische und hochwertige indonesische landwirtschaftliche Produkte für die ganze Welt liefern.",
-    "missionTitle": "Unsere Mission",
-    "mission": "Um unsere Vision zu verwirklichen, sind wir committed, indonesische Bauern durch Bildung und Ausbildung zu unterstützen, um ihr Wohlbefinden und ihre Lebensqualität zu verbessern."
+    "vision": "Frische und hochwertige indonesische landwirtschaftliche Produkte für die ganze Welt liefern."
   },
   "products": {
     "badge": "Was wir anbieten",
@@ -90,11 +94,10 @@
     "badge": "Über uns",
     "title": "Ihr vertrauenswürdiger Partner für indonesische Landwirtschaft",
     "intro1": "Indo Tropical Agriculture verbindet Käufer weltweit mit den besten landwirtschaftlichen Produkten aus Indonesien. Unsere tiefen Wurzeln in indonesischen Bauerngemeinschaften kombiniert mit internationalem Handelsknow-how machen wir zu Ihrem idealen Partner.",
-    "intro2": "Wir glauben an nachhaltige Praktiken, fairen Handel und den Aufbau langfristiger Beziehungen sowohl mit unseren Bauern als auch mit Kunden.",
-    "quote": "Jedes Produkt, das wir exportieren, trägt unser Engagement für Qualität und unsere Hingabe an die Bauern, die es möglich machen.",
+    "intro2": "Jedes Produkt beziehen wir direkt von Bauerngemeinschaften auf Sumatra, Java, Kalimantan, Sulawesi und Papua – gestützt auf mehr als 15 Jahre Exporterfahrung.",
     "value1": {
       "title": "Direkt von Bauern",
-      "description": "Wir arbeiten direkt mit indonesischen Bauern zusammen, gewährleisten fairen Handel und eliminieren Zwischenhändler für bessere Preise."
+      "description": "Wir arbeiten direkt mit indonesischen Bauern zusammen und verzichten auf Zwischenhändler – für bessere Preise und nachvollziehbare Herkunft."
     },
     "value2": {
       "title": "Qualitätsfokus",
@@ -108,14 +111,14 @@
       "title": "Wettbewerbsfähige Preise",
       "description": "Direkte Beschaffung und effiziente Operationen ermöglichen es uns, wettbewerbsfähige Preise ohne Kompromiss bei der Qualität zu bieten."
     },
-    "sustainableSourcing": "Nachhaltige Beschaffung",
-    "fairTrade": "Fairer Handel",
-    "qualityAssured": "Qualität gesichert"
+    "directSourcing": "Direkte Beschaffung bei Bauern",
+    "qualityInspection": "Qualitätsprüfung vor Verschiffung",
+    "traceableOrigin": "Rückverfolgbare Herkunftsregionen"
   },
   "contact": {
     "badge": "Kontaktieren Sie uns",
-    "title": "Lassen Sie uns ein Gespräch beginnen",
-    "subtitle": "Interessiert an unseren Produkten? Kontaktieren Sie uns für Angebote, Produktdetails oder Partnerschaftsanfragen.",
+    "title": "Angebot oder Muster anfordern",
+    "subtitle": "Nennen Sie uns Produkt, Menge und Zielhafen – wir antworten innerhalb von 24 Stunden mit Preis und Konditionen.",
     "form": {
       "nameLabel": "Vollständiger Name",
       "namePlaceholder": "Ihr Name",
@@ -123,21 +126,22 @@
       "emailPlaceholder": "ihre@email.de",
       "companyLabel": "Firmenname",
       "companyPlaceholder": "Ihr Unternehmen",
-      "productLabel": "Produktinteresse",
-      "productPlaceholder": "Wählen Sie eine Kategorie",
-      "spices": "Gewürze",
-      "coffee": "Kaffee",
-      "herbs": "Kräuter",
-      "nuts": "Nüsse",
-      "beans": "Bohnen",
-      "seafood": "Meeresfrüchte",
-      "other": "Andere Produkte",
+      "productLabel": "Produkt",
+      "productPlaceholder": "Produkt wählen",
+      "other": "Andere oder mehrere Produkte",
+      "quantityLabel": "Menge (MT)",
+      "quantityPlaceholder": "z. B. 18",
+      "portLabel": "Zielhafen",
+      "portPlaceholder": "z. B. Hamburg",
+      "incotermLabel": "Incoterm",
+      "incotermUnsure": "Noch offen",
+      "sampleLabel": "Ich möchte zuerst ein Muster (500 g–1 kg, Kosten mit der ersten Bestellung verrechenbar)",
       "messageLabel": "Nachricht",
-      "messagePlaceholder": "Erzählen Sie uns von Ihren Anforderungen...",
+      "messagePlaceholder": "Verpackung, Qualität, gewünschter Liefertermin, benötigte Zertifikate…",
       "sending": "Wird gesendet...",
-      "send": "Nachricht senden",
-      "success": "Vielen Dank für Ihre Nachricht. Wir werden uns innerhalb von 24 Stunden bei Ihnen melden.",
-      "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder kontaktieren Sie uns per E-Mail oder Telefon.",
+      "send": "Anfrage senden",
+      "success": "Vielen Dank. Wir antworten innerhalb von 24 Stunden mit Preis und Konditionen.",
+      "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns per <email>E-Mail</email> oder <whatsapp>WhatsApp</whatsapp>.",
       "required": "*"
     },
     "info": {
@@ -369,8 +373,7 @@
     "ctaHeading": "Noch Fragen?",
     "ctaDescription": "Unser Team hilft Ihnen gerne weiter. Kontaktieren Sie uns direkt und wir melden uns innerhalb von 24 Stunden bei Ihnen.",
     "ctaButton": "Kontaktieren Sie uns"
-  }
-,
+  },
   "destination": {
     "metaTitle": "Export nach {country} | Indo Tropical Agriculture",
     "metaDescription": "Indonesische Landwirtschaftsprodukte exportiert nach {country}. Erfahren Sie mehr über Importvorschriften, beliebte Produkte, Versandrouten und Zahlungsmethoden für den Import indonesischer Gewürze und anderer Produkte nach {country}.",

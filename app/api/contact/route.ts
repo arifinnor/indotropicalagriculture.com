@@ -18,6 +18,12 @@ export async function POST(request: Request) {
   const { name, company, product, message } = body;
   const email = typeof body.email === "string" ? body.email.trim() : body.email;
 
+  const optional = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
+  const quantity = optional(body.quantity);
+  const port = optional(body.port);
+  const incoterm = optional(body.incoterm);
+  const sample = optional(body.sample) === "yes";
+
   if (!name || !email || !product || !message) {
     return NextResponse.json(
       { error: "Missing required fields" },
@@ -37,7 +43,7 @@ export async function POST(request: Request) {
     from: SENDER,
     to: RECIPIENT,
     replyTo: email,
-    subject: `New Quote Request: ${product} — ${name}`,
+    subject: `New Quote Request: ${product} — ${name}${sample ? " (sample requested)" : ""}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
         <h2 style="color: #059669; border-bottom: 2px solid #059669; padding-bottom: 10px;">
@@ -59,8 +65,24 @@ export async function POST(request: Request) {
             <td style="padding: 8px 12px; color: #1c1917;">${company ? escapeHtml(company) : "—"}</td>
           </tr>
           <tr style="background-color: #fafaf9;">
-            <td style="padding: 8px 12px; font-weight: bold; color: #44403c;">Product Interest</td>
+            <td style="padding: 8px 12px; font-weight: bold; color: #44403c;">Product</td>
             <td style="padding: 8px 12px; color: #1c1917;">${escapeHtml(product)}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 12px; font-weight: bold; color: #44403c;">Quantity (MT)</td>
+            <td style="padding: 8px 12px; color: #1c1917;">${quantity ? escapeHtml(quantity) : "—"}</td>
+          </tr>
+          <tr style="background-color: #fafaf9;">
+            <td style="padding: 8px 12px; font-weight: bold; color: #44403c;">Destination port</td>
+            <td style="padding: 8px 12px; color: #1c1917;">${port ? escapeHtml(port) : "—"}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 12px; font-weight: bold; color: #44403c;">Incoterm</td>
+            <td style="padding: 8px 12px; color: #1c1917;">${incoterm ? escapeHtml(incoterm) : "—"}</td>
+          </tr>
+          <tr style="background-color: #fafaf9;">
+            <td style="padding: 8px 12px; font-weight: bold; color: #44403c;">Sample requested</td>
+            <td style="padding: 8px 12px; color: #1c1917;">${sample ? "Yes" : "No"}</td>
           </tr>
         </table>
         <div style="margin-top: 20px; padding: 16px; background-color: #fafaf9; border-radius: 8px;">
