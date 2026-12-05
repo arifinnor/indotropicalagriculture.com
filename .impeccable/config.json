@@ -1,3 +1,21 @@
 {
-  "buildPath": "comp"
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-05T16:24:29.044Z",
+        "reason": "claude: Arial is the web-safe font stack in the Resend email HTML (app/api/contact/route.ts), not site UI; email clients cannot load Geist"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "arial",
+        "createdAt": "2026-12-05T16:24:29.063Z",
+        "reason": "claude: Arial is the web-safe font stack in the Resend email HTML (app/api/contact/route.ts), not site UI; email clients cannot load Geist"
+      }
+    ]
+  }
 }
